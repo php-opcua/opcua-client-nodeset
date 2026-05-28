@@ -182,7 +182,7 @@ required.
 
 In older drafts of the ROADMAP the policy was that specs with
 only enums and no structured data types would not produce a
-registrar. The current behaviour at v4.3.0 is different: every
+registrar. The current behaviour at v4.4.0 is different: every
 spec generates a registrar, even when its registrar is
 effectively a no-op for codecs.
 

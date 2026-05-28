@@ -4,7 +4,8 @@
   "homepage": "https://github.com/php-opcua/opcua-client-nodeset",
   "support": {
     "issues": "https://github.com/php-opcua/opcua-client-nodeset/issues",
-    "source": "https://github.com/php-opcua/opcua-client-nodeset"
+    "source": "https://github.com/php-opcua/opcua-client-nodeset",
+    "docs": "https://www.php-opcua.com/documentation/opcua-client-nodeset"
   },
   "type": "library",
   "license": "MIT",
@@ -16,7 +17,7 @@
   "authors": [
     {
       "name": "Gianfrancesco Aurecchia",
-      "email": "gianfri.aur@gmail.com"
+      "email": "gianfri@php-opcua.com"
     }
   ],
   "keywords": [
@@ -37,10 +38,10 @@
   ],
   "require": {
     "php": "^8.2",
-    "php-opcua/opcua-client": "^4.3.0"
+    "php-opcua/opcua-client": "^4.4.0"
   },
   "require-dev": {
-    "php-opcua/opcua-cli": "^4.3.0",
+    "php-opcua/opcua-cli": "^4.4.0",
     "friendsofphp/php-cs-fixer": "^3.0"
   },
   "scripts": {

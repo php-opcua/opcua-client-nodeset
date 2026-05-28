@@ -24,7 +24,7 @@ prevents, and the `only: true` opt-out.
 ## The dependency graph
 
 Each registrar declares its direct dependencies. Two examples from
-v4.3.0:
+v4.4.0:
 
 <!-- @code-block language="php" label="MachineTool's dependencies" -->
 ```php

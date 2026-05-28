@@ -1,0 +1,141 @@
+# OPC UA PHP Client Nodeset
+
+> Pre-generated PHP classes from the OPC Foundation UA-Nodeset companion specifications, for use with php-opcua/opcua-client. Drop a registrar into `ClientBuilder` and every read on a structured node comes back as a typed PHP object (enum / DTO) instead of a raw `ExtensionObject`.
+
+## What is this
+
+A read-only library that ships PHP types for 51 OPC Foundation companion specifications (Robotics, MachineTool, DI, BACnet, MTConnect, AutoID, ISA-95, PackML, MachineVision, PROFINET, etc.). Each specification becomes one namespace under `PhpOpcua\Nodeset\…` containing NodeId constants, typed enums, structured DTOs, binary codecs, and one `*Registrar` per spec that wires everything into a `php-opcua/opcua-client` `Client`. No manual codec registration — registrars resolve their own dependencies and call `ExtensionObjectRepository::register()` for every codec they own.
+
+## Use cases
+
+- Read structured OPC UA values (`Structure` DataTypes, `Enumeration` types) as typed PHP objects
+- Get IDE autocomplete on enum cases (`OperationalModeEnumeration::MANUAL_HIGH_SPEED` instead of `int(2)`)
+- Reference well-known NodeIds by constant (`RoboticsNodeIds::MOTION_DEVICE_SYSTEM_TYPE`) instead of magic strings
+- Drop into an `opcua-client` application without writing any decoder by hand
+- Re-generate locally from the OPC Foundation `UA-Nodeset` repository when new companion specs are released
+
+## What ships
+
+- **51 companion specifications** — Adaptive Diagnostics (ADI), AMB, AML, AutoID, BACnet, CAS, CNC, Commercial Kitchen Equipment, Cranes & Hoists, CSP+ for Machine, Cutting Tool, DEXPI, DI (Device Integration), ECM, FDI, FDT, GDS, GPOS, I4AAS, IA, IEC61131-5, IEEE Auto-ID, ISA-95, LADS, Machinery, MachineTool, MachineVision, MES, MTConnect, NCG, NodeSet-Sercos, OPCRobotics, PackML, PADIM, PERFM, PLCopen, POWERLINK, PROFIBUS, PROFINET, PubSub, Robotics, RPI, Safety, Scales, ServerCapabilities, Tightening, TightSpecVOC, TMC, UA-Companion-MachineTool, Weighing, Woodworking — and the foundational `DI` and `Machinery` they all depend on
+- **807 generated PHP files**, broken down as:
+  - **309 enum classes** (OPC UA Enumeration types — PHP `enum: int` with TitleCase cases)
+  - **98 DataType DTOs** (`readonly` classes for Structure DataTypes — public readonly properties, no getters)
+  - **193 ExtensionObject codecs** (binary encode/decode for each Structure DataType, registered per-client)
+  - **56 Registrars** (per-spec `*Registrar` implementing `GeneratedTypeRegistrar` from the core)
+  - **56 NodeIds constant classes** (well-known `i=…` / `ns=…;…` constants per spec — typed access to canonical NodeIds)
+- **Generator script** (`generate.php`) reads the bundled `UA-Nodeset/` XML sources and produces every file. Idempotent: re-running with the same input yields byte-stable output.
+- **PSR-4 autoload** under `PhpOpcua\Nodeset\<SpecName>\…`
+
+## How it plugs in
+
+```php
+use PhpOpcua\Client\ClientBuilder;
+use PhpOpcua\Nodeset\Robotics\RoboticsRegistrar;
+
+$client = ClientBuilder::create()
+    ->loadGeneratedTypes(new RoboticsRegistrar())   // auto-loads DI + Machinery + dependents
+    ->connect('opc.tcp://plc.example:4840');
+
+$mode = $client->read('ns=2;s=OperationalMode')->getValue();
+// → OperationalModeEnumeration::MANUAL_HIGH_SPEED (typed PHP enum, not int)
+```
+
+The `loadGeneratedTypes()` seam was added to `opcua-client` v4.4.0 specifically to host this package. It is a no-op when no nodeset registrar is present.
+
+## Dependency resolution
+
+`RoboticsRegistrar::dependencyRegistrars()` returns the other registrars it transitively depends on (`DIRegistrar`, `MachineryRegistrar`, etc.). `Client` walks that graph and calls every registrar's `registerCodecs($repository)` in topological order. No duplicate registration — if you `loadGeneratedTypes(new MachineryRegistrar(), new RoboticsRegistrar())` the shared base specs are registered once.
+
+`$registrar = new RoboticsRegistrar(only: true)` opts OUT of dependency resolution if you really need just that one spec (rare — most nodes reference cross-spec types).
+
+## Architecture
+
+- `generate.php` — root-level script. Parses every NodeSet2.xml under `UA-Nodeset/`, emits PHP into `src/<SpecName>/`. Run via `composer generate`.
+- `src/<SpecName>/` — one directory per companion spec. Contains:
+  - `<SpecName>NodeIds.php` — `final class` with public NodeId constants for the well-known nodes (e.g. `MachineryNodeIds::MACHINE_IDENTIFICATION_TYPE`).
+  - `<SpecName>Registrar.php` — `implements GeneratedTypeRegistrar` (from `php-opcua/opcua-client`).
+    - `registerCodecs(ExtensionObjectRepository $repository): void` — registers every codec the spec owns.
+    - `dependencyRegistrars(): GeneratedTypeRegistrar[]` — other specs this one needs.
+    - `getEnumMappings(): array` — `[NodeId-string => enum-class]` map so the core can auto-cast Int32 reads against an EnumValueType NodeId into the right enum case.
+  - `Enums/` — one PHP file per OPC UA Enumeration type (`enum <Name>: int`).
+  - `DataTypes/` — one PHP file per Structure DataType DTO (`readonly class <Name>` with public readonly properties).
+  - `Codecs/` — one PHP file per Structure DataType codec (`<Name>Codec implements ExtensionObjectCodec`).
+- `UA-Nodeset/` — git submodule (or vendored copy) of the OPC Foundation's [UA-Nodeset](https://github.com/OPCFoundation/UA-Nodeset) repository. The source of truth for the generated PHP.
+- `docs/` — usage / regeneration / reference markdown.
+- `assets/` — package brand SVG/PNG.
+
+## Installation
+
+```
+composer require php-opcua/opcua-client-nodeset
+```
+
+## Quick example
+
+```php
+use PhpOpcua\Client\ClientBuilder;
+use PhpOpcua\Nodeset\Machinery\MachineryRegistrar;
+use PhpOpcua\Nodeset\Machinery\Enums\MachineryItemState_StateMachineEnumeration;
+
+$client = ClientBuilder::create()
+    ->loadGeneratedTypes(new MachineryRegistrar())
+    ->connect('opc.tcp://192.168.1.100:4840');
+
+$state = $client->read('ns=2;s=ItemState')->getValue();
+// → MachineryItemState_StateMachineEnumeration::EXECUTING (typed)
+
+if ($state === MachineryItemState_StateMachineEnumeration::ERROR) {
+    /* ... */
+}
+```
+
+## Main classes
+
+- `PhpOpcua\Nodeset\<SpecName>\<SpecName>Registrar` — implements `GeneratedTypeRegistrar`. Constructor: `__construct(public bool $only = false)`. `only=true` skips dependency resolution.
+- `PhpOpcua\Nodeset\<SpecName>\<SpecName>NodeIds` — `final class` with public const NodeId strings (`MACHINE_IDENTIFICATION_TYPE = 'ns=...;i=...'`).
+- `PhpOpcua\Nodeset\<SpecName>\Enums\<Name>` — `enum <Name>: int` with TitleCase cases mapping to OPC UA EnumValueType entries.
+- `PhpOpcua\Nodeset\<SpecName>\DataTypes\<Name>` — `final readonly class` DTO with public readonly properties matching the OPC UA Structure fields.
+- `PhpOpcua\Nodeset\<SpecName>\Codecs\<Name>Codec` — `implements ExtensionObjectCodec` from the core. Encodes/decodes the matching Structure to/from its OPC UA Binary representation.
+
+## How regeneration works
+
+```bash
+composer generate
+```
+
+Walks every NodeSet2.xml under `UA-Nodeset/`. For each:
+
+1. Parses `<UAEnumeration>` definitions → emits PHP enums under `src/<SpecName>/Enums/`
+2. Parses `<UADataType>` definitions with `Definition` → emits DTOs under `DataTypes/`
+3. For each Structure DataType → emits a binary codec under `Codecs/`
+4. Collects well-known `<UANode>` references → emits NodeId constants in `<SpecName>NodeIds.php`
+5. Walks inter-spec references → emits `dependencyRegistrars()` return value
+6. Walks enum-typed Variable definitions → emits `getEnumMappings()` entries
+
+Output is deterministic: same input XML, same output PHP, byte-for-byte. CI runs `composer generate` then `git diff --exit-code` to verify the committed files match what the generator produces.
+
+Add a new companion spec: drop the `<Spec>.NodeSet2.xml` under `UA-Nodeset/Schema/` (matching the OPC Foundation layout), re-run `composer generate`, commit.
+
+## Related packages
+
+- `php-opcua/opcua-client` — the OPC UA client (this package targets v4.4+). The `loadGeneratedTypes()` builder method and `GeneratedTypeRegistrar` interface live there.
+- `php-opcua/opcua-cli` — CLI tool. `opcua-cli generate:nodeset <file.NodeSet2.xml>` runs the same generator against an arbitrary NodeSet2.xml (e.g. a vendor-specific export).
+- `php-opcua/opcua-session-manager` — the daemon-mediated client. Generated codecs work transparently through `ManagedClient` (codecs are registered daemon-side; results decode via the wire registry).
+- `php-opcua/laravel-opcua` / `php-opcua/symfony-opcua` — framework integrations. `Opcua::connect()->loadGeneratedTypes(...)` works the same way.
+
+## Requirements
+
+- PHP >= 8.2
+- `php-opcua/opcua-client` ^4.4
+
+## License
+
+MIT — for the generated PHP code in `src/`. The bundled `UA-Nodeset/` XML files are under the OPC Foundation's MIT license (see `LICENSE.OPC-Foundation` at the repo root).
+
+## Links
+
+- Repository: https://github.com/php-opcua/opcua-client-nodeset
+- Documentation: https://www.php-opcua.com/documentation/opcua-client-nodeset (also `docs/` in the repo)
+- Issues: https://github.com/php-opcua/opcua-client-nodeset/issues
+- Packagist: https://packagist.org/packages/php-opcua/opcua-client-nodeset
+- Upstream NodeSet2 source: https://github.com/OPCFoundation/UA-Nodeset

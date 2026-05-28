@@ -28,10 +28,11 @@ match the latest `opcua-client` release at the time:
 | `4.1.x`        | `4.1.x`                |
 | `4.2.x`        | `4.2.x`                |
 | `4.3.x`        | `4.3.x`                |
+| `4.4.x`        | `4.4.x`                |
 
-Patch versions are independent — a `4.3.1` of either package does
-not require a `4.3.1` of the other. The Composer constraint
-`^4.3` accepts any patch.
+Patch versions are independent — a `4.4.1` of either package does
+not require a `4.4.1` of the other. The Composer constraint
+`^4.4` accepts any patch.
 
 ## Why the lockstep
 
@@ -70,8 +71,11 @@ output is byte-identical. The v4.2.0 release was an example:
 > registrar confirms codec + enum loading works end-to-end against
 > v4.2.0."
 
-The v4.3.0 release was similar — bump dependencies, regenerate
-defensively, observe no diff.
+The v4.3.0 and v4.4.0 releases were similar — bump dependencies,
+regenerate defensively, observe no diff. (v4.4.0 of `opcua-client`
+adds `AggregateModule`, `HistoryUpdate`, `FileTransferModule`, and
+the `ClientTransportInterface` seam, but none of these touch the
+`Repository\*` / `Encoding\*` surface this package consumes.)
 
 ## When the output does change
 
@@ -91,20 +95,20 @@ diff is "no change", the CHANGELOG says so explicitly.
 
 ## How to constrain in your application
 
-For an application using one of `4.3.x`:
+For an application using one of `4.4.x`:
 
 <!-- @code-block language="text" label="composer.json" -->
 ```text
 {
     "require": {
-        "php-opcua/opcua-client": "^4.3",
-        "php-opcua/opcua-client-nodeset": "^4.3"
+        "php-opcua/opcua-client": "^4.4",
+        "php-opcua/opcua-client-nodeset": "^4.4"
     }
 }
 ```
 <!-- @endcode-block -->
 
-The two `^4.3` constraints stay in sync — every patch ships
+The two `^4.4` constraints stay in sync — every patch ships
 together. Allowing `^4` on both would technically work but loses
 the lockstep guarantee; pin to the same major+minor explicitly.
 
@@ -122,7 +126,7 @@ Upgrading from `4.2.x` to `4.3.x` (the most recent transition):
 <!-- @steps -->
 - **Bump both packages in `composer.json`.**
 
-  `composer require php-opcua/opcua-client:^4.3 php-opcua/opcua-client-nodeset:^4.3`.
+  `composer require php-opcua/opcua-client:^4.4 php-opcua/opcua-client-nodeset:^4.4`.
 
 - **Run `composer update`.**
 

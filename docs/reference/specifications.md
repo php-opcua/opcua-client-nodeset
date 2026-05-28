@@ -1,6 +1,6 @@
 ---
 eyebrow: 'Docs · Reference'
-lede:    'The 51 companion specifications shipped at v4.3.0 — counts, dependencies, registrar class names. Click through to a spec for the details and the load snippet.'
+lede:    'The 51 companion specifications shipped at v4.4.0 — counts, dependencies, registrar class names. Click through to a spec for the details and the load snippet.'
 
 see_also:
   - { href: './registrar-api.md',                       meta: '4 min' }
@@ -71,7 +71,7 @@ class names, and direct (non-transitive) dependencies.
 | [Woodworking](./specifications/woodworking.md) | 3 | 2 | 2 | `WoodworkingRegistrar` | DI, Machinery |
 | [WoT](./specifications/wot.md) | — | — | — | `WotConRegistrar` | — |
 
-**Totals at v4.3.0**: 309 enums, 193 DTOs, 193 codecs, 56 registrars (some specs ship two), 51 specs.
+**Totals at v4.4.0**: 309 enums, 193 DTOs, 193 codecs, 56 registrars (some specs ship two), 51 specs.
 
 ## Reading the table
 

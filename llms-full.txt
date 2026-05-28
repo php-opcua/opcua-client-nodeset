@@ -1,0 +1,301 @@
+# OPC UA PHP Client Nodeset — Full Documentation
+
+> Pre-generated PHP classes from the OPC Foundation UA-Nodeset companion specifications. Read-only library, lock-step with php-opcua/opcua-client v4.4.0.
+
+Package: php-opcua/opcua-client-nodeset
+Repository: https://github.com/php-opcua/opcua-client-nodeset
+Packagist: https://packagist.org/packages/php-opcua/opcua-client-nodeset
+License: MIT
+PHP: >= 8.2
+Dependencies: php-opcua/opcua-client ^4.4
+
+---
+
+## 1. What you get
+
+51 OPC Foundation companion specifications, ready as PHP types.
+
+### Per-spec namespace layout (example: Robotics)
+
+```
+src/Robotics/
+├── RoboticsNodeIds.php            ← well-known NodeId constants
+├── RoboticsRegistrar.php          ← implements GeneratedTypeRegistrar
+├── Enums/
+│   ├── AxisMotionProfileEnumeration.php
+│   ├── OperationalModeEnumeration.php
+│   └── … (one PHP enum: int per spec enum)
+├── DataTypes/
+│   ├── AxisInformation.php        ← readonly class DTO
+│   └── …
+└── Codecs/
+    ├── AxisInformationCodec.php    ← implements ExtensionObjectCodec
+    └── …
+```
+
+### Aggregate numbers
+
+- **51 specifications**
+- **807 generated PHP files**
+- **309 enums** (PHP `enum: int` with TitleCase cases)
+- **98 DataType DTOs** (`readonly class`)
+- **193 ExtensionObject codecs**
+- **56 Registrar + 56 NodeIds constant classes**
+
+### Specifications shipped (alphabetical)
+
+ADI · AMB · AML · AutoID · BACnet · CAS · CNC · CommercialKitchenEquipment · CranesHoists · CSPPlusForMachine · CuttingTool · DEXPI · DI · ECM · FDI · FDT · GDS · GPOS · I4AAS · IA · IEC61131-5 · IEEE Auto-ID · ISA-95 · LADS · Machinery · MachineTool · MachineVision · MES · MTConnect · NCG · NodeSet-Sercos · OPCRobotics · PackML · PADIM · PERFM · PLCopen · POWERLINK · PROFIBUS · PROFINET · PubSub · Robotics · RPI · Safety · Scales · ServerCapabilities · Tightening · TightSpecVOC · TMC · UA-Companion-MachineTool · Weighing · Woodworking.
+
+## 2. Installation
+
+```
+composer require php-opcua/opcua-client-nodeset
+```
+
+Requires `php-opcua/opcua-client` v4.4+ (which adds the `loadGeneratedTypes()` seam on `ClientBuilder` and the `GeneratedTypeRegistrar` interface used by every per-spec registrar). PSR-4 autoload under `PhpOpcua\Nodeset\`.
+
+## 3. Quick start
+
+```php
+use PhpOpcua\Client\ClientBuilder;
+use PhpOpcua\Nodeset\Robotics\RoboticsRegistrar;
+use PhpOpcua\Nodeset\Robotics\RoboticsNodeIds;
+use PhpOpcua\Nodeset\Robotics\Enums\OperationalModeEnumeration;
+
+$client = ClientBuilder::create()
+    ->loadGeneratedTypes(new RoboticsRegistrar())
+    ->connect('opc.tcp://192.168.1.100:4840');
+
+// Reading a Variable typed against an OPC UA Enumeration returns a typed PHP enum
+$mode = $client->read('ns=2;s=OperationalMode')->getValue();
+// $mode === OperationalModeEnumeration::MANUAL_HIGH_SPEED  (case, not int)
+
+// Reading a Variable whose DataType is a Structure returns the matching DTO
+$axis = $client->read('ns=2;s=Axis1')->getValue();
+// $axis instanceof PhpOpcua\Nodeset\Robotics\DataTypes\AxisInformation === true
+
+// NodeId constants (per-spec, well-known)
+$client->read(RoboticsNodeIds::MOTION_DEVICE_SYSTEM_TYPE);
+```
+
+## 4. How registrars work
+
+Every `<Spec>Registrar` implements `PhpOpcua\Client\Repository\GeneratedTypeRegistrar`:
+
+```php
+interface GeneratedTypeRegistrar
+{
+    public function registerCodecs(ExtensionObjectRepository $repository): void;
+    public function dependencyRegistrars(): array;     // @return self[]
+    public function getEnumMappings(): array;          // [string $enumDataTypeNodeId => class-string]
+}
+```
+
+`ClientBuilder::loadGeneratedTypes(GeneratedTypeRegistrar ...$registrars): self` (added in `opcua-client` v4.4.0) walks each registrar's `dependencyRegistrars()` to build a topologically-sorted, deduplicated list, then calls `registerCodecs()` and merges the enum mappings into the client's typed-read pipeline.
+
+```php
+// Either of these works — the second is more explicit if you depend on multiple unrelated specs
+$builder->loadGeneratedTypes(new RoboticsRegistrar());                       // DI + Machinery auto-loaded
+$builder->loadGeneratedTypes(new RoboticsRegistrar(), new BACnetRegistrar()); // both branches resolved
+```
+
+The constructor takes an `only: bool` flag (default false). With `new RoboticsRegistrar(only: true)` the registrar skips dependency resolution — useful only when you've explicitly listed everything you need or you want to debug what's missing.
+
+## 5. Enums
+
+OPC UA's Enumeration types become PHP `enum: int` with TitleCase cases:
+
+```php
+namespace PhpOpcua\Nodeset\Robotics\Enums;
+
+enum AxisMotionProfileEnumeration: int
+{
+    case OTHER = 0;
+    case ROTARY = 1;
+    case ROTARY_ENDLESS = 2;
+    case LINEAR = 3;
+    case LINEAR_ENDLESS = 4;
+}
+```
+
+When a Variable's `DataType` attribute points at this enum's NodeId, `Client::read()` auto-casts the Int32 return value into the matching case. The mapping comes from each registrar's `getEnumMappings()`.
+
+To go from int → case explicitly:
+
+```php
+$case = AxisMotionProfileEnumeration::from($intValue);          // throws if no match
+$case = AxisMotionProfileEnumeration::tryFrom($intValue);       // null if no match
+```
+
+To enumerate all cases:
+
+```php
+foreach (AxisMotionProfileEnumeration::cases() as $case) { /* ... */ }
+```
+
+## 6. Typed DTOs (Structure DataTypes)
+
+OPC UA Structure DataTypes become `readonly class` DTOs:
+
+```php
+namespace PhpOpcua\Nodeset\Robotics\DataTypes;
+
+final readonly class AxisInformation implements WireSerializable
+{
+    public function __construct(
+        public string $name,
+        public float $minValue,
+        public float $maxValue,
+        public PhpOpcua\Nodeset\DI\Enums\EngineeringUnit $unit,
+        public ?string $description = null,
+    ) {}
+
+    // jsonSerialize() + fromWireArray() + wireTypeId() — Wire support for IPC / cache
+}
+```
+
+Public readonly properties (not getters). Optional fields are nullable. References to other-spec types use the full `PhpOpcua\Nodeset\…` namespace.
+
+## 7. ExtensionObject codecs
+
+Every Structure DataType has a matching binary codec implementing the core `ExtensionObjectCodec` interface:
+
+```php
+namespace PhpOpcua\Nodeset\Robotics\Codecs;
+
+final class AxisInformationCodec implements ExtensionObjectCodec
+{
+    public function typeId(): NodeId { /* the DataType's BinaryEncodingId */ }
+    public function encode(mixed $value): string { /* binary serialize the DTO */ }
+    public function decode(string $body): mixed { /* binary deserialize → DTO */ }
+}
+```
+
+Codecs are registered into the per-client `ExtensionObjectRepository` by the registrar's `registerCodecs()`. Once registered, every `read()` on a Variable holding an `ExtensionObject` of the matching `TypeId` decodes transparently into the DTO — `DataValue::getValue()` returns the typed object, not the raw `ExtensionObject`.
+
+## 8. NodeId constants
+
+Per-spec `<Spec>NodeIds.php` exposes the canonical well-known NodeIds:
+
+```php
+namespace PhpOpcua\Nodeset\Robotics;
+
+final class RoboticsNodeIds
+{
+    public const string MOTION_DEVICE_SYSTEM_TYPE = 'ns=20;i=1004';
+    public const string MOTION_DEVICE_TYPE        = 'ns=20;i=1002';
+    // …
+}
+```
+
+The `ns=` prefix is the canonical OPC UA namespace URI mapped to its standard numeric index (per the companion spec's published mapping). At runtime, the actual namespace index assigned by your server may differ — `Client::resolveNodeId()` (and the spec-aware translation logic in `loadGeneratedTypes()`) handles the remap. Use the constants for source readability; the runtime resolution is automatic.
+
+## 9. Dependency resolution
+
+Every companion spec stands on others. Robotics depends on DI and Machinery. MachineTool depends on Machinery, DI, and IA. BACnet depends on DI.
+
+Each registrar's `dependencyRegistrars()` returns the immediate dependencies:
+
+```php
+class RoboticsRegistrar implements GeneratedTypeRegistrar
+{
+    public function dependencyRegistrars(): array
+    {
+        return [
+            new \PhpOpcua\Nodeset\DI\DIRegistrar(),
+            new \PhpOpcua\Nodeset\Machinery\MachineryRegistrar(),
+        ];
+    }
+}
+```
+
+`ClientBuilder::loadGeneratedTypes()` walks the graph transitively, deduplicates by class name, topo-sorts, and registers codecs in dependency order. No duplicate registration. No order-sensitive caller code.
+
+For the rare case you want to load just one spec without its dependencies (debugging, minimal builds): `new <Spec>Registrar(only: true)`.
+
+## 10. Re-generation
+
+The committed `src/` PHP files are deterministic output of `generate.php`. To re-generate from the bundled `UA-Nodeset/` XML:
+
+```
+composer generate
+```
+
+The script:
+
+1. Walks `UA-Nodeset/Schema/*.NodeSet2.xml`
+2. For each file, identifies the namespace URI and spec name from the file metadata
+3. Parses every `<UAEnumeration>`, `<UADataType>`, `<UAVariable>`, etc.
+4. Emits PHP into `src/<SpecName>/` with deterministic ordering
+5. Updates the bundled `composer.json` autoload entries if new specs were added
+
+Re-generation is idempotent: same input XML → same output PHP, byte-for-byte. CI runs `composer generate` then `git diff --exit-code` to verify drift.
+
+### Adding a new companion spec
+
+1. Drop the `<NewSpec>.NodeSet2.xml` under `UA-Nodeset/Schema/`
+2. Run `composer generate`
+3. Inspect the diff — a new `src/<NewSpec>/` directory should appear
+4. Commit, push
+
+If the spec depends on others not yet in `UA-Nodeset/`, add those first (the upstream `UA-Nodeset` repository typically already has them — sync via the git submodule update).
+
+## 11. Wire / IPC compatibility
+
+Every generated DTO implements `PhpOpcua\Client\Wire\WireSerializable` so it travels safely through:
+
+- `php-opcua/opcua-session-manager` — daemon-mediated `ManagedClient` round-trips
+- PSR-16 cache (via `WireCacheCodec` in the core — JSON-gated by `WireTypeRegistry` allowlist)
+- Any IPC path that uses the wire registry
+
+The core's `WireTypeRegistry` cannot know about every nodeset DTO statically — they get registered at runtime as part of `loadGeneratedTypes()`. The same registrar that wires the binary codec also registers the wire type. Unknown payloads on the wire are rejected, never `unserialize()`d.
+
+## 12. Architecture
+
+| Folder | Purpose |
+|---|---|
+| `src/<Spec>/` (×51) | Per-spec namespace — Enums, DataTypes, Codecs, Registrar, NodeIds |
+| `UA-Nodeset/` | OPC Foundation NodeSet2 XML sources (vendored / git submodule) |
+| `generate.php` | The generator. Run via `composer generate`. |
+| `docs/` | Usage, regeneration, reference markdown |
+| `assets/` | Brand SVG / PNG |
+| `composer.json` | Autoload `PhpOpcua\Nodeset\` → `src/`; `composer require php-opcua/opcua-client: ^4.4` |
+| `LICENSE` | MIT (generated PHP) |
+| `LICENSE.OPC-Foundation` | MIT (NodeSet2 XML sources) |
+
+## 13. Comparison with manual codec registration
+
+Without nodeset:
+
+```php
+// You'd have to write each codec by hand…
+$client->getRepository()->register(new MyAxisInformationCodec());
+$client->getRepository()->register(new MyMotionDeviceTypeCodec());
+// … and discover which enum maps to which DataType NodeId, and keep the
+//   list of well-known NodeIds yourself, and update it when the spec rev'd.
+```
+
+With nodeset:
+
+```php
+$client = ClientBuilder::create()->loadGeneratedTypes(new RoboticsRegistrar());
+// Done. Every Structure read returns a typed DTO. Every Int32 read against
+// an enum NodeId returns the matching case. NodeId constants are spec-stable.
+```
+
+If the spec rev's, drop the new XML, `composer generate`, commit. No application-code change.
+
+## 14. Limits / non-goals
+
+- **Read-only library.** No runtime parsing of NodeSet2.xml. The bundled `UA-Nodeset/` is a snapshot at package release time — re-generate after `git pull` of the upstream `UA-Nodeset`.
+- **Spec coverage = what's in `UA-Nodeset/`.** Vendor-specific extensions are not shipped. Use `opcua-cli generate:nodeset` for one-off vendor XML.
+- **Spec versioning** follows the OPC Foundation's NodeSet release calendar. A spec rev that introduces new Structure DataTypes or breaks enum cases shows up in the next minor of this package.
+- **`only: true`** is a debug knob. Production code should always let the registrar walk its dependencies.
+
+## 15. Links
+
+- Repository: https://github.com/php-opcua/opcua-client-nodeset
+- Documentation: https://github.com/php-opcua/opcua-client-nodeset/tree/master/docs (or https://www.php-opcua.com/documentation/opcua-client-nodeset)
+- Issues: https://github.com/php-opcua/opcua-client-nodeset/issues
+- Packagist: https://packagist.org/packages/php-opcua/opcua-client-nodeset
+- Upstream NodeSet2 source: https://github.com/OPCFoundation/UA-Nodeset

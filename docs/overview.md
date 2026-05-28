@@ -63,7 +63,7 @@ src/<Spec>/
 ```
 <!-- @endcode-block -->
 
-Counts at v4.3.0:
+Counts at v4.4.0:
 
 | Artefact         | Total |
 | ---------------- | ----- |

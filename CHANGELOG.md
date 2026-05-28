@@ -1,5 +1,12 @@
 # Changelog
 
+## [v4.4.0] - 2026-05-28
+
+### Changed
+
+- Bumped minimum `php-opcua/opcua-client` dependency from `^4.3.0` to `^4.4.0` and `php-opcua/opcua-cli` dev dependency from `^4.3.0` to `^4.4.0` to align with the lock-step release of the v4.4.0 ecosystem.
+- No code changes or regeneration required — this package contains only pre-generated types, and the public API surface it consumes (`PhpOpcua\Client\Repository\ExtensionObjectRepository`, `PhpOpcua\Client\Repository\GeneratedTypeRegistrar`, `PhpOpcua\Client\Encoding\BinaryDecoder`, `PhpOpcua\Client\Encoding\BinaryEncoder`, `PhpOpcua\Client\Encoding\ExtensionObjectCodec`) is unaffected by the v4.4.0 additions (`AggregateModule`, `HistoryUpdate` methods, `FileTransferModule`, transport seam — see `php-opcua/opcua-client` v4.4.0 CHANGELOG for details).
+
 ## [v4.3.0] - 2026-04-24
 
 ### Changed
