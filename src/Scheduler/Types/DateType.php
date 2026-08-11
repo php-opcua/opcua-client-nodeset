@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace PhpOpcua\Nodeset\Scheduler\Types;
 
+use PhpOpcua\Nodeset\Scheduler\Enums;
+
 /**
  * DTO for the DateType structured data type.
  *

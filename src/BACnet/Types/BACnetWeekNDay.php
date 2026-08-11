@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace PhpOpcua\Nodeset\BACnet\Types;
 
+use PhpOpcua\Nodeset\BACnet\Enums;
+
 /**
  * DTO for the BACnetWeekNDay structured data type.
  *

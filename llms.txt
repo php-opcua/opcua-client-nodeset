@@ -118,7 +118,7 @@ Add a new companion spec: drop the `<Spec>.NodeSet2.xml` under `UA-Nodeset/Schem
 
 ## Related packages
 
-- `php-opcua/opcua-client` — the OPC UA client (this package targets v4.4+). The `loadGeneratedTypes()` builder method and `GeneratedTypeRegistrar` interface live there.
+- `php-opcua/opcua-client` — the OPC UA client (this package targets v4.5+). The `loadGeneratedTypes()` builder method and `GeneratedTypeRegistrar` interface live there.
 - `php-opcua/opcua-cli` — CLI tool. `opcua-cli generate:nodeset <file.NodeSet2.xml>` runs the same generator against an arbitrary NodeSet2.xml (e.g. a vendor-specific export).
 - `php-opcua/opcua-session-manager` — the daemon-mediated client. Generated codecs work transparently through `ManagedClient` (codecs are registered daemon-side; results decode via the wire registry).
 - `php-opcua/laravel-opcua` / `php-opcua/symfony-opcua` — framework integrations. `Opcua::connect()->loadGeneratedTypes(...)` works the same way.
@@ -126,7 +126,7 @@ Add a new companion spec: drop the `<Spec>.NodeSet2.xml` under `UA-Nodeset/Schem
 ## Requirements
 
 - PHP >= 8.2
-- `php-opcua/opcua-client` ^4.4
+- `php-opcua/opcua-client` ^4.5
 
 ## License
 

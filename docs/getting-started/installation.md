@@ -73,7 +73,7 @@ the package. Run `composer dump-autoload` and try again.
 ## Versioning constraint
 
 The package's major and minor versions track `opcua-client`. The
-Composer constraint is `^4.4.0`; same-line patches are picked up
+Composer constraint is `^4.5.0`; same-line patches are picked up
 automatically. See [Reference ·
 Versioning](../reference/versioning.md) for the compatibility
 policy across major bumps.
@@ -83,7 +83,7 @@ constraint here:
 
 <!-- @code-block language="bash" label="terminal — pinning" -->
 ```bash
-composer require php-opcua/opcua-client:^4.4 php-opcua/opcua-client-nodeset:^4.4
+composer require php-opcua/opcua-client:^4.5 php-opcua/opcua-client-nodeset:^4.5
 ```
 <!-- @endcode-block -->
 
@@ -100,7 +100,7 @@ composer require php-opcua/opcua-client:^4.4 php-opcua/opcua-client-nodeset:^4.4
 
 ## Memory and autoload cost
 
-The package is **807 PHP files** at v4.4.0 (309 enums, 193 DTOs,
+The package is **807 PHP files** at v4.5.0 (309 enums, 193 DTOs,
 193 codecs, 56 registrars, 56 NodeIds classes). They are loaded
 **lazily** via Composer's PSR-4 autoloader — a class is read from
 disk only when first referenced. Using one specification's

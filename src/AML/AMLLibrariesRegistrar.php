@@ -44,7 +44,7 @@ class AMLLibrariesRegistrar implements GeneratedTypeRegistrar
     public function dependencyRegistrars(): array
     {
         return [
-            new AMLRegistrar(),
+            new AMLBaseTypesRegistrar(),
         ];
     }
 }

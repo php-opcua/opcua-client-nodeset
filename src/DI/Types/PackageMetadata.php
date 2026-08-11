@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace PhpOpcua\Nodeset\DI\Types;
 
+use PhpOpcua\Nodeset\DI\Enums;
+
 /**
  * DTO for the PackageMetadata structured data type.
  *

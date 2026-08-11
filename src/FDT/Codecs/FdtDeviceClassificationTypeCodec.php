@@ -7,6 +7,7 @@ namespace PhpOpcua\Nodeset\FDT\Codecs;
 use PhpOpcua\Client\Encoding\BinaryDecoder;
 use PhpOpcua\Client\Encoding\BinaryEncoder;
 use PhpOpcua\Client\Encoding\ExtensionObjectCodec;
+use PhpOpcua\Nodeset\FDT\Enums;
 use PhpOpcua\Nodeset\FDT\Types\FdtDeviceClassificationType;
 
 /**

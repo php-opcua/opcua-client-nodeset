@@ -7,6 +7,7 @@ namespace PhpOpcua\Nodeset\PADIM\Codecs;
 use PhpOpcua\Client\Encoding\BinaryDecoder;
 use PhpOpcua\Client\Encoding\BinaryEncoder;
 use PhpOpcua\Client\Encoding\ExtensionObjectCodec;
+use PhpOpcua\Nodeset\PADIM\Enums;
 use PhpOpcua\Nodeset\PADIM\Types\ChemicalSubstanceDataType;
 
 /**

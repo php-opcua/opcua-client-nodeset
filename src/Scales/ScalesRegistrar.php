@@ -55,7 +55,7 @@ class ScalesRegistrar implements GeneratedTypeRegistrar
     public function dependencyRegistrars(): array
     {
         return [
-            new \PhpOpcua\Nodeset\DI\DIRegistrar(),
+            new \PhpOpcua\Nodeset\DI\DiRegistrar(),
             new \PhpOpcua\Nodeset\IA\IARegistrar(),
             new \PhpOpcua\Nodeset\Machinery\MachineryRegistrar(),
             new \PhpOpcua\Nodeset\PackML\PackMLRegistrar(),

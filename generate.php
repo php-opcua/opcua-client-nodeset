@@ -95,7 +95,13 @@ foreach ($dirs as $dir) {
     }
 }
 
-// Post-process: remove dependency references to non-existent registrars
+// Post-process: repair the casing of dependency references, and remove the ones
+// that point at a specification we do not generate.
+//
+// The generator derives the referenced registrar name from the namespace segment
+// (DI -> DIRegistrar) while the class itself is named after the specification
+// (DiRegistrar). PSR-4 resolves that on a case-insensitive filesystem and fails
+// on Linux, so match the reference against the file that actually exists.
 echo PHP_EOL;
 echo "Validating dependency references..." . PHP_EOL;
 
@@ -104,14 +110,71 @@ foreach (glob("{$srcDir}/*/*Registrar.php") as $file) {
     $content = file_get_contents($file);
     $original = $content;
 
-    $content = preg_replace_callback(
-        '/^\s*new \\\\PhpOpcua\\\\Nodeset\\\\([^\\\\]+)\\\\[^(]+Registrar\(\),?\n/m',
-        function (array $match) use ($srcDir): string {
-            $depDir = $match[1];
-            if (is_dir("{$srcDir}/{$depDir}")) {
-                return $match[0];
+    $ownDir = basename(dirname($file));
+    $ownClass = basename($file, '.php');
+
+    $resolve = static function (string $depDir, string $depClass) use ($srcDir, $ownClass): ?string {
+        if (! is_dir("{$srcDir}/{$depDir}")) {
+            return null;
+        }
+
+        // Resolution goes through the names glob() reports, never through
+        // is_file() on the referenced name: on a case-insensitive filesystem the
+        // latter confirms `DIRegistrar.php` while the file on disk — and so the
+        // class — is `DiRegistrar`, which then fails to autoload everywhere else.
+        $candidates = [];
+        foreach (glob("{$srcDir}/{$depDir}/*Registrar.php") as $candidate) {
+            $name = basename($candidate, '.php');
+            if ($name !== $ownClass) {
+                $candidates[] = $name;
             }
-            return '';
+        }
+
+        if (in_array($depClass, $candidates, true)) {
+            return $depClass;
+        }
+
+        foreach ($candidates as $name) {
+            if (strcasecmp($name, $depClass) === 0) {
+                return $name;
+            }
+        }
+
+        // A spec split across several nodesets (AML -> AMLBaseTypes + AMLLibraries)
+        // names no registrar after the spec itself. Fall back to the registrars
+        // whose name extends it, and only when that leaves exactly one candidate.
+        $stem = substr($depClass, 0, -strlen('Registrar'));
+        $extending = [];
+
+        foreach ($candidates as $name) {
+            if ($stem !== '' && stripos($name, $stem) === 0) {
+                $extending[] = $name;
+            }
+        }
+
+        return count($extending) === 1 ? $extending[0] : null;
+    };
+
+    $content = preg_replace_callback(
+        '/^(\s*new \\\\PhpOpcua\\\\Nodeset\\\\)([^\\\\]+)(\\\\)([^(]+Registrar)(\(\),?\n)/m',
+        function (array $match) use ($resolve): string {
+            [, $prefix, $depDir, $separator, $depClass, $suffix] = $match;
+            $resolved = $resolve($depDir, $depClass);
+
+            return $resolved === null ? '' : $prefix . $depDir . $separator . $resolved . $suffix;
+        },
+        $content,
+    );
+
+    // Same-namespace dependencies are emitted unqualified, so the pattern above
+    // never sees them.
+    $content = preg_replace_callback(
+        '/^(\s*new )([A-Za-z_][A-Za-z0-9_]*Registrar)(\(\),?\n)/m',
+        function (array $match) use ($resolve, $ownDir): string {
+            [, $prefix, $depClass, $suffix] = $match;
+            $resolved = $resolve($ownDir, $depClass);
+
+            return $resolved === null ? '' : $prefix . $resolved . $suffix;
         },
         $content,
     );
@@ -124,6 +187,56 @@ foreach (glob("{$srcDir}/*/*Registrar.php") as $file) {
     }
 }
 echo "Cleaned {$fixed} registrar(s) with missing dependencies." . PHP_EOL;
+
+// Post-process: import the spec's Enums namespace into the codecs and DTOs that
+// reference it relatively.
+//
+// Codecs live in ...\<Spec>\Codecs and DTOs in ...\<Spec>\Types, and both address
+// enums as `Enums\Foo`, which PHP resolves against the *current* namespace —
+// ...\<Spec>\Codecs\Enums / ...\<Spec>\Types\Enums, neither of which exists. In a
+// DTO that makes the declared property type unsatisfiable, so the DTO cannot be
+// constructed at all. A namespace import makes the existing references resolve
+// without touching the bodies.
+echo PHP_EOL;
+echo "Validating enum references..." . PHP_EOL;
+
+$imported = 0;
+foreach (['Codecs' => '*Codec.php', 'Types' => '*.php'] as $subDir => $pattern) {
+    foreach (glob("{$srcDir}/*/{$subDir}/{$pattern}") as $file) {
+        $content = file_get_contents($file);
+
+        if (! preg_match('/(?<![\\\\\w])Enums\\\\\w+/', $content)) {
+            continue;
+        }
+
+        if (! preg_match('/namespace\s+(PhpOpcua\\\\Nodeset\\\\[^\\\\]+)\\\\' . $subDir . ';/', $content, $ns)) {
+            continue;
+        }
+
+        $enumsNamespace = $ns[1] . '\\Enums';
+
+        if (str_contains($content, "use {$enumsNamespace};")) {
+            continue;
+        }
+
+        // Codecs carry a use block; DTOs are generated without one, so anchor on
+        // the namespace declaration instead.
+        if (preg_match_all('/^use [^;]+;$/m', $content, $uses, PREG_OFFSET_CAPTURE)) {
+            $last = end($uses[0]);
+            $offset = $last[1] + strlen($last[0]);
+            $insert = "\nuse {$enumsNamespace};";
+        } else {
+            $offset = strpos($content, $ns[0]) + strlen($ns[0]);
+            $insert = "\n\nuse {$enumsNamespace};";
+        }
+
+        file_put_contents($file, substr($content, 0, $offset) . $insert . substr($content, $offset));
+
+        echo "  Imported {$enumsNamespace} into {$subDir}/" . basename($file) . PHP_EOL;
+        $imported++;
+    }
+}
+echo "Imported the Enums namespace into {$imported} file(s)." . PHP_EOL;
 
 // Format generated code
 echo PHP_EOL;

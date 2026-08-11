@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace PhpOpcua\Nodeset\TMC\Types;
 
+use PhpOpcua\Nodeset\TMC\Enums;
+
 /**
  * DTO for the MaterialStorageBufferDataType structured data type.
  *

@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace PhpOpcua\Nodeset\CAS\Types;
 
+use PhpOpcua\Nodeset\CAS\Enums;
+
 /**
  * DTO for the FilterClassDataType structured data type.
  *

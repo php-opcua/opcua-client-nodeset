@@ -7,6 +7,7 @@ namespace PhpOpcua\Nodeset\BACnet\Codecs;
 use PhpOpcua\Client\Encoding\BinaryDecoder;
 use PhpOpcua\Client\Encoding\BinaryEncoder;
 use PhpOpcua\Client\Encoding\ExtensionObjectCodec;
+use PhpOpcua\Nodeset\BACnet\Enums;
 use PhpOpcua\Nodeset\BACnet\Types\BACnetEventParameterChangeOfLifeSafety;
 
 /**

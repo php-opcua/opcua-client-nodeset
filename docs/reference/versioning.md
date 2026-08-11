@@ -29,10 +29,11 @@ match the latest `opcua-client` release at the time:
 | `4.2.x`        | `4.2.x`                |
 | `4.3.x`        | `4.3.x`                |
 | `4.4.x`        | `4.4.x`                |
+| `4.5.x`        | `4.5.x`                |
 
-Patch versions are independent — a `4.4.1` of either package does
-not require a `4.4.1` of the other. The Composer constraint
-`^4.4` accepts any patch.
+Patch versions are independent — a `4.5.1` of either package does
+not require a `4.5.1` of the other. The Composer constraint
+`^4.5` accepts any patch.
 
 ## Why the lockstep
 
@@ -77,6 +78,17 @@ adds `AggregateModule`, `HistoryUpdate`, `FileTransferModule`, and
 the `ClientTransportInterface` seam, but none of these touch the
 `Repository\*` / `Encoding\*` surface this package consumes.)
 
+v4.5.0 held the same way. It is `opcua-client`'s security-hardening
+release — session and channel verification, typed `PublishResult`
+notifications, `final` wire DTOs — and none of that is in the
+`Repository\*` / `Encoding\*` contract either. The only change
+inside the contract was a PHPDoc narrowing on
+`ExtensionObjectCodec::decode()`, from `object|array` to
+`object|array<string, mixed>`, which the generated codecs already
+satisfy. The v4.5.0 release does ship generated-code changes, but
+they fix pre-existing defects found while verifying the bump on a
+case-sensitive filesystem — see the CHANGELOG.
+
 ## When the output does change
 
 A few categories of upstream change produce visible diffs in
@@ -95,20 +107,20 @@ diff is "no change", the CHANGELOG says so explicitly.
 
 ## How to constrain in your application
 
-For an application using one of `4.4.x`:
+For an application using one of `4.5.x`:
 
 <!-- @code-block language="text" label="composer.json" -->
 ```text
 {
     "require": {
-        "php-opcua/opcua-client": "^4.4",
-        "php-opcua/opcua-client-nodeset": "^4.4"
+        "php-opcua/opcua-client": "^4.5",
+        "php-opcua/opcua-client-nodeset": "^4.5"
     }
 }
 ```
 <!-- @endcode-block -->
 
-The two `^4.4` constraints stay in sync — every patch ships
+The two `^4.5` constraints stay in sync — every patch ships
 together. Allowing `^4` on both would technically work but loses
 the lockstep guarantee; pin to the same major+minor explicitly.
 
@@ -121,12 +133,12 @@ distribution-compatible with the published version.
 
 ## What an upgrade looks like
 
-Upgrading from `4.2.x` to `4.3.x` (the most recent transition):
+Upgrading from `4.4.x` to `4.5.x` (the most recent transition):
 
 <!-- @steps -->
 - **Bump both packages in `composer.json`.**
 
-  `composer require php-opcua/opcua-client:^4.4 php-opcua/opcua-client-nodeset:^4.4`.
+  `composer require php-opcua/opcua-client:^4.5 php-opcua/opcua-client-nodeset:^4.5`.
 
 - **Run `composer update`.**
 

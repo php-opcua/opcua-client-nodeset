@@ -7,6 +7,7 @@ namespace PhpOpcua\Nodeset\Scheduler\Codecs;
 use PhpOpcua\Client\Encoding\BinaryDecoder;
 use PhpOpcua\Client\Encoding\BinaryEncoder;
 use PhpOpcua\Client\Encoding\ExtensionObjectCodec;
+use PhpOpcua\Nodeset\Scheduler\Enums;
 use PhpOpcua\Nodeset\Scheduler\Types\DateType;
 
 /**

@@ -63,7 +63,7 @@ src/<Spec>/
 ```
 <!-- @endcode-block -->
 
-Counts at v4.4.0:
+Counts at v4.5.0:
 
 | Artefact         | Total |
 | ---------------- | ----- |
@@ -119,7 +119,7 @@ registrar is the **only** thing that turns the generated types on.
 ## Versioning
 
 This package's major and minor versions track `opcua-client`. When
-`opcua-client` ships a v4.4, this package ships a v4.4 — usually
+`opcua-client` ships a v4.5, this package ships a v4.5 — usually
 without regeneration, because the runtime contract
 (`Repository\ExtensionObjectRepository`, `Encoding\ExtensionObjectCodec`,
 `Repository\GeneratedTypeRegistrar`) is stable. See

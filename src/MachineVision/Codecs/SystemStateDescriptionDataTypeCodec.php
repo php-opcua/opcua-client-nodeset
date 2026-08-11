@@ -7,6 +7,7 @@ namespace PhpOpcua\Nodeset\MachineVision\Codecs;
 use PhpOpcua\Client\Encoding\BinaryDecoder;
 use PhpOpcua\Client\Encoding\BinaryEncoder;
 use PhpOpcua\Client\Encoding\ExtensionObjectCodec;
+use PhpOpcua\Nodeset\MachineVision\Enums;
 use PhpOpcua\Nodeset\MachineVision\Types\SystemStateDescriptionDataType;
 
 /**

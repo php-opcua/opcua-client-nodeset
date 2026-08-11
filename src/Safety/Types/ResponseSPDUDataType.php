@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace PhpOpcua\Nodeset\Safety\Types;
 
+use PhpOpcua\Nodeset\Safety\Enums;
+
 /**
  * DTO for the ResponseSPDUDataType structured data type.
  *

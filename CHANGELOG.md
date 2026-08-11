@@ -1,5 +1,32 @@
 # Changelog
 
+## [v4.5.0] - 2026-08-11
+
+### Changed
+
+- Bumped minimum `php-opcua/opcua-client` dependency from `^4.4.0` to `^4.5.0` and `php-opcua/opcua-cli` dev dependency from `^4.4.0` to `^4.5.0` to align with the lock-step release of the v4.5.0 ecosystem.
+- No regeneration required by the bump itself. The public API surface this package consumes (`PhpOpcua\Client\Repository\ExtensionObjectRepository`, `PhpOpcua\Client\Repository\GeneratedTypeRegistrar`, `PhpOpcua\Client\Encoding\BinaryDecoder`, `PhpOpcua\Client\Encoding\BinaryEncoder`, `PhpOpcua\Client\Encoding\ExtensionObjectCodec`) is unaffected by v4.5.0 — the security hardening, the typed `PublishResult` notifications and the `final` wire DTOs are all outside it. `ExtensionObjectCodec::decode()` only had its return PHPDoc narrowed from `object|array` to `object|array<string, mixed>`, which the generated codecs already satisfy.
+- Verified end-to-end against `opcua-client` v4.5.0: all 56 registrars load, all 193 codecs implement `ExtensionObjectCodec`, all 309 enum mappings resolve, all 67 dependency edges resolve, and 93 codecs decode through the v4.5.0 `BinaryDecoder`. `composer format:check` passes on all 807 generated files.
+
+### Fixed
+
+Three defects in the generated code, all pre-existing and all specific to case-sensitive filesystems or to PHP's namespace resolution. They were found while verifying the v4.5.0 bump on Linux; a case-insensitive filesystem hid the first two.
+
+- **Registrar dependency references did not resolve (32 references across 32 files).** `dependencyRegistrars()` referenced `PhpOpcua\Nodeset\DI\DIRegistrar` (31 files) and `PhpOpcua\Nodeset\GDS\GDSRegistrar` (1 file), but the classes are named after the specification — `DiRegistrar` and `GdsRegistrar`. On Linux, calling `dependencyRegistrars()` on any of those 32 registrars raised `Error: Class not found`, breaking automatic dependency resolution for 32 of the 51 specifications.
+- **`AMLLibrariesRegistrar` referenced a registrar that does not exist.** The AML specification ships as two nodesets; `AMLLibraries` declares a `RequiredModel` of `http://opcfoundation.org/UA/AML/`, which is the model URI of `AMLBaseTypes`. The generator emitted `new AMLRegistrar()` from the model URI path segment instead of `new AMLBaseTypesRegistrar()`.
+- **Every DTO with an enum field was unconstructible, and its codec could not decode (25 DTOs, 53 fields, 25 codecs).** Codecs live in `PhpOpcua\Nodeset\<Spec>\Codecs` and DTOs in `PhpOpcua\Nodeset\<Spec>\Types`; both address enums relatively as `Enums\Foo`, which PHP resolves against the *current* namespace — `...\Codecs\Enums` and `...\Types\Enums`, neither of which exists. In a codec that raised `Error: Class not found` on decode. In a DTO it was worse: the declared property type resolved to a class that does not exist, so **no value could ever satisfy it** and constructing the DTO always threw `TypeError`, whatever the caller passed. Both now import the specification's `Enums` namespace, so the existing references resolve without touching any declaration or method body. Affected specs: AutoID, BACnet, CAS, DI, ECM, FDI, FDT, I4AAS, MachineVision, PADIM, PROFINET, Safety, Scheduler, TMC.
+
+### Changed — generator
+
+`generate.php`'s dependency-validation pass previously only checked that the referenced specification *directory* existed, which is why all three defects above survived regeneration. It now:
+
+- resolves each reference against the registrar file that actually exists, repairing casing instead of only dropping references to specs that are not generated;
+- handles same-namespace (unqualified) references, which the old fully-qualified-only pattern never matched;
+- falls back, for a spec split across several nodesets, to the single registrar whose name extends the referenced one, excluding the referencing file itself;
+- imports the specification's `Enums` namespace into every codec **and DTO** that addresses enums relatively.
+
+The pass is idempotent on a correct tree, and reproduces the corrected tree byte-for-byte from one with the three defects re-injected.
+
 ## [v4.4.0] - 2026-05-28
 
 ### Changed

@@ -7,6 +7,7 @@ namespace PhpOpcua\Nodeset\CAS\Codecs;
 use PhpOpcua\Client\Encoding\BinaryDecoder;
 use PhpOpcua\Client\Encoding\BinaryEncoder;
 use PhpOpcua\Client\Encoding\ExtensionObjectCodec;
+use PhpOpcua\Nodeset\CAS\Enums;
 use PhpOpcua\Nodeset\CAS\Types\FilterClassDataType;
 
 /**

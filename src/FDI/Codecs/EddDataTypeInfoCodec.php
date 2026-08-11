@@ -7,6 +7,7 @@ namespace PhpOpcua\Nodeset\FDI\Codecs;
 use PhpOpcua\Client\Encoding\BinaryDecoder;
 use PhpOpcua\Client\Encoding\BinaryEncoder;
 use PhpOpcua\Client\Encoding\ExtensionObjectCodec;
+use PhpOpcua\Nodeset\FDI\Enums;
 use PhpOpcua\Nodeset\FDI\Types\EddDataTypeInfo;
 
 /**

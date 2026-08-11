@@ -7,6 +7,7 @@ namespace PhpOpcua\Nodeset\TMC\Codecs;
 use PhpOpcua\Client\Encoding\BinaryDecoder;
 use PhpOpcua\Client\Encoding\BinaryEncoder;
 use PhpOpcua\Client\Encoding\ExtensionObjectCodec;
+use PhpOpcua\Nodeset\TMC\Enums;
 use PhpOpcua\Nodeset\TMC\Types\DataDefinitionType;
 
 /**

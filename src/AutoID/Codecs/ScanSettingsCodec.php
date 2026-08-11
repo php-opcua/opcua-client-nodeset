@@ -7,6 +7,7 @@ namespace PhpOpcua\Nodeset\AutoID\Codecs;
 use PhpOpcua\Client\Encoding\BinaryDecoder;
 use PhpOpcua\Client\Encoding\BinaryEncoder;
 use PhpOpcua\Client\Encoding\ExtensionObjectCodec;
+use PhpOpcua\Nodeset\AutoID\Enums;
 use PhpOpcua\Nodeset\AutoID\Types\ScanSettings;
 
 /**

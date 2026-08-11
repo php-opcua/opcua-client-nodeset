@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace PhpOpcua\Nodeset\FDT\Types;
 
+use PhpOpcua\Nodeset\FDT\Enums;
+
 /**
  * DTO for the FdtDeviceClassificationType structured data type.
  *

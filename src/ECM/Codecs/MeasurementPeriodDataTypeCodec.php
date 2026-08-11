@@ -7,6 +7,7 @@ namespace PhpOpcua\Nodeset\ECM\Codecs;
 use PhpOpcua\Client\Encoding\BinaryDecoder;
 use PhpOpcua\Client\Encoding\BinaryEncoder;
 use PhpOpcua\Client\Encoding\ExtensionObjectCodec;
+use PhpOpcua\Nodeset\ECM\Enums;
 use PhpOpcua\Nodeset\ECM\Types\MeasurementPeriodDataType;
 
 /**

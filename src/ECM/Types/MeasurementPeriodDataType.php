@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace PhpOpcua\Nodeset\ECM\Types;
 
+use PhpOpcua\Nodeset\ECM\Enums;
+
 /**
  * DTO for the MeasurementPeriodDataType structured data type.
  *

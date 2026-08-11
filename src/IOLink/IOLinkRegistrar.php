@@ -45,7 +45,7 @@ class IOLinkRegistrar implements GeneratedTypeRegistrar
     public function dependencyRegistrars(): array
     {
         return [
-            new \PhpOpcua\Nodeset\DI\DIRegistrar(),
+            new \PhpOpcua\Nodeset\DI\DiRegistrar(),
         ];
     }
 }

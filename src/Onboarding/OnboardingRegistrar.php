@@ -50,7 +50,7 @@ class OnboardingRegistrar implements GeneratedTypeRegistrar
     public function dependencyRegistrars(): array
     {
         return [
-            new \PhpOpcua\Nodeset\GDS\GDSRegistrar(),
+            new \PhpOpcua\Nodeset\GDS\GdsRegistrar(),
         ];
     }
 }

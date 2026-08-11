@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace PhpOpcua\Nodeset\PROFINET\Types;
 
+use PhpOpcua\Nodeset\PROFINET\Enums;
+
 /**
  * DTO for the PnDeviceDiagnosisDataType structured data type.
  *

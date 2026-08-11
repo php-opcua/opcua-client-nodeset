@@ -7,6 +7,7 @@ namespace PhpOpcua\Nodeset\PROFINET\Codecs;
 use PhpOpcua\Client\Encoding\BinaryDecoder;
 use PhpOpcua\Client\Encoding\BinaryEncoder;
 use PhpOpcua\Client\Encoding\ExtensionObjectCodec;
+use PhpOpcua\Nodeset\PROFINET\Enums;
 use PhpOpcua\Nodeset\PROFINET\Types\PnDeviceDiagnosisDataType;
 
 /**

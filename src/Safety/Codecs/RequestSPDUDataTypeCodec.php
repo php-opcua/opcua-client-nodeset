@@ -7,6 +7,7 @@ namespace PhpOpcua\Nodeset\Safety\Codecs;
 use PhpOpcua\Client\Encoding\BinaryDecoder;
 use PhpOpcua\Client\Encoding\BinaryEncoder;
 use PhpOpcua\Client\Encoding\ExtensionObjectCodec;
+use PhpOpcua\Nodeset\Safety\Enums;
 use PhpOpcua\Nodeset\Safety\Types\RequestSPDUDataType;
 
 /**

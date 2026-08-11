@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace PhpOpcua\Nodeset\PADIM\Types;
 
+use PhpOpcua\Nodeset\PADIM\Enums;
+
 /**
  * DTO for the ChemicalSubstanceDataType structured data type.
  *
