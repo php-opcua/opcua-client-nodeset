@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace PhpOpcua\Nodeset\Woodworking\Types;
 
+use PhpOpcua\Client\Types\LocalizedText;
+
 /**
  * DTO for the WwMessageArgumentValueDataType structured data type.
  *
@@ -22,13 +24,13 @@ readonly class WwMessageArgumentValueDataType
         public int $UInt32,
         public int $UInt64,
         public int $Byte,
-        public \DateTimeImmutable $DateTime,
+        public ?\DateTimeImmutable $DateTime,
         public string $Guid,
         public LocalizedText $LocalizedText,
         public float $Double,
         public float $Float,
-        public string $String,
-        public string $Other,
+        public ?string $String,
+        public ?string $Other,
     ) {
     }
 }

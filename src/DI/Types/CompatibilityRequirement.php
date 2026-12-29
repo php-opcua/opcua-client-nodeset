@@ -14,7 +14,7 @@ use PhpOpcua\Nodeset\DI\Enums;
 readonly class CompatibilityRequirement
 {
     public function __construct(
-        public string $Variable,
+        public ?string $Variable,
         public array $Values,
         public Enums\ComparisonOperation $Operation,
     ) {

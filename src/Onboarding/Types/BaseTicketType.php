@@ -12,13 +12,13 @@ namespace PhpOpcua\Nodeset\Onboarding\Types;
 readonly class BaseTicketType
 {
     public function __construct(
-        public string $ManufacturerName,
-        public string $ModelName,
-        public string $ModelVersion,
-        public string $HardwareRevision,
-        public string $SoftwareRevision,
-        public string $SerialNumber,
-        public \DateTimeImmutable $ManufactureDate,
+        public ?string $ManufacturerName,
+        public ?string $ModelName,
+        public ?string $ModelVersion,
+        public ?string $HardwareRevision,
+        public ?string $SoftwareRevision,
+        public ?string $SerialNumber,
+        public ?\DateTimeImmutable $ManufactureDate,
         public array $Authorities,
     ) {
     }

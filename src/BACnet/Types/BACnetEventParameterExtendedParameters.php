@@ -17,7 +17,7 @@ readonly class BACnetEventParameterExtendedParameters
         public bool $Boolean,
         public float $Double,
         public array $Octed,
-        public string $CharacterString,
+        public ?string $CharacterString,
         public mixed $BitString,
         public int $Enum,
         public mixed $Date,

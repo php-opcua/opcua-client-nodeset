@@ -12,8 +12,8 @@ namespace PhpOpcua\Nodeset\AutoID\Types;
 readonly class ScanData
 {
     public function __construct(
-        public string $ByteString,
-        public string $String,
+        public ?string $ByteString,
+        public ?string $String,
         public mixed $Epc,
         public mixed $Custom,
     ) {

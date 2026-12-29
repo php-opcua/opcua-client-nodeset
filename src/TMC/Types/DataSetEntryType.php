@@ -12,7 +12,7 @@ namespace PhpOpcua\Nodeset\TMC\Types;
 readonly class DataSetEntryType
 {
     public function __construct(
-        public string $ID,
+        public ?string $ID,
         public mixed $Value,
     ) {
     }

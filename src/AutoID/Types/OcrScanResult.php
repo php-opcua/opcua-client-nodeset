@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace PhpOpcua\Nodeset\AutoID\Types;
 
+use PhpOpcua\Client\Types\NodeId;
+
 /**
  * DTO for the OcrScanResult structured data type.
  *

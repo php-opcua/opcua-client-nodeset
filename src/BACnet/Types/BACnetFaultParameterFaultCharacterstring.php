@@ -12,7 +12,7 @@ namespace PhpOpcua\Nodeset\BACnet\Types;
 readonly class BACnetFaultParameterFaultCharacterstring
 {
     public function __construct(
-        public string $Fault_characterstring,
+        public ?string $Fault_characterstring,
     ) {
     }
 }

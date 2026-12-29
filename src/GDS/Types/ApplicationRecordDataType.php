@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace PhpOpcua\Nodeset\GDS\Types;
 
+use PhpOpcua\Client\Types\NodeId;
+
 /**
  * DTO for the ApplicationRecordDataType structured data type.
  *
@@ -13,10 +15,10 @@ readonly class ApplicationRecordDataType
 {
     public function __construct(
         public NodeId $ApplicationId,
-        public string $ApplicationUri,
+        public ?string $ApplicationUri,
         public mixed $ApplicationType,
         public array $ApplicationNames,
-        public string $ProductUri,
+        public ?string $ProductUri,
         public array $DiscoveryUrls,
         public array $ServerCapabilities,
     ) {

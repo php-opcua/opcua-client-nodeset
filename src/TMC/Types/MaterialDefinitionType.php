@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace PhpOpcua\Nodeset\TMC\Types;
 
+use PhpOpcua\Client\Types\LocalizedText;
+
 /**
  * DTO for the MaterialDefinitionType structured data type.
  *
@@ -12,8 +14,8 @@ namespace PhpOpcua\Nodeset\TMC\Types;
 readonly class MaterialDefinitionType
 {
     public function __construct(
-        public string $ID,
-        public string $MES_ID,
+        public ?string $ID,
+        public ?string $MES_ID,
         public LocalizedText $Description,
         public mixed $BaseUnitOfMeasure,
         public bool $BatchManaged,

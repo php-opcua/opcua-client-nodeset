@@ -12,9 +12,9 @@ namespace PhpOpcua\Nodeset\Scales\Types;
 readonly class PrintableWeightType
 {
     public function __construct(
-        public string $Gross,
-        public string $Net,
-        public string $Tare,
+        public ?string $Gross,
+        public ?string $Net,
+        public ?string $Tare,
     ) {
     }
 }

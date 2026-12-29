@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace PhpOpcua\Nodeset\MachineVision\Types;
 
+use PhpOpcua\Client\Types\LocalizedText;
+
 /**
  * DTO for the BinaryIdBaseDataType structured data type.
  *

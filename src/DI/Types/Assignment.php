@@ -12,7 +12,7 @@ namespace PhpOpcua\Nodeset\DI\Types;
 readonly class Assignment
 {
     public function __construct(
-        public string $Subpackage,
+        public ?string $Subpackage,
         public ?int $InstallationOrder,
         public array $Targets,
     ) {

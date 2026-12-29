@@ -12,10 +12,10 @@ namespace PhpOpcua\Nodeset\LADS\Types;
 readonly class SampleInfoType
 {
     public function __construct(
-        public string $ContainerId,
-        public string $SampleId,
-        public string $Position,
-        public string $CustomData,
+        public ?string $ContainerId,
+        public ?string $SampleId,
+        public ?string $Position,
+        public ?string $CustomData,
     ) {
     }
 }

@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace PhpOpcua\Nodeset\FDI\Types;
 
+use PhpOpcua\Client\Types\NodeId;
+
 /**
  * DTO for the RegisteredNode structured data type.
  *

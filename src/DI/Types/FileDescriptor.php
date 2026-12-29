@@ -15,7 +15,7 @@ readonly class FileDescriptor
 {
     public function __construct(
         public Enums\FileType $FileType,
-        public string $FileName,
+        public ?string $FileName,
         public ?string $MimeType,
         public ?string $Language,
     ) {

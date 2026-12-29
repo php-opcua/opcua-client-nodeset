@@ -12,8 +12,8 @@ namespace PhpOpcua\Nodeset\DI\Types;
 readonly class UpdateTarget
 {
     public function __construct(
-        public string $ProductCode,
-        public string $Model,
+        public ?string $ProductCode,
+        public ?string $Model,
     ) {
     }
 }

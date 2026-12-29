@@ -13,7 +13,7 @@ readonly class PackMLDescriptorDataType
 {
     public function __construct(
         public int $ID,
-        public string $Name,
+        public ?string $Name,
         public mixed $Unit,
         public float $Value,
     ) {

@@ -12,8 +12,8 @@ namespace PhpOpcua\Nodeset\LADS\Types;
 readonly class KeyValueType
 {
     public function __construct(
-        public string $Key,
-        public string $Value,
+        public ?string $Key,
+        public ?string $Value,
     ) {
     }
 }

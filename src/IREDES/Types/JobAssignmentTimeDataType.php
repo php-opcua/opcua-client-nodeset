@@ -12,7 +12,7 @@ namespace PhpOpcua\Nodeset\IREDES\Types;
 readonly class JobAssignmentTimeDataType
 {
     public function __construct(
-        public \DateTimeImmutable $ExpectedFinishTime,
+        public ?\DateTimeImmutable $ExpectedFinishTime,
         public mixed $ExpectedDuration,
     ) {
     }

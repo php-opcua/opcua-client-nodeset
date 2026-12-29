@@ -13,7 +13,7 @@ readonly class ScanDataEpc
 {
     public function __construct(
         public int $PC,
-        public string $UId,
+        public ?string $UId,
         public int $XPC_W1,
         public int $XPC_W2,
     ) {

@@ -12,8 +12,8 @@ namespace PhpOpcua\Nodeset\FDT\Types;
 readonly class SemanticInfoType
 {
     public function __construct(
-        public string $ApplicationDomain,
-        public string $SemanticId,
+        public ?string $ApplicationDomain,
+        public ?string $SemanticId,
     ) {
     }
 }

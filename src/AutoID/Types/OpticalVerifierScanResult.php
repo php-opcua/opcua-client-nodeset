@@ -12,7 +12,7 @@ namespace PhpOpcua\Nodeset\AutoID\Types;
 readonly class OpticalVerifierScanResult
 {
     public function __construct(
-        public string $IsoGrade,
+        public ?string $IsoGrade,
         public int $RMin,
         public int $SymbolContrast,
         public int $ECMin,

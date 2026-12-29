@@ -14,11 +14,11 @@ use PhpOpcua\Nodeset\DI\Enums;
 readonly class PackageMetadata
 {
     public function __construct(
-        public string $Name,
+        public ?string $Name,
         public ?string $Description,
-        public string $ManufacturerUri,
-        public string $Manufacturer,
-        public string $PackageRevision,
+        public ?string $ManufacturerUri,
+        public ?string $Manufacturer,
+        public ?string $PackageRevision,
         public Enums\PackageType $PackageType,
         public ?string $SoftwareSubClass,
         public ?bool $DeployCompletePackage,

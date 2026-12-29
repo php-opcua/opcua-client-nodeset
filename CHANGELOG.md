@@ -1,5 +1,25 @@
 # Changelog
 
+## [v4.7.0] - 2026-12-29
+
+### Changed
+
+- Minimum `php-opcua/opcua-client` dependency raised from `^4.5.0` to `^4.7.0`, a security release.
+- **String, ByteString and DateTime properties of the DTOs are nullable** (98 properties). Code that passes them on as non-null values must handle `null`.
+
+### Fixed
+
+- **DTOs with a `NodeId` or `LocalizedText` property could not be constructed or decoded (38 DTOs).** The type was declared without importing it, so PHP looked for it in the namespace of the specification and every value raised a `TypeError`.
+- **A null String, ByteString or DateTime raised a `TypeError`.** OPC UA allows them and the core decodes them as `null`, but the properties refused it.
+
+### Known limitations
+
+- Codecs do not yet follow the OPC UA binary encoding for structures with optional fields (the encoding mask is not read), unions, inherited fields, and fields whose type is another structure or a type outside the basic ones. Values of those structures are not decoded correctly. The cause is in the `opcua-cli` generator.
+
+### Changed — generator
+
+- `generate.php` repairs the property types above after the generation. Without the repair, regenerating reproduces the previous `src/` byte for byte.
+
 ## [v4.5.0] - 2026-08-11
 
 ### Changed

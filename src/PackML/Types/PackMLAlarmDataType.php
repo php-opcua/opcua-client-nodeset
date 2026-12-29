@@ -14,7 +14,7 @@ readonly class PackMLAlarmDataType
     public function __construct(
         public int $ID,
         public int $Value,
-        public string $Message,
+        public ?string $Message,
         public int $Category,
         public mixed $DateTime,
         public mixed $AckDateTime,

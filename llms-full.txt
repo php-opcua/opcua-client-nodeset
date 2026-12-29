@@ -1,13 +1,13 @@
 # OPC UA PHP Client Nodeset — Full Documentation
 
-> Pre-generated PHP classes from the OPC Foundation UA-Nodeset companion specifications. Read-only library, lock-step with php-opcua/opcua-client v4.5.0.
+> Pre-generated PHP classes from the OPC Foundation UA-Nodeset companion specifications. Read-only library, lock-step with php-opcua/opcua-client v4.7.0.
 
 Package: php-opcua/opcua-client-nodeset
 Repository: https://github.com/php-opcua/opcua-client-nodeset
 Packagist: https://packagist.org/packages/php-opcua/opcua-client-nodeset
 License: MIT
 PHP: >= 8.2
-Dependencies: php-opcua/opcua-client ^4.5
+Dependencies: php-opcua/opcua-client ^4.7
 
 ---
 
@@ -52,7 +52,7 @@ ADI · AMB · AML · AutoID · BACnet · CAS · CNC · CommercialKitchenEquipmen
 composer require php-opcua/opcua-client-nodeset
 ```
 
-Requires `php-opcua/opcua-client` v4.5+ (the `loadGeneratedTypes()` seam dates from v4.4, which added the `loadGeneratedTypes()` seam on `ClientBuilder` and the `GeneratedTypeRegistrar` interface used by every per-spec registrar). PSR-4 autoload under `PhpOpcua\Nodeset\`.
+Requires `php-opcua/opcua-client` v4.7+ (the `loadGeneratedTypes()` seam dates from v4.4, which added the `loadGeneratedTypes()` seam on `ClientBuilder` and the `GeneratedTypeRegistrar` interface used by every per-spec registrar). PSR-4 autoload under `PhpOpcua\Nodeset\`.
 
 ## 3. Quick start
 
@@ -259,7 +259,7 @@ The core's `WireTypeRegistry` cannot know about every nodeset DTO statically —
 | `generate.php` | The generator. Run via `composer generate`. |
 | `docs/` | Usage, regeneration, reference markdown |
 | `assets/` | Brand SVG / PNG |
-| `composer.json` | Autoload `PhpOpcua\Nodeset\` → `src/`; `composer require php-opcua/opcua-client: ^4.5` |
+| `composer.json` | Autoload `PhpOpcua\Nodeset\` → `src/`; `composer require php-opcua/opcua-client: ^4.7` |
 | `LICENSE` | MIT (generated PHP) |
 | `LICENSE.OPC-Foundation` | MIT (NodeSet2 XML sources) |
 

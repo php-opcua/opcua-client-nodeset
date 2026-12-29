@@ -12,10 +12,10 @@ namespace PhpOpcua\Nodeset\TMC\Types;
 readonly class MaterialSublotType
 {
     public function __construct(
-        public string $ID,
-        public string $MES_ID,
+        public ?string $ID,
+        public ?string $MES_ID,
         public mixed $MaterialLot,
-        public string $MaterialStorageLocationID,
+        public ?string $MaterialStorageLocationID,
         public float $Quantity,
         public ?string $CarrierID,
         public ?string $RelativePositionID,

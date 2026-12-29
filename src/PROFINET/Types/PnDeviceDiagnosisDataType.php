@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace PhpOpcua\Nodeset\PROFINET\Types;
 
+use PhpOpcua\Client\Types\LocalizedText;
 use PhpOpcua\Nodeset\PROFINET\Enums;
 
 /**
@@ -28,7 +29,7 @@ readonly class PnDeviceDiagnosisDataType
         public int $ExtChannelErrorType,
         public int $ExtChannelAddValue,
         public int $QualifiedChannelQualifier,
-        public string $ManufacturerData,
+        public ?string $ManufacturerData,
         public LocalizedText $Message,
         public LocalizedText $HelpText,
     ) {

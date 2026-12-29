@@ -12,12 +12,12 @@ namespace PhpOpcua\Nodeset\PROFINET\Types;
 readonly class PnIM5DataType
 {
     public function __construct(
-        public string $Annotation,
-        public string $OrderId,
+        public ?string $Annotation,
+        public ?string $OrderId,
         public int $VendorId,
-        public string $SerialNumber,
-        public string $HardwareRevision,
-        public string $SoftwareRevision,
+        public ?string $SerialNumber,
+        public ?string $HardwareRevision,
+        public ?string $SoftwareRevision,
     ) {
     }
 }

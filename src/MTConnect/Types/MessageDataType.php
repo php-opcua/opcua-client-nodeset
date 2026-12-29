@@ -13,7 +13,7 @@ readonly class MessageDataType
 {
     public function __construct(
         public ?string $NativeCode,
-        public string $Text,
+        public ?string $Text,
     ) {
     }
 }

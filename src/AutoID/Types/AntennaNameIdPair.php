@@ -13,7 +13,7 @@ readonly class AntennaNameIdPair
 {
     public function __construct(
         public int $AntennaId,
-        public string $AntennaName,
+        public ?string $AntennaName,
     ) {
     }
 }

@@ -69,7 +69,7 @@ member's `Name` attribute becomes the case name in `SCREAMING_SNAKE`.
 The integer value matches the OPC UA spec's `Value` attribute.
 
 Generated for every spec that defines at least one enumeration
-DataType — 37 of the 51 specs at v4.5.0. The 14 specs without
+DataType — 37 of the 51 specs at v4.7.0. The 14 specs without
 enums of their own are: `AML`, `CSPPlusForMachine`, `CuttingTool`,
 `GDS`, `GPOS`, `LaserSystems`, `Machinery`, `MetalForming`,
 `Onboarding`, `Powertrain`, `RSL`, `Sercos`, `Shotblasting`, `WoT`.
@@ -105,7 +105,7 @@ Field types are inferred from the spec's `<Field DataType="...">`:
 - Array fields use `array`.
 
 Generated only for specs with non-enum structure DataTypes — 33 of
-51 specs at v4.5.0. The reference table flags which.
+51 specs at v4.7.0. The reference table flags which.
 
 See [Concepts · Typed DTOs](../concepts/typed-dtos.md).
 

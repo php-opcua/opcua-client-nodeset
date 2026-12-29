@@ -12,8 +12,8 @@ namespace PhpOpcua\Nodeset\MTConnect\Types;
 readonly class AssetEventDataType
 {
     public function __construct(
-        public string $AssetId,
-        public string $AssetType,
+        public ?string $AssetId,
+        public ?string $AssetType,
     ) {
     }
 }

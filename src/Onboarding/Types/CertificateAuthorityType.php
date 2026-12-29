@@ -12,7 +12,7 @@ namespace PhpOpcua\Nodeset\Onboarding\Types;
 readonly class CertificateAuthorityType
 {
     public function __construct(
-        public string $AuthorityCertificate,
+        public ?string $AuthorityCertificate,
         public array $IssuerCertificates,
     ) {
     }

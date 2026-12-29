@@ -16,7 +16,7 @@ readonly class AASKeyDataType
     public function __construct(
         public Enums\AASKeyElementsDataType $Type,
         public bool $Local,
-        public string $Value,
+        public ?string $Value,
         public Enums\AASKeyTypeDataType $IdType,
     ) {
     }

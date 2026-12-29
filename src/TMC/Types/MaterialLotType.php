@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace PhpOpcua\Nodeset\TMC\Types;
 
+use PhpOpcua\Client\Types\LocalizedText;
 use PhpOpcua\Nodeset\TMC\Enums;
 
 /**
@@ -14,8 +15,8 @@ use PhpOpcua\Nodeset\TMC\Enums;
 readonly class MaterialLotType
 {
     public function __construct(
-        public string $ID,
-        public string $MES_ID,
+        public ?string $ID,
+        public ?string $MES_ID,
         public LocalizedText $Description,
         public mixed $MaterialDefinition,
         public Enums\MaterialStockStatusEnumeration $Status,

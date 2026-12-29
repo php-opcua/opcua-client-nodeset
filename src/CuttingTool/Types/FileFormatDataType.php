@@ -12,8 +12,8 @@ namespace PhpOpcua\Nodeset\CuttingTool\Types;
 readonly class FileFormatDataType
 {
     public function __construct(
-        public string $Name,
-        public string $FileExtension,
+        public ?string $Name,
+        public ?string $FileExtension,
         public mixed $Version,
     ) {
     }

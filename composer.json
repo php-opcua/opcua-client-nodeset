@@ -38,7 +38,7 @@
   ],
   "require": {
     "php": "^8.2",
-    "php-opcua/opcua-client": "^4.5.0"
+    "php-opcua/opcua-client": "^4.7.0"
   },
   "require-dev": {
     "php-opcua/opcua-cli": "^4.5.0",

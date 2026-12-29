@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace PhpOpcua\Nodeset\Scheduler\Types;
 
+use PhpOpcua\Client\Types\NodeId;
+
 /**
  * DTO for the CallLocalMethodActionType structured data type.
  *

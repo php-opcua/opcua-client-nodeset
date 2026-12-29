@@ -13,7 +13,7 @@ readonly class BACnetMessageClass
 {
     public function __construct(
         public mixed $Unsigned,
-        public string $String,
+        public ?string $String,
     ) {
     }
 }

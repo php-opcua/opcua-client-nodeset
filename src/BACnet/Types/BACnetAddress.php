@@ -13,7 +13,7 @@ readonly class BACnetAddress
 {
     public function __construct(
         public int $NetworkNumber,
-        public string $MacAddress,
+        public ?string $MacAddress,
     ) {
     }
 }

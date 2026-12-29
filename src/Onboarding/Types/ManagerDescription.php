@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace PhpOpcua\Nodeset\Onboarding\Types;
 
+use PhpOpcua\Client\Types\LocalizedText;
+
 /**
  * DTO for the ManagerDescription structured data type.
  *

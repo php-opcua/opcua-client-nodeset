@@ -238,6 +238,51 @@ foreach (['Codecs' => '*Codec.php', 'Types' => '*.php'] as $subDir => $pattern) 
 }
 echo "Imported the Enums namespace into {$imported} file(s)." . PHP_EOL;
 
+// Post-process: import the core types the DTOs are declared with, and accept the
+// null values the core decoder returns.
+//
+// DTOs name NodeId, LocalizedText and QualifiedName without an import, so PHP looks
+// for them in ...\<Spec>\Types and no value can satisfy the declared type. A null
+// String, ByteString or DateTime is legal on the wire and decoded as null, which a
+// non-nullable property refuses.
+echo PHP_EOL;
+echo "Validating DTO property types..." . PHP_EOL;
+
+$repaired = 0;
+foreach (glob("{$srcDir}/*/Types/*.php") as $file) {
+    $content = file_get_contents($file);
+    $original = $content;
+
+    $codecFile = dirname($file, 2) . '/Codecs/' . basename($file, '.php') . 'Codec.php';
+    $codec = is_file($codecFile) ? file_get_contents($codecFile) : '';
+    preg_match_all('/->write(?:String|ByteString|DateTime)\(\$value->(\w+)\)/', $codec, $nullable);
+    foreach ($nullable[1] as $field) {
+        $content = preg_replace('/(public )(string|\\\\DateTimeImmutable)( \$' . $field . ',)/', '$1?$2$3', $content);
+    }
+
+    $imports = '';
+    foreach (['LocalizedText', 'NodeId', 'QualifiedName'] as $type) {
+        $import = "use PhpOpcua\\Client\\Types\\{$type};";
+        if (preg_match('/public \??' . $type . ' \$/', $content) && ! str_contains($content, $import)) {
+            $imports .= $import . "\n";
+        }
+    }
+    if ($imports !== '') {
+        $content = preg_replace_callback(
+            '/^(namespace [^;]+;\n\n)(use )?/m',
+            static fn (array $match): string => $match[1] . $imports . (isset($match[2]) ? $match[2] : "\n"),
+            $content,
+            1,
+        );
+    }
+
+    if ($content !== $original) {
+        file_put_contents($file, $content);
+        $repaired++;
+    }
+}
+echo "Repaired the property types of {$repaired} DTO(s)." . PHP_EOL;
+
 // Format generated code
 echo PHP_EOL;
 echo "Formatting generated code..." . PHP_EOL;

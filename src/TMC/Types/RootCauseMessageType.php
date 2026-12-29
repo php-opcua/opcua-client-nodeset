@@ -12,7 +12,7 @@ namespace PhpOpcua\Nodeset\TMC\Types;
 readonly class RootCauseMessageType
 {
     public function __construct(
-        public string $GroupID,
+        public ?string $GroupID,
     ) {
     }
 }

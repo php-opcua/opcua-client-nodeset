@@ -12,9 +12,9 @@ namespace PhpOpcua\Nodeset\AutoID\Types;
 readonly class WGS84Coordinate
 {
     public function __construct(
-        public string $N_S_Hemisphere,
+        public ?string $N_S_Hemisphere,
         public float $Latitude,
-        public string $E_W_Hemisphere,
+        public ?string $E_W_Hemisphere,
         public float $Longitude,
         public float $Altitude,
         public mixed $Timestamp,

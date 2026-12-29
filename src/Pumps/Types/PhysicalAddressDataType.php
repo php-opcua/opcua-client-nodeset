@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace PhpOpcua\Nodeset\Pumps\Types;
 
+use PhpOpcua\Client\Types\LocalizedText;
+
 /**
  * DTO for the PhysicalAddressDataType structured data type.
  *

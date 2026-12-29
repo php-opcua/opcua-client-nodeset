@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace PhpOpcua\Nodeset\Scales\Types;
 
+use PhpOpcua\Client\Types\LocalizedText;
+use PhpOpcua\Client\Types\NodeId;
+
 /**
  * DTO for the RecipeTargetValueType structured data type.
  *

@@ -12,7 +12,7 @@ namespace PhpOpcua\Nodeset\FDT\Types;
 readonly class DataRefType
 {
     public function __construct(
-        public string $DataId,
+        public ?string $DataId,
         public mixed $SemanticInfo,
     ) {
     }

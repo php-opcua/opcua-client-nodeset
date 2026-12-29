@@ -14,9 +14,9 @@ use PhpOpcua\Nodeset\TMC\Enums;
 readonly class MaterialListItemType
 {
     public function __construct(
-        public string $AssemblyID,
-        public string $MaterialPointID,
-        public string $MaterialPointMES_ID,
+        public ?string $AssemblyID,
+        public ?string $MaterialPointID,
+        public ?string $MaterialPointMES_ID,
         public mixed $MaterialSublot,
         public Enums\MaterialStockStatusEnumeration $MaterialStockStatus,
         public array $FollowUpMaterials,
