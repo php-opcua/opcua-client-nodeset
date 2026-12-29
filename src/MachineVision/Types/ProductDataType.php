@@ -12,7 +12,7 @@ namespace PhpOpcua\Nodeset\MachineVision\Types;
 readonly class ProductDataType
 {
     public function __construct(
-        public mixed $ExternalId,
+        public ProductIdDataType $ExternalId,
     ) {
     }
 }

@@ -2,28 +2,29 @@
 
 declare(strict_types=1);
 
-namespace PhpOpcua\Nodeset\Scheduler\Codecs;
+namespace PhpOpcua\Nodeset\TMC\Codecs;
 
 use PhpOpcua\Client\Encoding\BinaryDecoder;
 use PhpOpcua\Client\Encoding\BinaryEncoder;
 use PhpOpcua\Client\Encoding\ExtensionObjectCodec;
-use PhpOpcua\Nodeset\Scheduler\Types\BaseActionType;
+use PhpOpcua\Nodeset\TMC\Types\Range;
 
 /**
- * Codec for the BaseActionType structured data type.
+ * Codec for the Range structured data type.
  *
  * @generated
  */
-class BaseActionTypeCodec implements ExtensionObjectCodec
+class RangeCodec implements ExtensionObjectCodec
 {
     /**
      * @param BinaryDecoder $decoder
-     * @return BaseActionType
+     * @return Range
      */
-    public function decode(BinaryDecoder $decoder): BaseActionType
+    public function decode(BinaryDecoder $decoder): Range
     {
-        return new BaseActionType(
-            $decoder->readExtensionObject(),
+        return new Range(
+            $decoder->readDouble(),
+            $decoder->readDouble(),
         );
     }
 
@@ -34,6 +35,7 @@ class BaseActionTypeCodec implements ExtensionObjectCodec
      */
     public function encode(BinaryEncoder $encoder, mixed $value): void
     {
-        $encoder->writeExtensionObject($value->LastActionResult);
+        $encoder->writeDouble($value->Low);
+        $encoder->writeDouble($value->High);
     }
 }

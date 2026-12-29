@@ -24,7 +24,7 @@ class BACnetEventParameterFloatingLimitCodec implements ExtensionObjectCodec
     {
         return new BACnetEventParameterFloatingLimit(
             $decoder->readUInt32(),
-            $decoder->readExtensionObject(),
+            (new BACnetDeviceObjectPropertyReferenceCodec())->decode($decoder),
             $decoder->readDouble(),
             $decoder->readDouble(),
             $decoder->readDouble(),
@@ -39,7 +39,7 @@ class BACnetEventParameterFloatingLimitCodec implements ExtensionObjectCodec
     public function encode(BinaryEncoder $encoder, mixed $value): void
     {
         $encoder->writeUInt32($value->Time_delay);
-        $encoder->writeExtensionObject($value->Setpoint_reference);
+        (new BACnetDeviceObjectPropertyReferenceCodec())->encode($encoder, $value->Setpoint_reference);
         $encoder->writeDouble($value->Low_diff_limit);
         $encoder->writeDouble($value->High_diff_limit);
         $encoder->writeDouble($value->Deadband);

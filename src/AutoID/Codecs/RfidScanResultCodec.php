@@ -7,6 +7,7 @@ namespace PhpOpcua\Nodeset\AutoID\Codecs;
 use PhpOpcua\Client\Encoding\BinaryDecoder;
 use PhpOpcua\Client\Encoding\BinaryEncoder;
 use PhpOpcua\Client\Encoding\ExtensionObjectCodec;
+use PhpOpcua\Client\Exception\EncodingException;
 use PhpOpcua\Nodeset\AutoID\Types\RfidScanResult;
 
 /**
@@ -22,8 +23,17 @@ class RfidScanResultCodec implements ExtensionObjectCodec
      */
     public function decode(BinaryDecoder $decoder): RfidScanResult
     {
+        $mask = $decoder->readUInt32();
+        if (($mask & ~0x1) !== 0) {
+            throw new EncodingException(sprintf('RfidScanResult: unknown optional fields in the encoding mask 0x%X.', $mask));
+        }
+
         return new RfidScanResult(
-            $this->readArray($decoder, fn () => $decoder->readExtensionObject()),
+            $decoder->readString(),
+            (new ScanDataCodec())->decode($decoder),
+            $decoder->readDateTime(),
+            ($mask & 0x1) !== 0 ? (new LocationCodec())->decode($decoder) : null,
+            $this->readArray($decoder, fn () => (new RfidSightingCodec())->decode($decoder)),
         );
     }
 
@@ -34,12 +44,25 @@ class RfidScanResultCodec implements ExtensionObjectCodec
      */
     public function encode(BinaryEncoder $encoder, mixed $value): void
     {
-        $this->writeArray($encoder, $value->Sighting, fn ($item) => $encoder->writeExtensionObject($item));
+        $mask = 0;
+        $mask |= $value->Location !== null ? 0x1 : 0;
+        $encoder->writeUInt32($mask);
+        $encoder->writeString($value->CodeType);
+        (new ScanDataCodec())->encode($encoder, $value->ScanData);
+        $encoder->writeDateTime($value->Timestamp);
+        if ($value->Location !== null) {
+            (new LocationCodec())->encode($encoder, $value->Location);
+        }
+        $this->writeArray($encoder, $value->Sighting, fn ($item) => (new RfidSightingCodec())->encode($encoder, $item));
     }
 
     private function readArray(BinaryDecoder $decoder, callable $readItem): array
     {
         $count = $decoder->readInt32();
+        if ($count > $decoder->getRemainingLength()) {
+            throw new EncodingException("Array of {$count} elements is longer than the data.");
+        }
+
         $items = [];
         for ($i = 0; $i < $count; $i++) {
             $items[] = $readItem();

@@ -24,9 +24,9 @@ class FilterClassDataTypeCodec implements ExtensionObjectCodec
     public function decode(BinaryDecoder $decoder): FilterClassDataType
     {
         return new FilterClassDataType(
-            Enums\FilterClassEnum::from($decoder->readInt32()),
-            Enums\FilterClassEnum::from($decoder->readInt32()),
-            Enums\FilterClassEnum::from($decoder->readInt32()),
+            Enums\FilterClassEnum::tryFrom($raw = $decoder->readInt32()) ?? $raw,
+            Enums\FilterClassEnum::tryFrom($raw = $decoder->readInt32()) ?? $raw,
+            Enums\FilterClassEnum::tryFrom($raw = $decoder->readInt32()) ?? $raw,
         );
     }
 
@@ -37,8 +37,8 @@ class FilterClassDataTypeCodec implements ExtensionObjectCodec
      */
     public function encode(BinaryEncoder $encoder, mixed $value): void
     {
-        $encoder->writeInt32($value->A->value);
-        $encoder->writeInt32($value->B->value);
-        $encoder->writeInt32($value->C->value);
+        $encoder->writeInt32($value->A instanceof Enums\FilterClassEnum ? $value->A->value : $value->A);
+        $encoder->writeInt32($value->B instanceof Enums\FilterClassEnum ? $value->B->value : $value->B);
+        $encoder->writeInt32($value->C instanceof Enums\FilterClassEnum ? $value->C->value : $value->C);
     }
 }

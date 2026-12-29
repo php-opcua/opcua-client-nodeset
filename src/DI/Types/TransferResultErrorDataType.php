@@ -13,7 +13,7 @@ readonly class TransferResultErrorDataType
 {
     public function __construct(
         public int $Status,
-        public mixed $Diagnostics,
+        public array $Diagnostics,
     ) {
     }
 }

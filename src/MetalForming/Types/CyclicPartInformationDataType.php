@@ -12,7 +12,7 @@ namespace PhpOpcua\Nodeset\MetalForming\Types;
 readonly class CyclicPartInformationDataType
 {
     public function __construct(
-        public mixed $CycleCount,
+        public int $CycleCount,
         public ?string $PartId,
     ) {
     }

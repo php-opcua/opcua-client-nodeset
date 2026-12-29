@@ -24,7 +24,7 @@ class DataSetEntryTypeCodec implements ExtensionObjectCodec
     {
         return new DataSetEntryType(
             $decoder->readString(),
-            $decoder->readExtensionObject(),
+            $decoder->readVariant(),
         );
     }
 
@@ -36,6 +36,6 @@ class DataSetEntryTypeCodec implements ExtensionObjectCodec
     public function encode(BinaryEncoder $encoder, mixed $value): void
     {
         $encoder->writeString($value->ID);
-        $encoder->writeExtensionObject($value->Value);
+        $encoder->writeVariant($value->Value);
     }
 }

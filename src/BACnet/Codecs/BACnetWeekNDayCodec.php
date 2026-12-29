@@ -24,9 +24,9 @@ class BACnetWeekNDayCodec implements ExtensionObjectCodec
     public function decode(BinaryDecoder $decoder): BACnetWeekNDay
     {
         return new BACnetWeekNDay(
-            Enums\BACnetMonth::from($decoder->readInt32()),
-            Enums\BACnetDay::from($decoder->readInt32()),
-            Enums\BACnetDayOfWeek::from($decoder->readInt32()),
+            Enums\BACnetMonth::tryFrom($raw = $decoder->readInt32()) ?? $raw,
+            Enums\BACnetDay::tryFrom($raw = $decoder->readInt32()) ?? $raw,
+            Enums\BACnetDayOfWeek::tryFrom($raw = $decoder->readInt32()) ?? $raw,
         );
     }
 
@@ -37,8 +37,8 @@ class BACnetWeekNDayCodec implements ExtensionObjectCodec
      */
     public function encode(BinaryEncoder $encoder, mixed $value): void
     {
-        $encoder->writeInt32($value->Month->value);
-        $encoder->writeInt32($value->Day->value);
-        $encoder->writeInt32($value->DayOfWeek->value);
+        $encoder->writeInt32($value->Month instanceof Enums\BACnetMonth ? $value->Month->value : $value->Month);
+        $encoder->writeInt32($value->Day instanceof Enums\BACnetDay ? $value->Day->value : $value->Day);
+        $encoder->writeInt32($value->DayOfWeek instanceof Enums\BACnetDayOfWeek ? $value->DayOfWeek->value : $value->DayOfWeek);
     }
 }

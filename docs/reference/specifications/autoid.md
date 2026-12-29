@@ -1,6 +1,6 @@
 ---
 eyebrow: 'Docs · Spec · AutoID'
-lede:    'AutoID — RFID readers, barcode scanners, optical readers. Codec-heavy: 19 structured types for scan results, tag programming, antenna control.'
+lede:    'AutoID — RFID readers, barcode scanners, optical readers. Codec-heavy: 18 structured types for scan results, tag programming, antenna control.'
 
 see_also:
   - { href: '../specifications.md', meta: '5 min' }
@@ -23,8 +23,8 @@ data, scan results, antenna configuration.
 | Artefact     | Count |
 | ------------ | ----- |
 | Enums        | 6     |
-| DTOs         | 19    |
-| Codecs       | 19    |
+| DTOs         | 18    |
+| Codecs       | 18    |
 | Registrars   | 1 (`AutoIDRegistrar`) |
 
 DTO-heavy — anything an AutoID device returns from a scan is a
@@ -49,7 +49,7 @@ $client = ClientBuilder::create()
 
 ## Notable types
 
-The 19 DTOs cluster around:
+The 18 DTOs cluster around:
 
 - **Scan results** — `ScanData`, `ScanResult`, `RfidScanResult`,
   `OcrScanResult`, `OpticalScanResult`. Each carries a strongly-

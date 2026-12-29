@@ -13,8 +13,8 @@ readonly class StandbyModeTransitionDataType
 {
     public function __construct(
         public int $IDDestination,
-        public mixed $CurrentTimeToDestination,
-        public mixed $CurrentTimeToOperate,
+        public float $CurrentTimeToDestination,
+        public float $CurrentTimeToOperate,
         public float $EnergyConsumptionToDestination,
     ) {
     }

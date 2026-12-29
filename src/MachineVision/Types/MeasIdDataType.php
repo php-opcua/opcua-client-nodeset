@@ -14,7 +14,7 @@ use PhpOpcua\Client\Types\LocalizedText;
 readonly class MeasIdDataType
 {
     public function __construct(
-        public mixed $Id,
+        public ?string $Id,
         public ?LocalizedText $Description,
     ) {
     }

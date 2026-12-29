@@ -13,7 +13,7 @@ readonly class BACnetFaultParameterFaultLifeSafety
 {
     public function __construct(
         public array $List_of_fault_values,
-        public mixed $Mode_property_reference,
+        public BACnetDeviceObjectPropertyReference $Mode_property_reference,
     ) {
     }
 }

@@ -14,10 +14,10 @@ use PhpOpcua\Nodeset\I4AAS\Enums;
 readonly class AASKeyDataType
 {
     public function __construct(
-        public Enums\AASKeyElementsDataType $Type,
+        public Enums\AASKeyElementsDataType|int $Type,
         public bool $Local,
         public ?string $Value,
-        public Enums\AASKeyTypeDataType $IdType,
+        public Enums\AASKeyTypeDataType|int $IdType,
     ) {
     }
 }

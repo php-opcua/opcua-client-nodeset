@@ -4,8 +4,10 @@ declare(strict_types=1);
 
 namespace PhpOpcua\Nodeset\MachineVision;
 
+use PhpOpcua\Client\Encoding\ExtensionObjectCodec;
 use PhpOpcua\Client\Repository\ExtensionObjectRepository;
 use PhpOpcua\Client\Repository\GeneratedTypeRegistrar;
+use PhpOpcua\Client\Types\NodeId;
 
 /**
  * Registers all generated codecs and enum mappings.
@@ -14,10 +16,17 @@ use PhpOpcua\Client\Repository\GeneratedTypeRegistrar;
  */
 class MachineVisionRegistrar implements GeneratedTypeRegistrar
 {
+    /** Namespaces of the source file, by the index its NodeIds use. */
+    public const NAMESPACE_URIS = [
+        0 => 'http://opcfoundation.org/UA/',
+        1 => 'http://opcfoundation.org/UA/MachineVision',
+    ];
+
     /**
      * @param bool $only If true, skip loading dependency registrars.
+     * @param string[] $namespaceArray NamespaceArray of the server (i=2255). The indexes of the source file are used when it is empty.
      */
-    public function __construct(public bool $only = false)
+    public function __construct(public bool $only = false, private readonly array $namespaceArray = [])
     {
     }
 
@@ -27,20 +36,22 @@ class MachineVisionRegistrar implements GeneratedTypeRegistrar
      */
     public function registerCodecs(ExtensionObjectRepository $repository): void
     {
-        $repository->register(\PhpOpcua\Client\Types\NodeId::parse(MachineVisionNodeIds::BinaryIdBaseDataType_3), new Codecs\BinaryIdBaseDataTypeCodec());
-        $repository->register(\PhpOpcua\Client\Types\NodeId::parse(MachineVisionNodeIds::ConfigurationDataType_3), new Codecs\ConfigurationDataTypeCodec());
-        $repository->register(\PhpOpcua\Client\Types\NodeId::parse(MachineVisionNodeIds::ConfigurationTransferOptions_3), new Codecs\ConfigurationTransferOptionsCodec());
-        $repository->register(\PhpOpcua\Client\Types\NodeId::parse(MachineVisionNodeIds::JobIdDataType_3), new Codecs\JobIdDataTypeCodec());
-        $repository->register(\PhpOpcua\Client\Types\NodeId::parse(MachineVisionNodeIds::MeasIdDataType_3), new Codecs\MeasIdDataTypeCodec());
-        $repository->register(\PhpOpcua\Client\Types\NodeId::parse(MachineVisionNodeIds::PartIdDataType_3), new Codecs\PartIdDataTypeCodec());
-        $repository->register(\PhpOpcua\Client\Types\NodeId::parse(MachineVisionNodeIds::ProcessingTimesDataType_3), new Codecs\ProcessingTimesDataTypeCodec());
-        $repository->register(\PhpOpcua\Client\Types\NodeId::parse(MachineVisionNodeIds::ProductDataType_3), new Codecs\ProductDataTypeCodec());
-        $repository->register(\PhpOpcua\Client\Types\NodeId::parse(MachineVisionNodeIds::ProductIdDataType_3), new Codecs\ProductIdDataTypeCodec());
-        $repository->register(\PhpOpcua\Client\Types\NodeId::parse(MachineVisionNodeIds::RecipeTransferOptions_3), new Codecs\RecipeTransferOptionsCodec());
-        $repository->register(\PhpOpcua\Client\Types\NodeId::parse(MachineVisionNodeIds::ResultDataType_3), new Codecs\ResultDataTypeCodec());
-        $repository->register(\PhpOpcua\Client\Types\NodeId::parse(MachineVisionNodeIds::ResultIdDataType_3), new Codecs\ResultIdDataTypeCodec());
-        $repository->register(\PhpOpcua\Client\Types\NodeId::parse(MachineVisionNodeIds::ResultTransferOptions_3), new Codecs\ResultTransferOptionsCodec());
-        $repository->register(\PhpOpcua\Client\Types\NodeId::parse(MachineVisionNodeIds::SystemStateDescriptionDataType_3), new Codecs\SystemStateDescriptionDataTypeCodec());
+        $this->register($repository, 'ns=1;i=5090', new Codecs\ConfigurationIdDataTypeCodec());
+        $this->register($repository, 'ns=1;i=5002', new Codecs\RecipeIdExternalDataTypeCodec());
+        $this->register($repository, 'ns=1;i=5268', new Codecs\RecipeIdInternalDataTypeCodec());
+        $this->register($repository, 'ns=1;i=5088', new Codecs\ConfigurationDataTypeCodec());
+        $this->register($repository, 'ns=1;i=5246', new Codecs\ConfigurationTransferOptionsCodec());
+        $this->register($repository, 'ns=1;i=5008', new Codecs\JobIdDataTypeCodec());
+        $this->register($repository, 'ns=1;i=5006', new Codecs\MeasIdDataTypeCodec());
+        $this->register($repository, 'ns=1;i=5013', new Codecs\PartIdDataTypeCodec());
+        $this->register($repository, 'ns=1;i=5016', new Codecs\ProcessingTimesDataTypeCodec());
+        $this->register($repository, 'ns=1;i=5272', new Codecs\ProductDataTypeCodec());
+        $this->register($repository, 'ns=1;i=5224', new Codecs\ProductIdDataTypeCodec());
+        $this->register($repository, 'ns=1;i=5248', new Codecs\RecipeTransferOptionsCodec());
+        $this->register($repository, 'ns=1;i=5018', new Codecs\ResultDataTypeCodec());
+        $this->register($repository, 'ns=1;i=5274', new Codecs\ResultIdDataTypeCodec());
+        $this->register($repository, 'ns=1;i=5276', new Codecs\ResultTransferOptionsCodec());
+        $this->register($repository, 'ns=1;i=5278', new Codecs\SystemStateDescriptionDataTypeCodec());
     }
 
     /**
@@ -48,10 +59,18 @@ class MachineVisionRegistrar implements GeneratedTypeRegistrar
      */
     public function getEnumMappings(): array
     {
-        return [
+        $mappings = [];
+        foreach ([
             MachineVisionNodeIds::SystemStateDataType => Enums\SystemStateDataType::class,
             MachineVisionNodeIds::TriStateBooleanDataType => Enums\TriStateBooleanDataType::class,
-        ];
+        ] as $nodeId => $enumClass) {
+            $serverNodeId = $this->serverNodeId($nodeId);
+            if ($serverNodeId !== null) {
+                $mappings[$serverNodeId] = $enumClass;
+            }
+        }
+
+        return $mappings;
     }
 
     /**
@@ -61,5 +80,30 @@ class MachineVisionRegistrar implements GeneratedTypeRegistrar
     {
         return [
         ];
+    }
+
+    private function register(ExtensionObjectRepository $repository, string $encodingId, ExtensionObjectCodec $codec): void
+    {
+        $serverNodeId = $this->serverNodeId($encodingId);
+        if ($serverNodeId !== null) {
+            $repository->register(NodeId::parse($serverNodeId), $codec);
+        }
+    }
+
+    /**
+     * Replace the namespace index of the source file with the one the server uses.
+     *
+     * @param string $nodeId
+     * @return ?string Null when the server does not have the namespace.
+     */
+    private function serverNodeId(string $nodeId): ?string
+    {
+        if ($this->namespaceArray === [] || preg_match('/^ns=(\d+);(.+)$/s', $nodeId, $match) !== 1) {
+            return $nodeId;
+        }
+
+        $index = array_search(self::NAMESPACE_URIS[(int) $match[1]] ?? null, $this->namespaceArray, true);
+
+        return $index === false ? null : "ns={$index};{$match[2]}";
     }
 }

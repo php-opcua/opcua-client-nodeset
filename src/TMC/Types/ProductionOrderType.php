@@ -12,9 +12,9 @@ namespace PhpOpcua\Nodeset\TMC\Types;
 readonly class ProductionOrderType
 {
     public function __construct(
-        public mixed $Header,
-        public mixed $MaterialList,
-        public mixed $DataSet,
+        public ProductionOrderHeaderType $Header,
+        public MaterialListType $MaterialList,
+        public DataSetType $DataSet,
     ) {
     }
 }

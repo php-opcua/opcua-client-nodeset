@@ -72,13 +72,20 @@ types as follows:
 | `LocalizedText`                | `PhpOpcua\Client\Types\LocalizedText`                 |
 | `Variant`                      | `PhpOpcua\Client\Types\Variant`                       |
 | `DataValue`                    | `PhpOpcua\Client\Types\DataValue`                     |
-| Custom enumeration DataType    | The generated `BackedEnum` class                      |
+| Custom enumeration DataType    | The generated `BackedEnum` class, or `int`            |
 | Custom structure DataType      | The generated DTO class                               |
 
 Modifiers:
 
-- **`Optional` field** (`<Field ... Optional="true">`) → the type
-  is nullable (`?T`), default value `null`.
+- **Optional field** (`IsOptional="true"`) → the type is nullable
+  (`?T`). The constructor argument is still required.
+- **`String`, `ByteString`, `DateTime`** → always nullable: OPC UA
+  allows null for them.
+- **Enumeration** → `Enums\X|int`. A value that the enum does not
+  list is kept as an `int`.
+- **Field that accepts subtypes, or of an abstract structure** →
+  `ExtensionObject`.
+- **`Number`, `Integer`, `UInteger`** → `Variant`.
 - **Array field** (`ValueRank="1"`) → the field type is `array`,
   documented in PHPDoc.
 - **`Variant`-typed field** (`DataType="i=24"`) → the field type is
@@ -92,7 +99,7 @@ The full happy path:
 - **The server returns a `Variant<ExtensionObject>`.**
 
   The variant's `value` is an `ExtensionObject` whose `typeId` is
-  the DataType NodeId of, say, `NameNodeIdDataType`. The `body`
+  the NodeId of the binary encoding of, say, `NameNodeIdDataType`. The `body`
   is the binary-encoded structure payload.
 
 - **The client looks up the codec.**
@@ -153,15 +160,28 @@ public function decode(BinaryDecoder $decoder): SomeOptionalStruct
 ```
 <!-- @endcode-block -->
 
-The DTO constructor argument is `?string $Optional = null`, so the
-caller can also construct it without supplying the optional value:
+Unknown bits in the mask raise an `EncodingException`, because the
+rest of the value could not be read correctly.
 
-<!-- @code-block language="php" label="examples/build-by-hand.php" -->
+## Inherited fields
+
+A structure that derives from another one starts with the fields of
+its base type, in the DTO as on the wire.
+
+## Unions
+
+All the properties of a union are nullable and default to `null`.
+`SwitchField` tells which one is set, counting from 1; `0` is an
+empty union.
+
+<!-- @code-block language="php" label="examples/union.php" -->
 ```php
-$value = new SomeOptionalStruct(Mandatory: 42.0);
-// $value->Optional === null
+$entry = new CalendarEntryType(Date: $date);   // the other fields stay null
 ```
 <!-- @endcode-block -->
+
+Pass `SwitchField` explicitly only to send a field that is itself
+null.
 
 ## Nested structures
 
@@ -182,34 +202,40 @@ readonly class OuterDataType
 ```
 <!-- @endcode-block -->
 
-The registrar must register **both** codecs — the generator
-handles this automatically. Loading the registrar of the
-**outermost** spec is sufficient (dependent specs' codecs come
-along via `dependencyRegistrars()`).
+The codec of the outer structure calls the inner one directly, so
+nothing else has to be registered. A structure that belongs to
+another specification is generated again in the namespace of the one
+that uses it.
 
 ## Writing a DTO back
 
-Once decoded into a DTO, you can build a new instance, pass it to
-`write()`, and the codec handles the encoding:
+`write()` does not accept a DTO. Encode it with its codec and write
+the `ExtensionObject`:
 
 <!-- @code-block language="php" label="examples/write-structured.php" -->
 ```php
+use PhpOpcua\Client\Encoding\BinaryEncoder;
+use PhpOpcua\Client\Types\ExtensionObject;
 use PhpOpcua\Client\Types\LocalizedText;
 use PhpOpcua\Client\Types\NodeId;
+use PhpOpcua\Nodeset\AMB\Codecs\NameNodeIdDataTypeCodec;
 use PhpOpcua\Nodeset\AMB\Types\NameNodeIdDataType;
 
-$newValue = new NameNodeIdDataType(
+$encoder = new BinaryEncoder();
+(new NameNodeIdDataTypeCodec())->encode($encoder, new NameNodeIdDataType(
     Name:   new LocalizedText('en', 'Cooling Pump 1'),
     NodeId: NodeId::numeric(2, 1042),
-);
+));
 
-$client->write(AMBNodeIds::SomeNameNodeIdNode, $newValue);
+// The binary encoding of NameNodeIdDataType, with the namespace index of the server.
+$typeId = NodeId::numeric(2, 5012);
+
+$status = $client->write('ns=2;s=SomeNameNodeIdNode', new ExtensionObject($typeId, 1, $encoder->getBuffer()));
 ```
 <!-- @endcode-block -->
 
-Auto-detect picks `BuiltinType::ExtensionObject`, looks up the
-codec for the DTO's DataType, encodes the body. The result is a
-`Variant<ExtensionObject>` on the wire.
+The id of the binary encoding is the one in the `registerCodecs()`
+method of the registrar.
 
 ## Equality
 

@@ -26,8 +26,8 @@ class ISA95TestResultMeasurementDataTypeCodec implements ExtensionObjectCodec
             $decoder->readNodeId(),
             $decoder->readLocalizedText(),
             $decoder->readDateTime(),
-            $decoder->readExtensionObject(),
-            $decoder->readExtensionObject(),
+            $decoder->readVariant(),
+            (new EUInformationCodec())->decode($decoder),
             $decoder->readDateTime(),
         );
     }
@@ -42,8 +42,8 @@ class ISA95TestResultMeasurementDataTypeCodec implements ExtensionObjectCodec
         $encoder->writeNodeId($value->Id);
         $encoder->writeLocalizedText($value->TestResultDescription);
         $encoder->writeDateTime($value->Date);
-        $encoder->writeExtensionObject($value->Result);
-        $encoder->writeExtensionObject($value->ResultUnitOfMeasure);
+        $encoder->writeVariant($value->Result);
+        (new EUInformationCodec())->encode($encoder, $value->ResultUnitOfMeasure);
         $encoder->writeDateTime($value->Expiration);
     }
 }

@@ -15,8 +15,8 @@ readonly class TransferIncident
 {
     public function __construct(
         public NodeId $ContextNodeId,
-        public mixed $StatusCode,
-        public mixed $Diagnostics,
+        public int $StatusCode,
+        public array $Diagnostics,
     ) {
     }
 }

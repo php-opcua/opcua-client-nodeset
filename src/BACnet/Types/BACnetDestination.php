@@ -4,8 +4,6 @@ declare(strict_types=1);
 
 namespace PhpOpcua\Nodeset\BACnet\Types;
 
-use PhpOpcua\Nodeset\BACnet\Enums;
-
 /**
  * DTO for the BACnetDestination structured data type.
  *
@@ -14,13 +12,13 @@ use PhpOpcua\Nodeset\BACnet\Enums;
 readonly class BACnetDestination
 {
     public function __construct(
-        public Enums\BACnetDaysOfWeek $ValidDays,
-        public mixed $FromTime,
-        public mixed $ToTime,
-        public mixed $Recipient,
+        public BACnetDaysOfWeek $ValidDays,
+        public BACnetTime $FromTime,
+        public BACnetTime $ToTime,
+        public BACnetRecipient $Recipient,
         public int $ProcessIdentifier,
         public bool $IssueConfirmedNotifications,
-        public Enums\BACnetEventTransitionBits $Transitions,
+        public BACnetEventTransitionBits $Transitions,
     ) {
     }
 }

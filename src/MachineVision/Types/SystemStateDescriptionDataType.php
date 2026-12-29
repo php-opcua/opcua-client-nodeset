@@ -14,8 +14,8 @@ use PhpOpcua\Nodeset\MachineVision\Enums;
 readonly class SystemStateDescriptionDataType
 {
     public function __construct(
-        public Enums\SystemStateDataType $State,
-        public mixed $StateDescription,
+        public Enums\SystemStateDataType|int $State,
+        public ?string $StateDescription,
     ) {
     }
 }

@@ -7,6 +7,7 @@ namespace PhpOpcua\Nodeset\Scheduler\Codecs;
 use PhpOpcua\Client\Encoding\BinaryDecoder;
 use PhpOpcua\Client\Encoding\BinaryEncoder;
 use PhpOpcua\Client\Encoding\ExtensionObjectCodec;
+use PhpOpcua\Client\Exception\EncodingException;
 use PhpOpcua\Nodeset\Scheduler\Types\SpecialEventType;
 
 /**
@@ -23,8 +24,8 @@ class SpecialEventTypeCodec implements ExtensionObjectCodec
     public function decode(BinaryDecoder $decoder): SpecialEventType
     {
         return new SpecialEventType(
-            $decoder->readExtensionObject(),
-            $this->readArray($decoder, fn () => $decoder->readExtensionObject()),
+            (new SpecialEventPeriodTypeCodec())->decode($decoder),
+            $this->readArray($decoder, fn () => (new TimeActionsTypeCodec())->decode($decoder)),
             $decoder->readByte(),
         );
     }
@@ -36,14 +37,18 @@ class SpecialEventTypeCodec implements ExtensionObjectCodec
      */
     public function encode(BinaryEncoder $encoder, mixed $value): void
     {
-        $encoder->writeExtensionObject($value->Period);
-        $this->writeArray($encoder, $value->ListOfTimeActions, fn ($item) => $encoder->writeExtensionObject($item));
+        (new SpecialEventPeriodTypeCodec())->encode($encoder, $value->Period);
+        $this->writeArray($encoder, $value->ListOfTimeActions, fn ($item) => (new TimeActionsTypeCodec())->encode($encoder, $item));
         $encoder->writeByte($value->EventPriority);
     }
 
     private function readArray(BinaryDecoder $decoder, callable $readItem): array
     {
         $count = $decoder->readInt32();
+        if ($count > $decoder->getRemainingLength()) {
+            throw new EncodingException("Array of {$count} elements is longer than the data.");
+        }
+
         $items = [];
         for ($i = 0; $i < $count; $i++) {
             $items[] = $readItem();

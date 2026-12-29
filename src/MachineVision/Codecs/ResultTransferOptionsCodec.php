@@ -23,7 +23,7 @@ class ResultTransferOptionsCodec implements ExtensionObjectCodec
     public function decode(BinaryDecoder $decoder): ResultTransferOptions
     {
         return new ResultTransferOptions(
-            $decoder->readExtensionObject(),
+            (new ResultIdDataTypeCodec())->decode($decoder),
         );
     }
 
@@ -34,6 +34,6 @@ class ResultTransferOptionsCodec implements ExtensionObjectCodec
      */
     public function encode(BinaryEncoder $encoder, mixed $value): void
     {
-        $encoder->writeExtensionObject($value->Id);
+        (new ResultIdDataTypeCodec())->encode($encoder, $value->Id);
     }
 }

@@ -13,7 +13,7 @@ readonly class BACnetEventParameterCommandFailure
 {
     public function __construct(
         public int $Time_delay,
-        public mixed $Feedback_property_reference,
+        public BACnetDeviceObjectPropertyReference $Feedback_property_reference,
     ) {
     }
 }

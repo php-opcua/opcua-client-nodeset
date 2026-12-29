@@ -25,9 +25,9 @@ class DateTypeCodec implements ExtensionObjectCodec
     {
         return new DateType(
             $decoder->readUInt16(),
-            Enums\Month::from($decoder->readInt32()),
-            Enums\DayOfMonth::from($decoder->readInt32()),
-            Enums\DayOfWeek::from($decoder->readInt32()),
+            Enums\Month::tryFrom($raw = $decoder->readInt32()) ?? $raw,
+            Enums\DayOfMonth::tryFrom($raw = $decoder->readInt32()) ?? $raw,
+            Enums\DayOfWeek::tryFrom($raw = $decoder->readInt32()) ?? $raw,
         );
     }
 
@@ -39,8 +39,8 @@ class DateTypeCodec implements ExtensionObjectCodec
     public function encode(BinaryEncoder $encoder, mixed $value): void
     {
         $encoder->writeUInt16($value->Year);
-        $encoder->writeInt32($value->Month->value);
-        $encoder->writeInt32($value->DayOfMonth->value);
-        $encoder->writeInt32($value->DayOfWeek->value);
+        $encoder->writeInt32($value->Month instanceof Enums\Month ? $value->Month->value : $value->Month);
+        $encoder->writeInt32($value->DayOfMonth instanceof Enums\DayOfMonth ? $value->DayOfMonth->value : $value->DayOfMonth);
+        $encoder->writeInt32($value->DayOfWeek instanceof Enums\DayOfWeek ? $value->DayOfWeek->value : $value->DayOfWeek);
     }
 }

@@ -12,7 +12,7 @@ namespace PhpOpcua\Nodeset\MachineVision\Types;
 readonly class RecipeTransferOptions
 {
     public function __construct(
-        public mixed $InternalId,
+        public RecipeIdInternalDataType $InternalId,
     ) {
     }
 }

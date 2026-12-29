@@ -24,9 +24,9 @@ class BACnetEventParameterChangeOfLifeSafetyCodec implements ExtensionObjectCode
     public function decode(BinaryDecoder $decoder): BACnetEventParameterChangeOfLifeSafety
     {
         return new BACnetEventParameterChangeOfLifeSafety(
-            Enums\BACnetLifeSafetyState::from($decoder->readInt32()),
-            Enums\BACnetLifeSafetyMode::from($decoder->readInt32()),
-            Enums\BACnetLifeSafetyOperation::from($decoder->readInt32()),
+            Enums\BACnetLifeSafetyState::tryFrom($raw = $decoder->readInt32()) ?? $raw,
+            Enums\BACnetLifeSafetyMode::tryFrom($raw = $decoder->readInt32()) ?? $raw,
+            Enums\BACnetLifeSafetyOperation::tryFrom($raw = $decoder->readInt32()) ?? $raw,
         );
     }
 
@@ -37,8 +37,8 @@ class BACnetEventParameterChangeOfLifeSafetyCodec implements ExtensionObjectCode
      */
     public function encode(BinaryEncoder $encoder, mixed $value): void
     {
-        $encoder->writeInt32($value->NewState->value);
-        $encoder->writeInt32($value->NewMode->value);
-        $encoder->writeInt32($value->OperationExtended->value);
+        $encoder->writeInt32($value->NewState instanceof Enums\BACnetLifeSafetyState ? $value->NewState->value : $value->NewState);
+        $encoder->writeInt32($value->NewMode instanceof Enums\BACnetLifeSafetyMode ? $value->NewMode->value : $value->NewMode);
+        $encoder->writeInt32($value->OperationExtended instanceof Enums\BACnetLifeSafetyOperation ? $value->OperationExtended->value : $value->OperationExtended);
     }
 }

@@ -12,9 +12,9 @@ namespace PhpOpcua\Nodeset\AutoID\Types;
 readonly class AccessResult
 {
     public function __construct(
-        public mixed $CodeType,
-        public mixed $Identifier,
-        public mixed $Timestamp,
+        public ?string $CodeType,
+        public ?ScanData $Identifier,
+        public ?\DateTimeImmutable $Timestamp,
     ) {
     }
 }

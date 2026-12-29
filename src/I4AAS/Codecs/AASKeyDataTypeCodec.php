@@ -24,10 +24,10 @@ class AASKeyDataTypeCodec implements ExtensionObjectCodec
     public function decode(BinaryDecoder $decoder): AASKeyDataType
     {
         return new AASKeyDataType(
-            Enums\AASKeyElementsDataType::from($decoder->readInt32()),
+            Enums\AASKeyElementsDataType::tryFrom($raw = $decoder->readInt32()) ?? $raw,
             $decoder->readBoolean(),
             $decoder->readString(),
-            Enums\AASKeyTypeDataType::from($decoder->readInt32()),
+            Enums\AASKeyTypeDataType::tryFrom($raw = $decoder->readInt32()) ?? $raw,
         );
     }
 
@@ -38,9 +38,9 @@ class AASKeyDataTypeCodec implements ExtensionObjectCodec
      */
     public function encode(BinaryEncoder $encoder, mixed $value): void
     {
-        $encoder->writeInt32($value->Type->value);
+        $encoder->writeInt32($value->Type instanceof Enums\AASKeyElementsDataType ? $value->Type->value : $value->Type);
         $encoder->writeBoolean($value->Local);
         $encoder->writeString($value->Value);
-        $encoder->writeInt32($value->IdType->value);
+        $encoder->writeInt32($value->IdType instanceof Enums\AASKeyTypeDataType ? $value->IdType->value : $value->IdType);
     }
 }

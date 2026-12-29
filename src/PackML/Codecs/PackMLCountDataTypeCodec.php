@@ -25,7 +25,7 @@ class PackMLCountDataTypeCodec implements ExtensionObjectCodec
         return new PackMLCountDataType(
             $decoder->readInt32(),
             $decoder->readString(),
-            $decoder->readExtensionObject(),
+            (new EUInformationCodec())->decode($decoder),
             $decoder->readInt32(),
             $decoder->readInt32(),
         );
@@ -40,7 +40,7 @@ class PackMLCountDataTypeCodec implements ExtensionObjectCodec
     {
         $encoder->writeInt32($value->ID);
         $encoder->writeString($value->Name);
-        $encoder->writeExtensionObject($value->Unit);
+        (new EUInformationCodec())->encode($encoder, $value->Unit);
         $encoder->writeInt32($value->Count);
         $encoder->writeInt32($value->AccCount);
     }

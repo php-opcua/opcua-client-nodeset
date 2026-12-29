@@ -13,34 +13,32 @@ Dependencies: php-opcua/opcua-client ^4.7
 
 ## 1. What you get
 
-51 OPC Foundation companion specifications, ready as PHP types.
+52 OPC Foundation companion specifications, ready as PHP types.
 
 ### Per-spec namespace layout (example: Robotics)
 
 ```
-src/Robotics/
-├── RoboticsNodeIds.php            ← well-known NodeId constants
-├── RoboticsRegistrar.php          ← implements GeneratedTypeRegistrar
+src/AMB/
+├── AMBNodeIds.php                 ← well-known NodeId constants
+├── AMBRegistrar.php               ← implements GeneratedTypeRegistrar
 ├── Enums/
-│   ├── AxisMotionProfileEnumeration.php
-│   ├── OperationalModeEnumeration.php
-│   └── … (one PHP enum: int per spec enum)
-├── DataTypes/
-│   ├── AxisInformation.php        ← readonly class DTO
+│   └── MaintenanceMethodEnum.php  ← one PHP enum: int per spec enum
+├── Types/
+│   ├── NameNodeIdDataType.php     ← readonly class DTO
 │   └── …
 └── Codecs/
-    ├── AxisInformationCodec.php    ← implements ExtensionObjectCodec
+    ├── NameNodeIdDataTypeCodec.php ← implements ExtensionObjectCodec
     └── …
 ```
 
 ### Aggregate numbers
 
-- **51 specifications**
-- **807 generated PHP files**
-- **309 enums** (PHP `enum: int` with TitleCase cases)
+- **52 specifications**
+- **878 generated PHP files**
+- **314 enums** (PHP `enum: int` with TitleCase cases)
 - **98 DataType DTOs** (`readonly class`)
-- **193 ExtensionObject codecs**
-- **56 Registrar + 56 NodeIds constant classes**
+- **225 ExtensionObject codecs**
+- **57 Registrar + 57 NodeIds constant classes**
 
 ### Specifications shipped (alphabetical)
 
@@ -70,9 +68,9 @@ $client = ClientBuilder::create()
 $mode = $client->read('ns=2;s=OperationalMode')->getValue();
 // $mode === OperationalModeEnumeration::MANUAL_HIGH_SPEED  (case, not int)
 
-// Reading a Variable whose DataType is a Structure returns the matching DTO
-$axis = $client->read('ns=2;s=Axis1')->getValue();
-// $axis instanceof PhpOpcua\Nodeset\Robotics\DataTypes\AxisInformation === true
+// With AMBRegistrar loaded, a Variable whose DataType is a Structure returns the matching DTO
+$name = $client->read('ns=2;s=Asset/Name')->getValue();
+// $name instanceof PhpOpcua\Nodeset\AMB\Types\NameNodeIdDataType === true
 
 // NodeId constants (per-spec, well-known)
 $client->read(RoboticsNodeIds::MOTION_DEVICE_SYSTEM_TYPE);
@@ -138,40 +136,90 @@ foreach (AxisMotionProfileEnumeration::cases() as $case) { /* ... */ }
 OPC UA Structure DataTypes become `readonly class` DTOs:
 
 ```php
-namespace PhpOpcua\Nodeset\Robotics\DataTypes;
+namespace PhpOpcua\Nodeset\AMB\Types;
 
-final readonly class AxisInformation implements WireSerializable
+use PhpOpcua\Client\Types\LocalizedText;
+use PhpOpcua\Client\Types\NodeId;
+
+readonly class NameNodeIdDataType
 {
     public function __construct(
-        public string $name,
-        public float $minValue,
-        public float $maxValue,
-        public PhpOpcua\Nodeset\DI\Enums\EngineeringUnit $unit,
-        public ?string $description = null,
-    ) {}
-
-    // jsonSerialize() + fromWireArray() + wireTypeId() — Wire support for IPC / cache
+        public LocalizedText $Name,
+        public NodeId $NodeId,
+    ) {
+    }
 }
 ```
 
-Public readonly properties (not getters). Optional fields are nullable. References to other-spec types use the full `PhpOpcua\Nodeset\…` namespace.
+- **Public readonly properties**, no getters.
+- **Names are those of the specification** (`PascalCase`), not camelCase. A name that starts with a digit, or `this`, is prefixed with `_`.
+- **Inherited fields come first**, in the order of the type hierarchy.
+- **Optional fields are nullable and must be passed**: there is no default value outside unions.
+- **String, ByteString and DateTime are nullable** even when they are not optional, because OPC UA allows null for them.
+- **Enum fields are typed `Enums\X|int`**: a value that the enum does not list stays an `int`.
+- **Fields whose type is another structure hold its DTO.** A structure that belongs to another specification is generated again in the namespace of this one.
+- **Fields that accept subtypes, or whose type is abstract, hold an `ExtensionObject`**; `BaseDataType`, `Number`, `Integer` and `UInteger` fields hold a `Variant`.
+- **Arrays** are typed as `array`.
+
+Unions: All the properties of a union are nullable with default `null`, plus `?int $SwitchField`: the 1-based position of the field that is set, `0` when the union is empty. Decoding always fills it. When building a union, pass only the field to set; pass `SwitchField` too only when that field holds `null`.
 
 ## 7. ExtensionObject codecs
 
-Every Structure DataType has a matching binary codec implementing the core `ExtensionObjectCodec` interface:
+**The binary codec**, `src/<Spec>/Codecs/<Name>Codec.php`:
 
 ```php
-namespace PhpOpcua\Nodeset\Robotics\Codecs;
+namespace PhpOpcua\Nodeset\AMB\Codecs;
 
-final class AxisInformationCodec implements ExtensionObjectCodec
+class NameNodeIdDataTypeCodec implements ExtensionObjectCodec
 {
-    public function typeId(): NodeId { /* the DataType's BinaryEncodingId */ }
-    public function encode(mixed $value): string { /* binary serialize the DTO */ }
-    public function decode(string $body): mixed { /* binary deserialize → DTO */ }
+    public function decode(BinaryDecoder $decoder): NameNodeIdDataType
+    {
+        return new NameNodeIdDataType(
+            $decoder->readLocalizedText(),
+            $decoder->readNodeId(),
+        );
+    }
+
+    public function encode(BinaryEncoder $encoder, mixed $value): void
+    {
+        $encoder->writeLocalizedText($value->Name);
+        $encoder->writeNodeId($value->NodeId);
+    }
 }
 ```
 
-Codecs are registered into the per-client `ExtensionObjectRepository` by the registrar's `registerCodecs()`. Once registered, every `read()` on a Variable holding an `ExtensionObject` of the matching `TypeId` decodes transparently into the DTO — `DataValue::getValue()` returns the typed object, not the raw `ExtensionObject`.
+225 DTOs and 225 codecs, one codec per DTO.
+
+`loadGeneratedTypes(new <Spec>Registrar())` registers every codec in the `ExtensionObjectRepository` of the client under the NodeId of the **binary encoding**, which is the `typeId` that servers send. It is not the NodeId of the DataType.
+
+```php
+$value = $client->read('ns=2;s=Asset/RootCause')->getValue();
+if ($value instanceof \PhpOpcua\Client\Types\ExtensionObject) {
+    throw new \LogicException("No codec for {$value->typeId}");
+}
+```
+
+When a registrar is loaded and the value is still an `ExtensionObject`, the server most likely uses other namespace indexes. Pass its namespace array to the registrar; `new <Spec>Registrar(namespaceArray: $namespaces)`.
+
+Writing: `write()` does not accept a DTO. Encode it with its codec and write an `ExtensionObject`:
+
+```php
+use PhpOpcua\Client\Encoding\BinaryEncoder;
+use PhpOpcua\Client\Types\ExtensionObject;
+use PhpOpcua\Client\Types\LocalizedText;
+use PhpOpcua\Client\Types\NodeId;
+use PhpOpcua\Nodeset\AMB\Codecs\NameNodeIdDataTypeCodec;
+use PhpOpcua\Nodeset\AMB\Types\NameNodeIdDataType;
+
+$encoder = new BinaryEncoder();
+(new NameNodeIdDataTypeCodec())->encode($encoder, new NameNodeIdDataType(
+    Name: new LocalizedText('en', 'Cooling Pump 1'),
+    NodeId: NodeId::numeric(2, 1042),
+));
+
+// 5012 is the binary encoding of NameNodeIdDataType; use the namespace index of the server.
+$client->write('ns=2;s=Asset/Name', new ExtensionObject(NodeId::numeric(2, 5012), 1, $encoder->getBuffer()));
+```
 
 ## 8. NodeId constants
 
@@ -188,7 +236,7 @@ final class RoboticsNodeIds
 }
 ```
 
-The `ns=` prefix is the canonical OPC UA namespace URI mapped to its standard numeric index (per the companion spec's published mapping). At runtime, the actual namespace index assigned by your server may differ — `Client::resolveNodeId()` (and the spec-aware translation logic in `loadGeneratedTypes()`) handles the remap. Use the constants for source readability; the runtime resolution is automatic.
+The `ns=` prefix is the canonical OPC UA namespace URI mapped to its standard numeric index (per the companion spec's published mapping). At runtime, the actual namespace index assigned by your server may differ — the constants are not remapped. Pass the server's namespace array to the registrar (`new RoboticsRegistrar(namespaceArray: $namespaces)`) to register codecs and enums under its indexes.
 
 ## 9. Dependency resolution
 
@@ -229,7 +277,7 @@ The script:
 4. Emits PHP into `src/<SpecName>/` with deterministic ordering
 5. Updates the bundled `composer.json` autoload entries if new specs were added
 
-Re-generation is idempotent: same input XML → same output PHP, byte-for-byte. CI runs `composer generate` then `git diff --exit-code` to verify drift.
+Re-generation is idempotent: same input XML → same output PHP, byte-for-byte. There is no automatic check in CI: run `php generate.php` and look at `git diff` before committing.
 
 ### Adding a new companion spec
 
@@ -242,19 +290,13 @@ If the spec depends on others not yet in `UA-Nodeset/`, add those first (the ups
 
 ## 11. Wire / IPC compatibility
 
-Every generated DTO implements `PhpOpcua\Client\Wire\WireSerializable` so it travels safely through:
-
-- `php-opcua/opcua-session-manager` — daemon-mediated `ManagedClient` round-trips
-- PSR-16 cache (via `WireCacheCodec` in the core — JSON-gated by `WireTypeRegistry` allowlist)
-- Any IPC path that uses the wire registry
-
-The core's `WireTypeRegistry` cannot know about every nodeset DTO statically — they get registered at runtime as part of `loadGeneratedTypes()`. The same registrar that wires the binary codec also registers the wire type. Unknown payloads on the wire are rejected, never `unserialize()`d.
+The DTOs do **not** implement `WireSerializable`. The core's `WireTypeRegistry` refuses them, so they cannot go through the PSR-16 cache codec or the IPC of `opcua-session-manager` as they are. Map them to your own type first.
 
 ## 12. Architecture
 
 | Folder | Purpose |
 |---|---|
-| `src/<Spec>/` (×51) | Per-spec namespace — Enums, DataTypes, Codecs, Registrar, NodeIds |
+| `src/<Spec>/` (×52) | Per-spec namespace — Enums, Types, Codecs, Registrar, NodeIds |
 | `UA-Nodeset/` | OPC Foundation NodeSet2 XML sources (vendored / git submodule) |
 | `generate.php` | The generator. Run via `composer generate`. |
 | `docs/` | Usage, regeneration, reference markdown |
@@ -269,7 +311,7 @@ Without nodeset:
 
 ```php
 // You'd have to write each codec by hand…
-$client->getRepository()->register(new MyAxisInformationCodec());
+$client->getRepository()->register(new MyNameCodec());
 $client->getRepository()->register(new MyMotionDeviceTypeCodec());
 // … and discover which enum maps to which DataType NodeId, and keep the
 //   list of well-known NodeIds yourself, and update it when the spec rev'd.

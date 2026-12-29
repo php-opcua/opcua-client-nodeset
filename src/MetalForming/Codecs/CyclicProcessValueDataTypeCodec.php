@@ -23,9 +23,9 @@ class CyclicProcessValueDataTypeCodec implements ExtensionObjectCodec
     public function decode(BinaryDecoder $decoder): CyclicProcessValueDataType
     {
         return new CyclicProcessValueDataType(
-            $decoder->readExtensionObject(),
-            $decoder->readExtensionObject(),
-            $decoder->readExtensionObject(),
+            $decoder->readVariant(),
+            $decoder->readVariant(),
+            $decoder->readUInt32(),
             $decoder->readBoolean(),
         );
     }
@@ -37,9 +37,9 @@ class CyclicProcessValueDataTypeCodec implements ExtensionObjectCodec
      */
     public function encode(BinaryEncoder $encoder, mixed $value): void
     {
-        $encoder->writeExtensionObject($value->AnalogSignal);
-        $encoder->writeExtensionObject($value->Setpoint);
-        $encoder->writeExtensionObject($value->CycleCount);
+        $encoder->writeVariant($value->AnalogSignal);
+        $encoder->writeVariant($value->Setpoint);
+        $encoder->writeUInt32($value->CycleCount);
         $encoder->writeBoolean($value->IsActive);
     }
 }

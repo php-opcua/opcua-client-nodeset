@@ -1,6 +1,6 @@
 ---
 eyebrow: 'Docs · Spec · GPOS'
-lede:    'Global Positioning — geographic and geodetic coordinates over OPC UA. Four structured types (3-D point, 2-D point, ECEF, geodetic), no enums. Depends on RSL.'
+lede:    'Global Positioning — geographic and geodetic coordinates over OPC UA. Six structured types (positions, orientation, control points), no enums. Depends on RSL.'
 
 see_also:
   - { href: '../specifications.md', meta: '5 min' }
@@ -24,8 +24,8 @@ inventories.
 | Artefact     | Count |
 | ------------ | ----- |
 | Enums        | —     |
-| DTOs         | 4     |
-| Codecs       | 4     |
+| DTOs         | 6     |
+| Codecs       | 6     |
 | Registrars   | 1 (`GPOSRegistrar`) |
 
 ## Loading
@@ -47,15 +47,16 @@ $client = ClientBuilder::create()
 
 ## Notable types
 
-The four DTOs encode coordinate systems:
+The six DTOs encode positions:
 
+- `GlobalPositionDataType`, `GlobalLocationDataType` — position,
+  and position with an optional orientation
 - `_3DGeographicCoordinateDataType` — latitude, longitude, height
-  in a geographic CRS
-- `_2DGeographicCoordinateDataType` — same minus height
-- `EcefCoordinateDataType` — Earth-Centered, Earth-Fixed
-  Cartesian
-- `GeodeticCoordinateDataType` — geodetic latitude / longitude
+- `_3DCartesianCoordinates`, `_3DOrientation` — types of the base
+  specification that the others contain
+- `GroundControlPointDataType` — the same point in local and
+  global coordinates
 
-The leading-underscore class names (`_3D...`, `_2D...`) reflect
+The leading-underscore class names (`_3D...`) reflect
 the spec's own naming — PHP class names cannot start with a
 digit, the underscore is the workaround.

@@ -25,7 +25,7 @@ class RfidSightingCodec implements ExtensionObjectCodec
         return new RfidSighting(
             $decoder->readInt32(),
             $decoder->readInt32(),
-            $decoder->readExtensionObject(),
+            $decoder->readDateTime(),
             $decoder->readInt32(),
         );
     }
@@ -39,7 +39,7 @@ class RfidSightingCodec implements ExtensionObjectCodec
     {
         $encoder->writeInt32($value->Antenna);
         $encoder->writeInt32($value->Strength);
-        $encoder->writeExtensionObject($value->Timestamp);
+        $encoder->writeDateTime($value->Timestamp);
         $encoder->writeInt32($value->CurrentPowerLevel);
     }
 }

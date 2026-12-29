@@ -7,6 +7,7 @@ namespace PhpOpcua\Nodeset\TMC\Codecs;
 use PhpOpcua\Client\Encoding\BinaryDecoder;
 use PhpOpcua\Client\Encoding\BinaryEncoder;
 use PhpOpcua\Client\Encoding\ExtensionObjectCodec;
+use PhpOpcua\Client\Exception\EncodingException;
 use PhpOpcua\Nodeset\TMC\Types\MaterialPointType;
 
 /**
@@ -25,8 +26,8 @@ class MaterialPointTypeCodec implements ExtensionObjectCodec
         return new MaterialPointType(
             $decoder->readString(),
             $decoder->readLocalizedText(),
-            $this->readArray($decoder, fn () => $decoder->readExtensionObject()),
-            $decoder->readExtensionObject(),
+            $this->readArray($decoder, fn () => (new MaterialDefinitionTypeCodec())->decode($decoder)),
+            $decoder->readExpandedNodeId(),
             $decoder->readBoolean(),
         );
     }
@@ -40,14 +41,18 @@ class MaterialPointTypeCodec implements ExtensionObjectCodec
     {
         $encoder->writeString($value->ID);
         $encoder->writeLocalizedText($value->Description);
-        $this->writeArray($encoder, $value->MaterialCapability, fn ($item) => $encoder->writeExtensionObject($item));
-        $encoder->writeExtensionObject($value->ConnectedMaterialPoint);
+        $this->writeArray($encoder, $value->MaterialCapability, fn ($item) => (new MaterialDefinitionTypeCodec())->encode($encoder, $item));
+        $encoder->writeExpandedNodeId($value->ConnectedMaterialPoint);
         $encoder->writeBoolean($value->PropagatesProductionOrder);
     }
 
     private function readArray(BinaryDecoder $decoder, callable $readItem): array
     {
         $count = $decoder->readInt32();
+        if ($count > $decoder->getRemainingLength()) {
+            throw new EncodingException("Array of {$count} elements is longer than the data.");
+        }
+
         $items = [];
         for ($i = 0; $i < $count; $i++) {
             $items[] = $readItem();

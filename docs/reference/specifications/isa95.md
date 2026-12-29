@@ -1,6 +1,6 @@
 ---
 eyebrow: 'Docs · Spec · ISA95'
-lede:    'ISA-95 — the enterprise/control-system integration standard (ERP ↔ MES ↔ shop floor). One enum, four structured types, no upstream dependency.'
+lede:    'ISA-95 — the enterprise/control-system integration standard (ERP ↔ MES ↔ shop floor). One enum, five structured types, no upstream dependency.'
 
 see_also:
   - { href: '../specifications.md', meta: '5 min' }
@@ -25,8 +25,8 @@ equipment classes — the vocabulary that flows between ERP / MES
 | Artefact     | Count |
 | ------------ | ----- |
 | Enums        | 1     |
-| DTOs         | 4     |
-| Codecs       | 4     |
+| DTOs         | 5     |
+| Codecs       | 5     |
 | Registrars   | 1 (`OpcISA95Registrar`) |
 
 The registrar's class name is `OpcISA95Registrar`, matching the
@@ -51,7 +51,7 @@ None — ISA-95 is a root spec.
 
 ## Notable types
 
-The four DTOs are at the heart of ISA-95 integrations:
+The five DTOs are at the heart of ISA-95 integrations:
 
 - Production-request and production-schedule records
 - Material lot records

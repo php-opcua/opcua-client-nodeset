@@ -12,7 +12,7 @@ namespace PhpOpcua\Nodeset\BACnet\Types;
 readonly class BACnetRecipientProcess
 {
     public function __construct(
-        public mixed $Recipient,
+        public BACnetRecipient $Recipient,
         public int $ProcessIdentifier,
     ) {
     }

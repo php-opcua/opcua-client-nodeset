@@ -7,6 +7,7 @@ namespace PhpOpcua\Nodeset\Scheduler\Codecs;
 use PhpOpcua\Client\Encoding\BinaryDecoder;
 use PhpOpcua\Client\Encoding\BinaryEncoder;
 use PhpOpcua\Client\Encoding\ExtensionObjectCodec;
+use PhpOpcua\Client\Exception\EncodingException;
 use PhpOpcua\Nodeset\Scheduler\Types\TimeActionsType;
 
 /**
@@ -23,7 +24,7 @@ class TimeActionsTypeCodec implements ExtensionObjectCodec
     public function decode(BinaryDecoder $decoder): TimeActionsType
     {
         return new TimeActionsType(
-            $decoder->readExtensionObject(),
+            (new TimeTypeCodec())->decode($decoder),
             $this->readArray($decoder, fn () => $decoder->readExtensionObject()),
         );
     }
@@ -35,13 +36,17 @@ class TimeActionsTypeCodec implements ExtensionObjectCodec
      */
     public function encode(BinaryEncoder $encoder, mixed $value): void
     {
-        $encoder->writeExtensionObject($value->Time);
+        (new TimeTypeCodec())->encode($encoder, $value->Time);
         $this->writeArray($encoder, $value->Actions, fn ($item) => $encoder->writeExtensionObject($item));
     }
 
     private function readArray(BinaryDecoder $decoder, callable $readItem): array
     {
         $count = $decoder->readInt32();
+        if ($count > $decoder->getRemainingLength()) {
+            throw new EncodingException("Array of {$count} elements is longer than the data.");
+        }
+
         $items = [];
         for ($i = 0; $i < $count; $i++) {
             $items[] = $readItem();

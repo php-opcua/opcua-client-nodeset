@@ -4,8 +4,10 @@ declare(strict_types=1);
 
 namespace PhpOpcua\Nodeset\BACnet;
 
+use PhpOpcua\Client\Encoding\ExtensionObjectCodec;
 use PhpOpcua\Client\Repository\ExtensionObjectRepository;
 use PhpOpcua\Client\Repository\GeneratedTypeRegistrar;
+use PhpOpcua\Client\Types\NodeId;
 
 /**
  * Registers all generated codecs and enum mappings.
@@ -14,10 +16,17 @@ use PhpOpcua\Client\Repository\GeneratedTypeRegistrar;
  */
 class BACnetRegistrar implements GeneratedTypeRegistrar
 {
+    /** Namespaces of the source file, by the index its NodeIds use. */
+    public const NAMESPACE_URIS = [
+        0 => 'http://opcfoundation.org/UA/',
+        1 => 'http://opcfoundation.org/UA/BACnet_V2/',
+    ];
+
     /**
      * @param bool $only If true, skip loading dependency registrars.
+     * @param string[] $namespaceArray NamespaceArray of the server (i=2255). The indexes of the source file are used when it is empty.
      */
-    public function __construct(public bool $only = false)
+    public function __construct(public bool $only = false, private readonly array $namespaceArray = [])
     {
     }
 
@@ -27,50 +36,56 @@ class BACnetRegistrar implements GeneratedTypeRegistrar
      */
     public function registerCodecs(ExtensionObjectRepository $repository): void
     {
-        $repository->register(\PhpOpcua\Client\Types\NodeId::parse(BACnetNodeIds::BACnetAddress_3), new Codecs\BACnetAddressCodec());
-        $repository->register(\PhpOpcua\Client\Types\NodeId::parse(BACnetNodeIds::BACnetAddressBinding_3), new Codecs\BACnetAddressBindingCodec());
-        $repository->register(\PhpOpcua\Client\Types\NodeId::parse(BACnetNodeIds::BACnetCOVSubscription_3), new Codecs\BACnetCOVSubscriptionCodec());
-        $repository->register(\PhpOpcua\Client\Types\NodeId::parse(BACnetNodeIds::BACnetDailySchedule_3), new Codecs\BACnetDailyScheduleCodec());
-        $repository->register(\PhpOpcua\Client\Types\NodeId::parse(BACnetNodeIds::BACnetDate_3), new Codecs\BACnetDateCodec());
-        $repository->register(\PhpOpcua\Client\Types\NodeId::parse(BACnetNodeIds::BACnetDateRange_3), new Codecs\BACnetDateRangeCodec());
-        $repository->register(\PhpOpcua\Client\Types\NodeId::parse(BACnetNodeIds::BACnetDateTime_3), new Codecs\BACnetDateTimeCodec());
-        $repository->register(\PhpOpcua\Client\Types\NodeId::parse(BACnetNodeIds::BACnetDestination_3), new Codecs\BACnetDestinationCodec());
-        $repository->register(\PhpOpcua\Client\Types\NodeId::parse(BACnetNodeIds::BACnetDeviceObjectPropertyReference_3), new Codecs\BACnetDeviceObjectPropertyReferenceCodec());
-        $repository->register(\PhpOpcua\Client\Types\NodeId::parse(BACnetNodeIds::BACnetEventFaultParameterExtended_3), new Codecs\BACnetEventFaultParameterExtendedCodec());
-        $repository->register(\PhpOpcua\Client\Types\NodeId::parse(BACnetNodeIds::BACnetEventParameterBufferReady_3), new Codecs\BACnetEventParameterBufferReadyCodec());
-        $repository->register(\PhpOpcua\Client\Types\NodeId::parse(BACnetNodeIds::BACnetEventParameterChangeOfBitstring_3), new Codecs\BACnetEventParameterChangeOfBitstringCodec());
-        $repository->register(\PhpOpcua\Client\Types\NodeId::parse(BACnetNodeIds::BACnetEventParameterChangeOfCharacterString_3), new Codecs\BACnetEventParameterChangeOfCharacterStringCodec());
-        $repository->register(\PhpOpcua\Client\Types\NodeId::parse(BACnetNodeIds::BACnetEventParameterChangeOfLifeSafety_3), new Codecs\BACnetEventParameterChangeOfLifeSafetyCodec());
-        $repository->register(\PhpOpcua\Client\Types\NodeId::parse(BACnetNodeIds::BACnetEventParameterChangeOfState_3), new Codecs\BACnetEventParameterChangeOfStateCodec());
-        $repository->register(\PhpOpcua\Client\Types\NodeId::parse(BACnetNodeIds::BACnetEventParameterChangeOfValue_3), new Codecs\BACnetEventParameterChangeOfValueCodec());
-        $repository->register(\PhpOpcua\Client\Types\NodeId::parse(BACnetNodeIds::BACnetEventParameterCommandFailure_3), new Codecs\BACnetEventParameterCommandFailureCodec());
-        $repository->register(\PhpOpcua\Client\Types\NodeId::parse(BACnetNodeIds::BACnetEventParameterDoubleOutOfRange_3), new Codecs\BACnetEventParameterDoubleOutOfRangeCodec());
-        $repository->register(\PhpOpcua\Client\Types\NodeId::parse(BACnetNodeIds::BACnetEventParameterFloatingLimit_3), new Codecs\BACnetEventParameterFloatingLimitCodec());
-        $repository->register(\PhpOpcua\Client\Types\NodeId::parse(BACnetNodeIds::BACnetEventParameterOutOfRange_3), new Codecs\BACnetEventParameterOutOfRangeCodec());
-        $repository->register(\PhpOpcua\Client\Types\NodeId::parse(BACnetNodeIds::BACnetEventParameterSignedOutOfRange_3), new Codecs\BACnetEventParameterSignedOutOfRangeCodec());
-        $repository->register(\PhpOpcua\Client\Types\NodeId::parse(BACnetNodeIds::BACnetEventParameterUnsignedOutOfRange_3), new Codecs\BACnetEventParameterUnsignedOutOfRangeCodec());
-        $repository->register(\PhpOpcua\Client\Types\NodeId::parse(BACnetNodeIds::BACnetEventParameterUnsignedRange_3), new Codecs\BACnetEventParameterUnsignedRangeCodec());
-        $repository->register(\PhpOpcua\Client\Types\NodeId::parse(BACnetNodeIds::BACnetFaultParameterFaultCharacterstring_3), new Codecs\BACnetFaultParameterFaultCharacterstringCodec());
-        $repository->register(\PhpOpcua\Client\Types\NodeId::parse(BACnetNodeIds::BACnetFaultParameterFaultLifeSafety_3), new Codecs\BACnetFaultParameterFaultLifeSafetyCodec());
-        $repository->register(\PhpOpcua\Client\Types\NodeId::parse(BACnetNodeIds::BACnetFaultParameterFaultState_3), new Codecs\BACnetFaultParameterFaultStateCodec());
-        $repository->register(\PhpOpcua\Client\Types\NodeId::parse(BACnetNodeIds::BACnetFaultParameterFaultStatusFlags_3), new Codecs\BACnetFaultParameterFaultStatusFlagsCodec());
-        $repository->register(\PhpOpcua\Client\Types\NodeId::parse(BACnetNodeIds::BACnetPropertyStates_3), new Codecs\BACnetPropertyStatesCodec());
-        $repository->register(\PhpOpcua\Client\Types\NodeId::parse(BACnetNodeIds::BACnetRecipientProcess_3), new Codecs\BACnetRecipientProcessCodec());
-        $repository->register(\PhpOpcua\Client\Types\NodeId::parse(BACnetNodeIds::BACnetSpecialEvent_3), new Codecs\BACnetSpecialEventCodec());
-        $repository->register(\PhpOpcua\Client\Types\NodeId::parse(BACnetNodeIds::BACnetTime_3), new Codecs\BACnetTimeCodec());
-        $repository->register(\PhpOpcua\Client\Types\NodeId::parse(BACnetNodeIds::BACnetTimeValue_3), new Codecs\BACnetTimeValueCodec());
-        $repository->register(\PhpOpcua\Client\Types\NodeId::parse(BACnetNodeIds::BACnetTimeValueValue_3), new Codecs\BACnetTimeValueValueCodec());
-        $repository->register(\PhpOpcua\Client\Types\NodeId::parse(BACnetNodeIds::BACnetWeekNDay_3), new Codecs\BACnetWeekNDayCodec());
-        $repository->register(\PhpOpcua\Client\Types\NodeId::parse(BACnetNodeIds::BACnetCalendarEntry_3), new Codecs\BACnetCalendarEntryCodec());
-        $repository->register(\PhpOpcua\Client\Types\NodeId::parse(BACnetNodeIds::BACnetClientCOV_3), new Codecs\BACnetClientCOVCodec());
-        $repository->register(\PhpOpcua\Client\Types\NodeId::parse(BACnetNodeIds::BACnetEventParameter_3), new Codecs\BACnetEventParameterCodec());
-        $repository->register(\PhpOpcua\Client\Types\NodeId::parse(BACnetNodeIds::BACnetEventParameterExtendedParameters_3), new Codecs\BACnetEventParameterExtendedParametersCodec());
-        $repository->register(\PhpOpcua\Client\Types\NodeId::parse(BACnetNodeIds::BACnetFaultParameter_3), new Codecs\BACnetFaultParameterCodec());
-        $repository->register(\PhpOpcua\Client\Types\NodeId::parse(BACnetNodeIds::BACnetMessageClass_3), new Codecs\BACnetMessageClassCodec());
-        $repository->register(\PhpOpcua\Client\Types\NodeId::parse(BACnetNodeIds::BACnetPriorityValue_3), new Codecs\BACnetPriorityValueCodec());
-        $repository->register(\PhpOpcua\Client\Types\NodeId::parse(BACnetNodeIds::BACnetRecipient_3), new Codecs\BACnetRecipientCodec());
-        $repository->register(\PhpOpcua\Client\Types\NodeId::parse(BACnetNodeIds::BACnetSpecialEventPeriod_3), new Codecs\BACnetSpecialEventPeriodCodec());
-        $repository->register(\PhpOpcua\Client\Types\NodeId::parse(BACnetNodeIds::BACnetTimeStamp_3), new Codecs\BACnetTimeStampCodec());
+        $this->register($repository, 'ns=1;i=5041', new Codecs\BACnetAddressCodec());
+        $this->register($repository, 'ns=1;i=105025', new Codecs\BACnetAddressBindingCodec());
+        $this->register($repository, 'ns=1;i=105027', new Codecs\BACnetCOVSubscriptionCodec());
+        $this->register($repository, 'ns=1;i=105001', new Codecs\BACnetDailyScheduleCodec());
+        $this->register($repository, 'ns=1;i=5019', new Codecs\BACnetDateCodec());
+        $this->register($repository, 'ns=1;i=5017', new Codecs\BACnetDateRangeCodec());
+        $this->register($repository, 'ns=1;i=5005', new Codecs\BACnetDateTimeCodec());
+        $this->register($repository, 'ns=1;i=105031', new Codecs\BACnetDestinationCodec());
+        $this->register($repository, 'ns=1;i=105003', new Codecs\BACnetDeviceObjectPropertyReferenceCodec());
+        $this->register($repository, 'ns=1;i=105038', new Codecs\BACnetEventFaultParameterExtendedCodec());
+        $this->register($repository, 'ns=1;i=105058', new Codecs\BACnetEventParameterBufferReadyCodec());
+        $this->register($repository, 'ns=1;i=105009', new Codecs\BACnetEventParameterChangeOfBitstringCodec());
+        $this->register($repository, 'ns=1;i=5081', new Codecs\BACnetEventParameterChangeOfCharacterStringCodec());
+        $this->register($repository, 'ns=1;i=5024', new Codecs\BACnetEventParameterChangeOfLifeSafetyCodec());
+        $this->register($repository, 'ns=1;i=105017', new Codecs\BACnetEventParameterChangeOfStateCodec());
+        $this->register($repository, 'ns=1;i=105048', new Codecs\BACnetEventParameterChangeOfValueCodec());
+        $this->register($repository, 'ns=1;i=105052', new Codecs\BACnetEventParameterCommandFailureCodec());
+        $this->register($repository, 'ns=1;i=5010', new Codecs\BACnetEventParameterDoubleOutOfRangeCodec());
+        $this->register($repository, 'ns=1;i=105054', new Codecs\BACnetEventParameterFloatingLimitCodec());
+        $this->register($repository, 'ns=1;i=105056', new Codecs\BACnetEventParameterOutOfRangeCodec());
+        $this->register($repository, 'ns=1;i=5064', new Codecs\BACnetEventParameterSignedOutOfRangeCodec());
+        $this->register($repository, 'ns=1;i=105060', new Codecs\BACnetEventParameterUnsignedOutOfRangeCodec());
+        $this->register($repository, 'ns=1;i=5083', new Codecs\BACnetEventParameterUnsignedRangeCodec());
+        $this->register($repository, 'ns=1;i=105036', new Codecs\BACnetFaultParameterFaultCharacterstringCodec());
+        $this->register($repository, 'ns=1;i=105040', new Codecs\BACnetFaultParameterFaultLifeSafetyCodec());
+        $this->register($repository, 'ns=1;i=105042', new Codecs\BACnetFaultParameterFaultStateCodec());
+        $this->register($repository, 'ns=1;i=105044', new Codecs\BACnetFaultParameterFaultStatusFlagsCodec());
+        $this->register($repository, 'ns=1;i=5047', new Codecs\BACnetPropertyStatesCodec());
+        $this->register($repository, 'ns=1;i=105029', new Codecs\BACnetRecipientProcessCodec());
+        $this->register($repository, 'ns=1;i=105005', new Codecs\BACnetSpecialEventCodec());
+        $this->register($repository, 'ns=1;i=5021', new Codecs\BACnetTimeCodec());
+        $this->register($repository, 'ns=1;i=105007', new Codecs\BACnetTimeValueCodec());
+        $this->register($repository, 'ns=1;i=105019', new Codecs\BACnetTimeValueValueCodec());
+        $this->register($repository, 'ns=1;i=5013', new Codecs\BACnetWeekNDayCodec());
+        $this->register($repository, 'ns=1;i=5125', new Codecs\BACnetDaysOfWeekCodec());
+        $this->register($repository, 'ns=1;i=5129', new Codecs\BACnetEventTransitionBitsCodec());
+        $this->register($repository, 'ns=1;i=5131', new Codecs\BACnetLimitEnableCodec());
+        $this->register($repository, 'ns=1;i=5133', new Codecs\BACnetObjectTypeSupportedBitsCodec());
+        $this->register($repository, 'ns=1;i=5135', new Codecs\BACnetServicesSupportedBitsCodec());
+        $this->register($repository, 'ns=1;i=5146', new Codecs\BACnetStatusFlagsCodec());
+        $this->register($repository, 'ns=1;i=5002', new Codecs\BACnetCalendarEntryCodec());
+        $this->register($repository, 'ns=1;i=5011', new Codecs\BACnetClientCOVCodec());
+        $this->register($repository, 'ns=1;i=5015', new Codecs\BACnetEventParameterCodec());
+        $this->register($repository, 'ns=1;i=5085', new Codecs\BACnetEventParameterExtendedParametersCodec());
+        $this->register($repository, 'ns=1;i=5023', new Codecs\BACnetFaultParameterCodec());
+        $this->register($repository, 'ns=1;i=5028', new Codecs\BACnetMessageClassCodec());
+        $this->register($repository, 'ns=1;i=5030', new Codecs\BACnetPriorityValueCodec());
+        $this->register($repository, 'ns=1;i=5032', new Codecs\BACnetRecipientCodec());
+        $this->register($repository, 'ns=1;i=5034', new Codecs\BACnetSpecialEventPeriodCodec());
+        $this->register($repository, 'ns=1;i=5069', new Codecs\BACnetTimeStampCodec());
     }
 
     /**
@@ -78,7 +93,8 @@ class BACnetRegistrar implements GeneratedTypeRegistrar
      */
     public function getEnumMappings(): array
     {
-        return [
+        $mappings = [];
+        foreach ([
             BACnetNodeIds::BACnetAction => Enums\BACnetAction::class,
             BACnetNodeIds::BACnetBackupState => Enums\BACnetBackupState::class,
             BACnetNodeIds::BACnetBinaryPV => Enums\BACnetBinaryPV::class,
@@ -109,13 +125,14 @@ class BACnetRegistrar implements GeneratedTypeRegistrar
             BACnetNodeIds::BACnetReliability => Enums\BACnetReliability::class,
             BACnetNodeIds::BACnetRestartReason => Enums\BACnetRestartReason::class,
             BACnetNodeIds::BACnetSegmentation => Enums\BACnetSegmentation::class,
-            BACnetNodeIds::BACnetDaysOfWeek_3 => Enums\BACnetDaysOfWeek::class,
-            BACnetNodeIds::BACnetEventTransitionBits_3 => Enums\BACnetEventTransitionBits::class,
-            BACnetNodeIds::BACnetLimitEnable_3 => Enums\BACnetLimitEnable::class,
-            BACnetNodeIds::BACnetObjectTypeSupportedBits_3 => Enums\BACnetObjectTypeSupportedBits::class,
-            BACnetNodeIds::BACnetServicesSupportedBits_3 => Enums\BACnetServicesSupportedBits::class,
-            BACnetNodeIds::BACnetStatusFlags_3 => Enums\BACnetStatusFlags::class,
-        ];
+        ] as $nodeId => $enumClass) {
+            $serverNodeId = $this->serverNodeId($nodeId);
+            if ($serverNodeId !== null) {
+                $mappings[$serverNodeId] = $enumClass;
+            }
+        }
+
+        return $mappings;
     }
 
     /**
@@ -125,5 +142,30 @@ class BACnetRegistrar implements GeneratedTypeRegistrar
     {
         return [
         ];
+    }
+
+    private function register(ExtensionObjectRepository $repository, string $encodingId, ExtensionObjectCodec $codec): void
+    {
+        $serverNodeId = $this->serverNodeId($encodingId);
+        if ($serverNodeId !== null) {
+            $repository->register(NodeId::parse($serverNodeId), $codec);
+        }
+    }
+
+    /**
+     * Replace the namespace index of the source file with the one the server uses.
+     *
+     * @param string $nodeId
+     * @return ?string Null when the server does not have the namespace.
+     */
+    private function serverNodeId(string $nodeId): ?string
+    {
+        if ($this->namespaceArray === [] || preg_match('/^ns=(\d+);(.+)$/s', $nodeId, $match) !== 1) {
+            return $nodeId;
+        }
+
+        $index = array_search(self::NAMESPACE_URIS[(int) $match[1]] ?? null, $this->namespaceArray, true);
+
+        return $index === false ? null : "ns={$index};{$match[2]}";
     }
 }

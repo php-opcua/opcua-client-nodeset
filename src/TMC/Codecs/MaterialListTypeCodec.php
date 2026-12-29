@@ -7,6 +7,7 @@ namespace PhpOpcua\Nodeset\TMC\Codecs;
 use PhpOpcua\Client\Encoding\BinaryDecoder;
 use PhpOpcua\Client\Encoding\BinaryEncoder;
 use PhpOpcua\Client\Encoding\ExtensionObjectCodec;
+use PhpOpcua\Client\Exception\EncodingException;
 use PhpOpcua\Nodeset\TMC\Types\MaterialListType;
 
 /**
@@ -25,7 +26,7 @@ class MaterialListTypeCodec implements ExtensionObjectCodec
         return new MaterialListType(
             $decoder->readString(),
             $decoder->readLocalizedText(),
-            $this->readArray($decoder, fn () => $decoder->readExtensionObject()),
+            $this->readArray($decoder, fn () => (new MaterialListItemTypeCodec())->decode($decoder)),
         );
     }
 
@@ -38,12 +39,16 @@ class MaterialListTypeCodec implements ExtensionObjectCodec
     {
         $encoder->writeString($value->ID);
         $encoder->writeLocalizedText($value->Description);
-        $this->writeArray($encoder, $value->Items, fn ($item) => $encoder->writeExtensionObject($item));
+        $this->writeArray($encoder, $value->Items, fn ($item) => (new MaterialListItemTypeCodec())->encode($encoder, $item));
     }
 
     private function readArray(BinaryDecoder $decoder, callable $readItem): array
     {
         $count = $decoder->readInt32();
+        if ($count > $decoder->getRemainingLength()) {
+            throw new EncodingException("Array of {$count} elements is longer than the data.");
+        }
+
         $items = [];
         for ($i = 0; $i < $count; $i++) {
             $items[] = $readItem();

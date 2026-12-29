@@ -23,8 +23,8 @@ related cross-cutting concerns that every other spec extends.
 | Artefact     | Count |
 | ------------ | ----- |
 | Enums        | 8     |
-| DTOs         | 11    |
-| Codecs       | 11    |
+| DTOs         | 12    |
+| Codecs       | 12    |
 | Registrars   | 2 (`DiRegistrar`, `DiPackageMetadataRegistrar`) |
 
 DI ships **two** registrars — `Di` for the core spec and
@@ -53,7 +53,7 @@ None — DI is a root spec.
 
 ## Notable types
 
-The 11 DTOs (all under `src/DI/Types/`) cover packaging,
+The 12 DTOs (all under `src/DI/Types/`) cover packaging,
 compatibility, file transfer, and parameter-result shapes used
 across device specs:
 

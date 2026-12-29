@@ -14,8 +14,8 @@ use PhpOpcua\Nodeset\ECM\Enums;
 readonly class MeasurementPeriodDataType
 {
     public function __construct(
-        public mixed $Duration,
-        public Enums\MeasurementPeriodEnum $Definition,
+        public float $Duration,
+        public Enums\MeasurementPeriodEnum|int $Definition,
     ) {
     }
 }

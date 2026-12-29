@@ -14,9 +14,9 @@ use PhpOpcua\Nodeset\BACnet\Enums;
 readonly class BACnetEventParameterChangeOfLifeSafety
 {
     public function __construct(
-        public Enums\BACnetLifeSafetyState $NewState,
-        public Enums\BACnetLifeSafetyMode $NewMode,
-        public Enums\BACnetLifeSafetyOperation $OperationExtended,
+        public Enums\BACnetLifeSafetyState|int $NewState,
+        public Enums\BACnetLifeSafetyMode|int $NewMode,
+        public Enums\BACnetLifeSafetyOperation|int $OperationExtended,
     ) {
     }
 }

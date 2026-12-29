@@ -12,8 +12,11 @@ namespace PhpOpcua\Nodeset\AutoID\Types;
 readonly class RfidAccessResult
 {
     public function __construct(
-        public mixed $CodeTypeRWData,
-        public mixed $RWData,
+        public ?string $CodeType,
+        public ?ScanData $Identifier,
+        public ?\DateTimeImmutable $Timestamp,
+        public ?string $CodeTypeRWData,
+        public ?ScanData $RWData,
         public ?int $Antenna,
         public ?int $CurrentPowerLevel,
         public ?int $PC,

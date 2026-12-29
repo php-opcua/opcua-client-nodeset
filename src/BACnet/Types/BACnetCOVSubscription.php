@@ -12,8 +12,8 @@ namespace PhpOpcua\Nodeset\BACnet\Types;
 readonly class BACnetCOVSubscription
 {
     public function __construct(
-        public mixed $Recipient,
-        public mixed $MonitoredPropertyReference,
+        public BACnetRecipientProcess $Recipient,
+        public BACnetDeviceObjectPropertyReference $MonitoredPropertyReference,
         public bool $IssueConfirmedNotifications,
         public int $TimeRemaining,
         public ?float $CovIncrement,

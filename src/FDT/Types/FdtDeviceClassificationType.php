@@ -14,8 +14,8 @@ use PhpOpcua\Nodeset\FDT\Enums;
 readonly class FdtDeviceClassificationType
 {
     public function __construct(
-        public Enums\ClassificationDomainId $ClassificationDomain,
-        public Enums\ClassificationId $DeviceClassification,
+        public Enums\ClassificationDomainId|int $ClassificationDomain,
+        public Enums\ClassificationId|int $DeviceClassification,
     ) {
     }
 }

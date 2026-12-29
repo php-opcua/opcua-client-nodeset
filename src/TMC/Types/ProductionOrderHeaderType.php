@@ -15,11 +15,11 @@ readonly class ProductionOrderHeaderType
 {
     public function __construct(
         public ?string $Number,
-        public mixed $ProducedMaterial,
+        public MaterialDefinitionType $ProducedMaterial,
         public float $TargetQuantity,
         public bool $ContinueAtJobEnd,
-        public mixed $TargetStartTime,
-        public mixed $TargetEndTime,
+        public ?\DateTimeImmutable $TargetStartTime,
+        public ?\DateTimeImmutable $TargetEndTime,
         public ?string $DataSetID,
         public LocalizedText $DataSetDescription,
         public ?string $MaterialListID,

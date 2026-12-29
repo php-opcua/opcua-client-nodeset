@@ -1,6 +1,6 @@
 ---
 eyebrow: 'Docs · Spec · Scheduler'
-lede:    'Job and Production Scheduling — production-order assignment, time-slot allocation, dispatch. Three enums, 11 typed structures. No upstream dependency.'
+lede:    'Job and Production Scheduling — production-order assignment, time-slot allocation, dispatch. Three enums, 10 typed structures. No upstream dependency.'
 
 see_also:
   - { href: '../specifications.md', meta: '5 min' }
@@ -22,8 +22,8 @@ ISA-95 hierarchy.
 | Artefact     | Count |
 | ------------ | ----- |
 | Enums        | 3     |
-| DTOs         | 11    |
-| Codecs       | 11    |
+| DTOs         | 10    |
+| Codecs       | 10    |
 | Registrars   | 1 (`SchedulerRegistrar`) |
 
 DTO-rich — scheduling records carry a lot of structured payload.
@@ -47,7 +47,7 @@ None — Scheduler is a root spec.
 
 ## Notable types
 
-The 11 DTOs cover:
+The 10 DTOs cover:
 
 - **Job descriptors** — job id, recipe reference, priority,
   deadline, material requirements

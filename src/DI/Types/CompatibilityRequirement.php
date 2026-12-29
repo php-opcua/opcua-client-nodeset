@@ -16,7 +16,7 @@ readonly class CompatibilityRequirement
     public function __construct(
         public ?string $Variable,
         public array $Values,
-        public Enums\ComparisonOperation $Operation,
+        public Enums\ComparisonOperation|int $Operation,
     ) {
     }
 }

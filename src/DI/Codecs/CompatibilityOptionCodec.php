@@ -7,6 +7,7 @@ namespace PhpOpcua\Nodeset\DI\Codecs;
 use PhpOpcua\Client\Encoding\BinaryDecoder;
 use PhpOpcua\Client\Encoding\BinaryEncoder;
 use PhpOpcua\Client\Encoding\ExtensionObjectCodec;
+use PhpOpcua\Client\Exception\EncodingException;
 use PhpOpcua\Nodeset\DI\Types\CompatibilityOption;
 
 /**
@@ -23,7 +24,7 @@ class CompatibilityOptionCodec implements ExtensionObjectCodec
     public function decode(BinaryDecoder $decoder): CompatibilityOption
     {
         return new CompatibilityOption(
-            $this->readArray($decoder, fn () => $decoder->readExtensionObject()),
+            $this->readArray($decoder, fn () => (new CompatibilityRequirementCodec())->decode($decoder)),
         );
     }
 
@@ -34,12 +35,16 @@ class CompatibilityOptionCodec implements ExtensionObjectCodec
      */
     public function encode(BinaryEncoder $encoder, mixed $value): void
     {
-        $this->writeArray($encoder, $value->CompatibilityRequirements, fn ($item) => $encoder->writeExtensionObject($item));
+        $this->writeArray($encoder, $value->CompatibilityRequirements, fn ($item) => (new CompatibilityRequirementCodec())->encode($encoder, $item));
     }
 
     private function readArray(BinaryDecoder $decoder, callable $readItem): array
     {
         $count = $decoder->readInt32();
+        if ($count > $decoder->getRemainingLength()) {
+            throw new EncodingException("Array of {$count} elements is longer than the data.");
+        }
+
         $items = [];
         for ($i = 0; $i < $count; $i++) {
             $items[] = $readItem();

@@ -27,8 +27,8 @@ class PackMLAlarmDataTypeCodec implements ExtensionObjectCodec
             $decoder->readInt32(),
             $decoder->readString(),
             $decoder->readInt32(),
-            $decoder->readExtensionObject(),
-            $decoder->readExtensionObject(),
+            $decoder->readDateTime(),
+            $decoder->readDateTime(),
             $decoder->readBoolean(),
         );
     }
@@ -44,8 +44,8 @@ class PackMLAlarmDataTypeCodec implements ExtensionObjectCodec
         $encoder->writeInt32($value->Value);
         $encoder->writeString($value->Message);
         $encoder->writeInt32($value->Category);
-        $encoder->writeExtensionObject($value->DateTime);
-        $encoder->writeExtensionObject($value->AckDateTime);
+        $encoder->writeDateTime($value->DateTime);
+        $encoder->writeDateTime($value->AckDateTime);
         $encoder->writeBoolean($value->Trigger);
     }
 }

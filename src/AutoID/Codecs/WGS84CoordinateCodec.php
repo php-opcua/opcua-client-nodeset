@@ -28,7 +28,7 @@ class WGS84CoordinateCodec implements ExtensionObjectCodec
             $decoder->readString(),
             $decoder->readDouble(),
             $decoder->readDouble(),
-            $decoder->readExtensionObject(),
+            $decoder->readDateTime(),
             $decoder->readDouble(),
             $decoder->readInt32(),
             $decoder->readInt32(),
@@ -47,7 +47,7 @@ class WGS84CoordinateCodec implements ExtensionObjectCodec
         $encoder->writeString($value->E_W_Hemisphere);
         $encoder->writeDouble($value->Longitude);
         $encoder->writeDouble($value->Altitude);
-        $encoder->writeExtensionObject($value->Timestamp);
+        $encoder->writeDateTime($value->Timestamp);
         $encoder->writeDouble($value->DilutionOfPrecision);
         $encoder->writeInt32($value->UsefulPrecisionLatLon);
         $encoder->writeInt32($value->UsefulPrecisionAlt);

@@ -17,7 +17,7 @@ readonly class WGS84Coordinate
         public ?string $E_W_Hemisphere,
         public float $Longitude,
         public float $Altitude,
-        public mixed $Timestamp,
+        public ?\DateTimeImmutable $Timestamp,
         public float $DilutionOfPrecision,
         public int $UsefulPrecisionLatLon,
         public int $UsefulPrecisionAlt,

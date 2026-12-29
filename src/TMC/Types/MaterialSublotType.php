@@ -14,13 +14,13 @@ readonly class MaterialSublotType
     public function __construct(
         public ?string $ID,
         public ?string $MES_ID,
-        public mixed $MaterialLot,
+        public MaterialLotType $MaterialLot,
         public ?string $MaterialStorageLocationID,
         public float $Quantity,
         public ?string $CarrierID,
         public ?string $RelativePositionID,
         public ?string $ParentSublotID,
-        public array $Sublots,
+        public ?array $Sublots,
     ) {
     }
 }

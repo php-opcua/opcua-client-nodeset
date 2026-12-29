@@ -16,8 +16,8 @@ readonly class ManagerDescription
     public function __construct(
         public LocalizedText $Name,
         public bool $IsRequired,
-        public mixed $PurposeUri,
-        public mixed $ProtocolUri,
+        public ?string $PurposeUri,
+        public ?string $ProtocolUri,
         public array $EndpointUrls,
     ) {
     }

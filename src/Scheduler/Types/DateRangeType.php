@@ -12,8 +12,8 @@ namespace PhpOpcua\Nodeset\Scheduler\Types;
 readonly class DateRangeType
 {
     public function __construct(
-        public mixed $StartDate,
-        public mixed $EndDate,
+        public DateType $StartDate,
+        public DateType $EndDate,
     ) {
     }
 }

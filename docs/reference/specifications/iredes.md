@@ -1,6 +1,6 @@
 ---
 eyebrow: 'Docs · Spec · IREDES'
-lede:    'International Rock Excavation Data Exchange Standard — mining equipment data flow. Five enums for equipment state, two structured types, no upstream dependency.'
+lede:    'International Rock Excavation Data Exchange Standard — mining equipment data flow. Five enums for equipment state, three structured types, no upstream dependency.'
 
 see_also:
   - { href: '../specifications.md', meta: '5 min' }
@@ -23,8 +23,8 @@ fleet-management systems.
 | Artefact     | Count |
 | ------------ | ----- |
 | Enums        | 5     |
-| DTOs         | 2     |
-| Codecs       | 2     |
+| DTOs         | 3     |
+| Codecs       | 3     |
 | Registrars   | 1 (`IREDESRegistrar`) |
 
 ## Loading
@@ -46,7 +46,7 @@ None — IREDES is a root spec.
 
 ## Notable types
 
-The two DTOs encode production and shift data records that mining
+The three DTOs encode production and shift data records that mining
 equipment streams to fleet-management systems.
 
 ## Notable enums

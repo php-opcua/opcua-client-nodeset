@@ -23,7 +23,7 @@ class RegistrationParametersCodec implements ExtensionObjectCodec
     public function decode(BinaryDecoder $decoder): RegistrationParameters
     {
         return new RegistrationParameters(
-            $decoder->readExtensionObject(),
+            (new RelativePathCodec())->decode($decoder),
             $decoder->readUInt32(),
         );
     }
@@ -35,7 +35,7 @@ class RegistrationParametersCodec implements ExtensionObjectCodec
      */
     public function encode(BinaryEncoder $encoder, mixed $value): void
     {
-        $encoder->writeExtensionObject($value->Path);
+        (new RelativePathCodec())->encode($encoder, $value->Path);
         $encoder->writeUInt32($value->SelectionFlags);
     }
 }

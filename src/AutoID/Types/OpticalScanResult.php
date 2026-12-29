@@ -14,8 +14,12 @@ use PhpOpcua\Client\Types\NodeId;
 readonly class OpticalScanResult
 {
     public function __construct(
+        public ?string $CodeType,
+        public ScanData $ScanData,
+        public ?\DateTimeImmutable $Timestamp,
+        public ?Location $Location,
         public ?float $Grade,
-        public mixed $Position,
+        public ?Position $Position,
         public ?string $Symbology,
         public ?NodeId $ImageId,
     ) {

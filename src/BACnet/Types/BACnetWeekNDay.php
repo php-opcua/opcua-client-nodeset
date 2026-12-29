@@ -14,9 +14,9 @@ use PhpOpcua\Nodeset\BACnet\Enums;
 readonly class BACnetWeekNDay
 {
     public function __construct(
-        public Enums\BACnetMonth $Month,
-        public Enums\BACnetDay $Day,
-        public Enums\BACnetDayOfWeek $DayOfWeek,
+        public Enums\BACnetMonth|int $Month,
+        public Enums\BACnetDay|int $Day,
+        public Enums\BACnetDayOfWeek|int $DayOfWeek,
     ) {
     }
 }

@@ -12,7 +12,7 @@ namespace PhpOpcua\Nodeset\MachineVision\Types;
 readonly class ResultTransferOptions
 {
     public function __construct(
-        public mixed $Id,
+        public ResultIdDataType $Id,
     ) {
     }
 }

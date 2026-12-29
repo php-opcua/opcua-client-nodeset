@@ -7,15 +7,15 @@ namespace PhpOpcua\Nodeset\MachineVision\Types;
 use PhpOpcua\Client\Types\LocalizedText;
 
 /**
- * DTO for the BinaryIdBaseDataType structured data type.
+ * DTO for the RecipeIdExternalDataType structured data type.
  *
  * @generated
  */
-readonly class BinaryIdBaseDataType
+readonly class RecipeIdExternalDataType
 {
     public function __construct(
-        public mixed $Id,
-        public mixed $Version,
+        public ?string $Id,
+        public ?string $Version,
         public ?string $Hash,
         public ?string $HashAlgorithm,
         public ?LocalizedText $Description,

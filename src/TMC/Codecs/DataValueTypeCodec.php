@@ -23,8 +23,11 @@ class DataValueTypeCodec implements ExtensionObjectCodec
     public function decode(BinaryDecoder $decoder): DataValueType
     {
         return new DataValueType(
-            $decoder->readExtensionObject(),
-            $decoder->readExtensionObject(),
+            $decoder->readString(),
+            $decoder->readString(),
+            $decoder->readLocalizedText(),
+            $decoder->readVariant(),
+            (new EUInformationCodec())->decode($decoder),
         );
     }
 
@@ -35,7 +38,10 @@ class DataValueTypeCodec implements ExtensionObjectCodec
      */
     public function encode(BinaryEncoder $encoder, mixed $value): void
     {
-        $encoder->writeExtensionObject($value->Value);
-        $encoder->writeExtensionObject($value->EngineeringUnits);
+        $encoder->writeString($value->ID);
+        $encoder->writeString($value->MES_ID);
+        $encoder->writeLocalizedText($value->Description);
+        $encoder->writeVariant($value->Value);
+        (new EUInformationCodec())->encode($encoder, $value->EngineeringUnits);
     }
 }

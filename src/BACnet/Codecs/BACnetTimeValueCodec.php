@@ -23,8 +23,8 @@ class BACnetTimeValueCodec implements ExtensionObjectCodec
     public function decode(BinaryDecoder $decoder): BACnetTimeValue
     {
         return new BACnetTimeValue(
-            $decoder->readExtensionObject(),
-            $decoder->readExtensionObject(),
+            (new BACnetTimeCodec())->decode($decoder),
+            (new BACnetTimeValueValueCodec())->decode($decoder),
         );
     }
 
@@ -35,7 +35,7 @@ class BACnetTimeValueCodec implements ExtensionObjectCodec
      */
     public function encode(BinaryEncoder $encoder, mixed $value): void
     {
-        $encoder->writeExtensionObject($value->Time);
-        $encoder->writeExtensionObject($value->Value);
+        (new BACnetTimeCodec())->encode($encoder, $value->Time);
+        (new BACnetTimeValueValueCodec())->encode($encoder, $value->Value);
     }
 }

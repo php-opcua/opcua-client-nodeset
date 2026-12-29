@@ -13,7 +13,7 @@ readonly class BACnetEventParameterFloatingLimit
 {
     public function __construct(
         public int $Time_delay,
-        public mixed $Setpoint_reference,
+        public BACnetDeviceObjectPropertyReference $Setpoint_reference,
         public float $Low_diff_limit,
         public float $High_diff_limit,
         public float $Deadband,

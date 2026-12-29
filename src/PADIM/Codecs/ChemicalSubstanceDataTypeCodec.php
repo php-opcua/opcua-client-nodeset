@@ -24,7 +24,7 @@ class ChemicalSubstanceDataTypeCodec implements ExtensionObjectCodec
     public function decode(BinaryDecoder $decoder): ChemicalSubstanceDataType
     {
         return new ChemicalSubstanceDataType(
-            Enums\PatDictionaryEnum::from($decoder->readInt32()),
+            Enums\PatDictionaryEnum::tryFrom($raw = $decoder->readInt32()) ?? $raw,
             $decoder->readLocalizedText(),
             $decoder->readLocalizedText(),
         );
@@ -37,7 +37,7 @@ class ChemicalSubstanceDataTypeCodec implements ExtensionObjectCodec
      */
     public function encode(BinaryEncoder $encoder, mixed $value): void
     {
-        $encoder->writeInt32($value->PatDictionary->value);
+        $encoder->writeInt32($value->PatDictionary instanceof Enums\PatDictionaryEnum ? $value->PatDictionary->value : $value->PatDictionary);
         $encoder->writeLocalizedText($value->Label);
         $encoder->writeLocalizedText($value->Id);
     }

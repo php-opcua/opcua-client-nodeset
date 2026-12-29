@@ -12,7 +12,7 @@ namespace PhpOpcua\Nodeset\Scheduler\Types;
 readonly class SpecialEventType
 {
     public function __construct(
-        public mixed $Period,
+        public SpecialEventPeriodType $Period,
         public array $ListOfTimeActions,
         public int $EventPriority,
     ) {

@@ -25,7 +25,7 @@ class FileFormatDataTypeCodec implements ExtensionObjectCodec
         return new FileFormatDataType(
             $decoder->readString(),
             $decoder->readString(),
-            $decoder->readExtensionObject(),
+            $decoder->readString(),
         );
     }
 
@@ -38,6 +38,6 @@ class FileFormatDataTypeCodec implements ExtensionObjectCodec
     {
         $encoder->writeString($value->Name);
         $encoder->writeString($value->FileExtension);
-        $encoder->writeExtensionObject($value->Version);
+        $encoder->writeString($value->Version);
     }
 }

@@ -13,7 +13,7 @@ readonly class IRLengthDataType
 {
     public function __construct(
         public float $Value,
-        public mixed $Unit,
+        public EUInformation $Unit,
     ) {
     }
 }

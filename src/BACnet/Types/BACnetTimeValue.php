@@ -12,8 +12,8 @@ namespace PhpOpcua\Nodeset\BACnet\Types;
 readonly class BACnetTimeValue
 {
     public function __construct(
-        public mixed $Time,
-        public mixed $Value,
+        public BACnetTime $Time,
+        public BACnetTimeValueValue $Value,
     ) {
     }
 }

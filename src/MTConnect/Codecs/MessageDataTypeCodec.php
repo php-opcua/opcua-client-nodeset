@@ -7,6 +7,7 @@ namespace PhpOpcua\Nodeset\MTConnect\Codecs;
 use PhpOpcua\Client\Encoding\BinaryDecoder;
 use PhpOpcua\Client\Encoding\BinaryEncoder;
 use PhpOpcua\Client\Encoding\ExtensionObjectCodec;
+use PhpOpcua\Client\Exception\EncodingException;
 use PhpOpcua\Nodeset\MTConnect\Types\MessageDataType;
 
 /**
@@ -22,8 +23,13 @@ class MessageDataTypeCodec implements ExtensionObjectCodec
      */
     public function decode(BinaryDecoder $decoder): MessageDataType
     {
+        $mask = $decoder->readUInt32();
+        if (($mask & ~0x1) !== 0) {
+            throw new EncodingException(sprintf('MessageDataType: unknown optional fields in the encoding mask 0x%X.', $mask));
+        }
+
         return new MessageDataType(
-            $decoder->readString(),
+            ($mask & 0x1) !== 0 ? $decoder->readString() : null,
             $decoder->readString(),
         );
     }
@@ -35,7 +41,12 @@ class MessageDataTypeCodec implements ExtensionObjectCodec
      */
     public function encode(BinaryEncoder $encoder, mixed $value): void
     {
-        $encoder->writeString($value->NativeCode);
+        $mask = 0;
+        $mask |= $value->NativeCode !== null ? 0x1 : 0;
+        $encoder->writeUInt32($mask);
+        if ($value->NativeCode !== null) {
+            $encoder->writeString($value->NativeCode);
+        }
         $encoder->writeString($value->Text);
     }
 }

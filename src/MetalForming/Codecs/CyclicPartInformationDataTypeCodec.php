@@ -7,6 +7,7 @@ namespace PhpOpcua\Nodeset\MetalForming\Codecs;
 use PhpOpcua\Client\Encoding\BinaryDecoder;
 use PhpOpcua\Client\Encoding\BinaryEncoder;
 use PhpOpcua\Client\Encoding\ExtensionObjectCodec;
+use PhpOpcua\Client\Exception\EncodingException;
 use PhpOpcua\Nodeset\MetalForming\Types\CyclicPartInformationDataType;
 
 /**
@@ -22,9 +23,14 @@ class CyclicPartInformationDataTypeCodec implements ExtensionObjectCodec
      */
     public function decode(BinaryDecoder $decoder): CyclicPartInformationDataType
     {
+        $mask = $decoder->readUInt32();
+        if (($mask & ~0x1) !== 0) {
+            throw new EncodingException(sprintf('CyclicPartInformationDataType: unknown optional fields in the encoding mask 0x%X.', $mask));
+        }
+
         return new CyclicPartInformationDataType(
-            $decoder->readExtensionObject(),
-            $decoder->readString(),
+            $decoder->readUInt32(),
+            ($mask & 0x1) !== 0 ? $decoder->readString() : null,
         );
     }
 
@@ -35,7 +41,12 @@ class CyclicPartInformationDataTypeCodec implements ExtensionObjectCodec
      */
     public function encode(BinaryEncoder $encoder, mixed $value): void
     {
-        $encoder->writeExtensionObject($value->CycleCount);
-        $encoder->writeString($value->PartId);
+        $mask = 0;
+        $mask |= $value->PartId !== null ? 0x1 : 0;
+        $encoder->writeUInt32($mask);
+        $encoder->writeUInt32($value->CycleCount);
+        if ($value->PartId !== null) {
+            $encoder->writeString($value->PartId);
+        }
     }
 }

@@ -7,6 +7,7 @@ namespace PhpOpcua\Nodeset\PackML\Codecs;
 use PhpOpcua\Client\Encoding\BinaryDecoder;
 use PhpOpcua\Client\Encoding\BinaryEncoder;
 use PhpOpcua\Client\Encoding\ExtensionObjectCodec;
+use PhpOpcua\Client\Exception\EncodingException;
 use PhpOpcua\Nodeset\PackML\Types\PackMLRemoteInterfaceDataType;
 
 /**
@@ -26,7 +27,7 @@ class PackMLRemoteInterfaceDataTypeCodec implements ExtensionObjectCodec
             $decoder->readInt32(),
             $decoder->readInt32(),
             $decoder->readInt32(),
-            $this->readArray($decoder, fn () => $decoder->readExtensionObject()),
+            $this->readArray($decoder, fn () => (new PackMLDescriptorDataTypeCodec())->decode($decoder)),
         );
     }
 
@@ -40,12 +41,16 @@ class PackMLRemoteInterfaceDataTypeCodec implements ExtensionObjectCodec
         $encoder->writeInt32($value->Number);
         $encoder->writeInt32($value->ControlCmdNumber);
         $encoder->writeInt32($value->CmdValue);
-        $this->writeArray($encoder, $value->Parameter, fn ($item) => $encoder->writeExtensionObject($item));
+        $this->writeArray($encoder, $value->Parameter, fn ($item) => (new PackMLDescriptorDataTypeCodec())->encode($encoder, $item));
     }
 
     private function readArray(BinaryDecoder $decoder, callable $readItem): array
     {
         $count = $decoder->readInt32();
+        if ($count > $decoder->getRemainingLength()) {
+            throw new EncodingException("Array of {$count} elements is longer than the data.");
+        }
+
         $items = [];
         for ($i = 0; $i < $count; $i++) {
             $items[] = $readItem();

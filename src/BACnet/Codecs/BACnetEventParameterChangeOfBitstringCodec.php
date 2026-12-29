@@ -7,6 +7,7 @@ namespace PhpOpcua\Nodeset\BACnet\Codecs;
 use PhpOpcua\Client\Encoding\BinaryDecoder;
 use PhpOpcua\Client\Encoding\BinaryEncoder;
 use PhpOpcua\Client\Encoding\ExtensionObjectCodec;
+use PhpOpcua\Client\Exception\EncodingException;
 use PhpOpcua\Nodeset\BACnet\Types\BACnetEventParameterChangeOfBitstring;
 
 /**
@@ -44,6 +45,10 @@ class BACnetEventParameterChangeOfBitstringCodec implements ExtensionObjectCodec
     private function readArray(BinaryDecoder $decoder, callable $readItem): array
     {
         $count = $decoder->readInt32();
+        if ($count > $decoder->getRemainingLength()) {
+            throw new EncodingException("Array of {$count} elements is longer than the data.");
+        }
+
         $items = [];
         for ($i = 0; $i < $count; $i++) {
             $items[] = $readItem();

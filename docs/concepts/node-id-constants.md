@@ -151,11 +151,29 @@ constants. If they differ, the constants need to be remapped.
 
 ### Remapping at runtime
 
-The package does not currently ship a remapper — the constants
-are static strings. The pragmatic options:
+Registrars take the namespace array of the server and register codecs
+and enums under its indexes:
+
+<!-- @code-block language="php" label="examples/namespace-array.php" -->
+```php
+$probe = ClientBuilder::create()->connect($url);
+$namespaces = $probe->read('i=2255')->getValue();
+$probe->disconnect();
+
+$client = ClientBuilder::create()
+    ->loadGeneratedTypes(new RoboticsRegistrar(namespaceArray: $namespaces))
+    ->connect($url);
+```
+<!-- @endcode-block -->
+
+Types of a namespace that the server does not have are left out. The
+array is passed on to the registrars of the dependencies.
+
+The NodeId constants are static strings and are not remapped. The
+pragmatic options:
 
 1. **Use the constants only against servers with the canonical
-   namespace ordering.** Most production deployments fall here.
+   namespace ordering.**
 2. **Write a small helper** that rewrites `ns=N;` based on a
    lookup table built at startup. The helper takes the constant and
    the server's namespace-array, returns a string with the right

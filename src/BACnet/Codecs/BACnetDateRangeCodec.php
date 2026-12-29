@@ -23,8 +23,8 @@ class BACnetDateRangeCodec implements ExtensionObjectCodec
     public function decode(BinaryDecoder $decoder): BACnetDateRange
     {
         return new BACnetDateRange(
-            $decoder->readExtensionObject(),
-            $decoder->readExtensionObject(),
+            (new BACnetDateCodec())->decode($decoder),
+            (new BACnetDateCodec())->decode($decoder),
         );
     }
 
@@ -35,7 +35,7 @@ class BACnetDateRangeCodec implements ExtensionObjectCodec
      */
     public function encode(BinaryEncoder $encoder, mixed $value): void
     {
-        $encoder->writeExtensionObject($value->StartDate);
-        $encoder->writeExtensionObject($value->EndTime);
+        (new BACnetDateCodec())->encode($encoder, $value->StartDate);
+        (new BACnetDateCodec())->encode($encoder, $value->EndTime);
     }
 }

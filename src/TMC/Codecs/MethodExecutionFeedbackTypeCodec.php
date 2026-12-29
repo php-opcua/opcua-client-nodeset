@@ -7,6 +7,7 @@ namespace PhpOpcua\Nodeset\TMC\Codecs;
 use PhpOpcua\Client\Encoding\BinaryDecoder;
 use PhpOpcua\Client\Encoding\BinaryEncoder;
 use PhpOpcua\Client\Encoding\ExtensionObjectCodec;
+use PhpOpcua\Client\Exception\EncodingException;
 use PhpOpcua\Nodeset\TMC\Types\MethodExecutionFeedbackType;
 
 /**
@@ -24,7 +25,7 @@ class MethodExecutionFeedbackTypeCodec implements ExtensionObjectCodec
     {
         return new MethodExecutionFeedbackType(
             $decoder->readBoolean(),
-            $this->readArray($decoder, fn () => $decoder->readExtensionObject()),
+            $this->readArray($decoder, fn () => (new MessageTypeCodec())->decode($decoder)),
         );
     }
 
@@ -36,12 +37,16 @@ class MethodExecutionFeedbackTypeCodec implements ExtensionObjectCodec
     public function encode(BinaryEncoder $encoder, mixed $value): void
     {
         $encoder->writeBoolean($value->Success);
-        $this->writeArray($encoder, $value->Message, fn ($item) => $encoder->writeExtensionObject($item));
+        $this->writeArray($encoder, $value->Message, fn ($item) => (new MessageTypeCodec())->encode($encoder, $item));
     }
 
     private function readArray(BinaryDecoder $decoder, callable $readItem): array
     {
         $count = $decoder->readInt32();
+        if ($count > $decoder->getRemainingLength()) {
+            throw new EncodingException("Array of {$count} elements is longer than the data.");
+        }
+
         $items = [];
         for ($i = 0; $i < $count; $i++) {
             $items[] = $readItem();

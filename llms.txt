@@ -4,7 +4,7 @@
 
 ## What is this
 
-A read-only library that ships PHP types for 51 OPC Foundation companion specifications (Robotics, MachineTool, DI, BACnet, MTConnect, AutoID, ISA-95, PackML, MachineVision, PROFINET, etc.). Each specification becomes one namespace under `PhpOpcua\Nodeset\…` containing NodeId constants, typed enums, structured DTOs, binary codecs, and one `*Registrar` per spec that wires everything into a `php-opcua/opcua-client` `Client`. No manual codec registration — registrars resolve their own dependencies and call `ExtensionObjectRepository::register()` for every codec they own.
+A read-only library that ships PHP types for 52 OPC Foundation companion specifications (Robotics, MachineTool, DI, BACnet, MTConnect, AutoID, ISA-95, PackML, MachineVision, PROFINET, etc.). Each specification becomes one namespace under `PhpOpcua\Nodeset\…` containing NodeId constants, typed enums, structured DTOs, binary codecs, and one `*Registrar` per spec that wires everything into a `php-opcua/opcua-client` `Client`. No manual codec registration — registrars resolve their own dependencies and call `ExtensionObjectRepository::register()` for every codec they own.
 
 ## Use cases
 
@@ -16,13 +16,13 @@ A read-only library that ships PHP types for 51 OPC Foundation companion specifi
 
 ## What ships
 
-- **51 companion specifications** — Adaptive Diagnostics (ADI), AMB, AML, AutoID, BACnet, CAS, CNC, Commercial Kitchen Equipment, Cranes & Hoists, CSP+ for Machine, Cutting Tool, DEXPI, DI (Device Integration), ECM, FDI, FDT, GDS, GPOS, I4AAS, IA, IEC61131-5, IEEE Auto-ID, ISA-95, LADS, Machinery, MachineTool, MachineVision, MES, MTConnect, NCG, NodeSet-Sercos, OPCRobotics, PackML, PADIM, PERFM, PLCopen, POWERLINK, PROFIBUS, PROFINET, PubSub, Robotics, RPI, Safety, Scales, ServerCapabilities, Tightening, TightSpecVOC, TMC, UA-Companion-MachineTool, Weighing, Woodworking — and the foundational `DI` and `Machinery` they all depend on
-- **807 generated PHP files**, broken down as:
-  - **309 enum classes** (OPC UA Enumeration types — PHP `enum: int` with TitleCase cases)
+- **52 companion specifications** — Adaptive Diagnostics (ADI), AMB, AML, AutoID, BACnet, CAS, CNC, Commercial Kitchen Equipment, Cranes & Hoists, CSP+ for Machine, Cutting Tool, DEXPI, DI (Device Integration), ECM, FDI, FDT, GDS, GPOS, I4AAS, IA, IEC61131-5, IEEE Auto-ID, ISA-95, LADS, Machinery, MachineTool, MachineVision, MES, MTConnect, NCG, NodeSet-Sercos, OPCRobotics, PackML, PADIM, PERFM, PLCopen, POWERLINK, PROFIBUS, PROFINET, PubSub, Robotics, RPI, Safety, Scales, ServerCapabilities, Tightening, TightSpecVOC, TMC, UA-Companion-MachineTool, Weighing, Woodworking — and the foundational `DI` and `Machinery` they all depend on
+- **878 generated PHP files**, broken down as:
+  - **314 enum classes** (OPC UA Enumeration types — PHP `enum: int` with TitleCase cases)
   - **98 DataType DTOs** (`readonly` classes for Structure DataTypes — public readonly properties, no getters)
-  - **193 ExtensionObject codecs** (binary encode/decode for each Structure DataType, registered per-client)
-  - **56 Registrars** (per-spec `*Registrar` implementing `GeneratedTypeRegistrar` from the core)
-  - **56 NodeIds constant classes** (well-known `i=…` / `ns=…;…` constants per spec — typed access to canonical NodeIds)
+  - **225 ExtensionObject codecs** (binary encode/decode for each Structure DataType, registered per-client)
+  - **57 Registrars** (per-spec `*Registrar` implementing `GeneratedTypeRegistrar` from the core)
+  - **57 NodeIds constant classes** (well-known `i=…` / `ns=…;…` constants per spec — typed access to canonical NodeIds)
 - **Generator script** (`generate.php`) reads the bundled `UA-Nodeset/` XML sources and produces every file. Idempotent: re-running with the same input yields byte-stable output.
 - **PSR-4 autoload** under `PhpOpcua\Nodeset\<SpecName>\…`
 
@@ -58,7 +58,7 @@ The `loadGeneratedTypes()` seam was added to `opcua-client` v4.4.0 specifically 
     - `dependencyRegistrars(): GeneratedTypeRegistrar[]` — other specs this one needs.
     - `getEnumMappings(): array` — `[NodeId-string => enum-class]` map so the core can auto-cast Int32 reads against an EnumValueType NodeId into the right enum case.
   - `Enums/` — one PHP file per OPC UA Enumeration type (`enum <Name>: int`).
-  - `DataTypes/` — one PHP file per Structure DataType DTO (`readonly class <Name>` with public readonly properties).
+  - `Types/` — one PHP file per Structure DataType DTO (`readonly class <Name>` with public readonly properties).
   - `Codecs/` — one PHP file per Structure DataType codec (`<Name>Codec implements ExtensionObjectCodec`).
 - `UA-Nodeset/` — git submodule (or vendored copy) of the OPC Foundation's [UA-Nodeset](https://github.com/OPCFoundation/UA-Nodeset) repository. The source of truth for the generated PHP.
 - `docs/` — usage / regeneration / reference markdown.
@@ -94,7 +94,7 @@ if ($state === MachineryItemState_StateMachineEnumeration::ERROR) {
 - `PhpOpcua\Nodeset\<SpecName>\<SpecName>Registrar` — implements `GeneratedTypeRegistrar`. Constructor: `__construct(public bool $only = false)`. `only=true` skips dependency resolution.
 - `PhpOpcua\Nodeset\<SpecName>\<SpecName>NodeIds` — `final class` with public const NodeId strings (`MACHINE_IDENTIFICATION_TYPE = 'ns=...;i=...'`).
 - `PhpOpcua\Nodeset\<SpecName>\Enums\<Name>` — `enum <Name>: int` with TitleCase cases mapping to OPC UA EnumValueType entries.
-- `PhpOpcua\Nodeset\<SpecName>\DataTypes\<Name>` — `final readonly class` DTO with public readonly properties matching the OPC UA Structure fields.
+- `PhpOpcua\Nodeset\<SpecName>\Types\<Name>` — `readonly class` DTO with public readonly properties matching the OPC UA Structure fields.
 - `PhpOpcua\Nodeset\<SpecName>\Codecs\<Name>Codec` — `implements ExtensionObjectCodec` from the core. Encodes/decodes the matching Structure to/from its OPC UA Binary representation.
 
 ## How regeneration works
@@ -106,13 +106,13 @@ composer generate
 Walks every NodeSet2.xml under `UA-Nodeset/`. For each:
 
 1. Parses `<UAEnumeration>` definitions → emits PHP enums under `src/<SpecName>/Enums/`
-2. Parses `<UADataType>` definitions with `Definition` → emits DTOs under `DataTypes/`
+2. Parses `<UADataType>` definitions with `Definition` → emits DTOs under `Types/`
 3. For each Structure DataType → emits a binary codec under `Codecs/`
 4. Collects well-known `<UANode>` references → emits NodeId constants in `<SpecName>NodeIds.php`
 5. Walks inter-spec references → emits `dependencyRegistrars()` return value
 6. Walks enum-typed Variable definitions → emits `getEnumMappings()` entries
 
-Output is deterministic: same input XML, same output PHP, byte-for-byte. CI runs `composer generate` then `git diff --exit-code` to verify the committed files match what the generator produces.
+Output is deterministic: same input XML, same output PHP, byte-for-byte. There is no automatic check in CI: run `php generate.php` and look at `git diff` before committing.
 
 Add a new companion spec: drop the `<Spec>.NodeSet2.xml` under `UA-Nodeset/Schema/` (matching the OPC Foundation layout), re-run `composer generate`, commit.
 

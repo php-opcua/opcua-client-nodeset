@@ -12,7 +12,15 @@ namespace PhpOpcua\Nodeset\Onboarding\Types;
 readonly class CompositeIdentityTicketType
 {
     public function __construct(
-        public mixed $CompositeInstanceUri,
+        public ?string $ManufacturerName,
+        public ?string $ModelName,
+        public ?string $ModelVersion,
+        public ?string $HardwareRevision,
+        public ?string $SoftwareRevision,
+        public ?string $SerialNumber,
+        public ?\DateTimeImmutable $ManufactureDate,
+        public array $Authorities,
+        public ?string $CompositeInstanceUri,
         public array $Devices,
         public array $Composites,
     ) {

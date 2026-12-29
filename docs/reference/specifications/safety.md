@@ -1,6 +1,6 @@
 ---
 eyebrow: 'Docs · Spec · Safety'
-lede:    'Functional Safety — safety-rated controllers, light curtains, e-stops. Two enums (safety state, fault category), three structured types for safety-relevant records.'
+lede:    'Functional Safety — safety-rated controllers, light curtains, e-stops. Two enums (safety state, fault category), two structured types for safety-relevant records.'
 
 see_also:
   - { href: '../specifications.md', meta: '5 min' }
@@ -22,8 +22,8 @@ data has strict reporting requirements per IEC 61508 / 62061.
 | Artefact     | Count |
 | ------------ | ----- |
 | Enums        | 2     |
-| DTOs         | 3     |
-| Codecs       | 3     |
+| DTOs         | 2     |
+| Codecs       | 2     |
 | Registrars   | 1 (`SafetyRegistrar`) |
 
 ## Loading
@@ -45,9 +45,10 @@ None — Safety is a root spec.
 
 ## Notable types
 
-The three DTOs cover the safety-event reporting shape — safety
-function state, fault classification, and acknowledgement
-records.
+`RequestSPDUDataType` is the request of the safety protocol,
+`NonSafetyDataPlaceholderDataType` an empty placeholder for the
+non-safety data. `ResponseSPDUDataType` is abstract in the
+specification, so it has no codec.
 
 ## Notable enums
 

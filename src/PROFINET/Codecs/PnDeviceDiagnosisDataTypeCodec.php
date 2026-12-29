@@ -28,11 +28,11 @@ class PnDeviceDiagnosisDataTypeCodec implements ExtensionObjectCodec
             $decoder->readUInt16(),
             $decoder->readUInt16(),
             $decoder->readUInt16(),
-            Enums\PnChannelTypeEnumeration::from($decoder->readInt32()),
-            Enums\PnChannelAccumulativeEnumeration::from($decoder->readInt32()),
-            Enums\PnChannelMaintenanceEnumeration::from($decoder->readInt32()),
-            Enums\PnChannelSpecifierEnumeration::from($decoder->readInt32()),
-            Enums\PnChannelDirectionEnumeration::from($decoder->readInt32()),
+            Enums\PnChannelTypeEnumeration::tryFrom($raw = $decoder->readInt32()) ?? $raw,
+            Enums\PnChannelAccumulativeEnumeration::tryFrom($raw = $decoder->readInt32()) ?? $raw,
+            Enums\PnChannelMaintenanceEnumeration::tryFrom($raw = $decoder->readInt32()) ?? $raw,
+            Enums\PnChannelSpecifierEnumeration::tryFrom($raw = $decoder->readInt32()) ?? $raw,
+            Enums\PnChannelDirectionEnumeration::tryFrom($raw = $decoder->readInt32()) ?? $raw,
             $decoder->readUInt16(),
             $decoder->readUInt16(),
             $decoder->readUInt16(),
@@ -55,11 +55,11 @@ class PnDeviceDiagnosisDataTypeCodec implements ExtensionObjectCodec
         $encoder->writeUInt16($value->Slot);
         $encoder->writeUInt16($value->Subslot);
         $encoder->writeUInt16($value->ChannelNumber);
-        $encoder->writeInt32($value->Type->value);
-        $encoder->writeInt32($value->Accumulative->value);
-        $encoder->writeInt32($value->Maintenance->value);
-        $encoder->writeInt32($value->Specifier->value);
-        $encoder->writeInt32($value->Direction->value);
+        $encoder->writeInt32($value->Type instanceof Enums\PnChannelTypeEnumeration ? $value->Type->value : $value->Type);
+        $encoder->writeInt32($value->Accumulative instanceof Enums\PnChannelAccumulativeEnumeration ? $value->Accumulative->value : $value->Accumulative);
+        $encoder->writeInt32($value->Maintenance instanceof Enums\PnChannelMaintenanceEnumeration ? $value->Maintenance->value : $value->Maintenance);
+        $encoder->writeInt32($value->Specifier instanceof Enums\PnChannelSpecifierEnumeration ? $value->Specifier->value : $value->Specifier);
+        $encoder->writeInt32($value->Direction instanceof Enums\PnChannelDirectionEnumeration ? $value->Direction->value : $value->Direction);
         $encoder->writeUInt16($value->UserStructureIdentifier);
         $encoder->writeUInt16($value->ChannelErrorType);
         $encoder->writeUInt16($value->ExtChannelErrorType);

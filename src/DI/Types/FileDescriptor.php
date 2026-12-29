@@ -14,7 +14,7 @@ use PhpOpcua\Nodeset\DI\Enums;
 readonly class FileDescriptor
 {
     public function __construct(
-        public Enums\FileType $FileType,
+        public Enums\FileType|int $FileType,
         public ?string $FileName,
         public ?string $MimeType,
         public ?string $Language,

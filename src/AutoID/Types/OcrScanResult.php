@@ -14,11 +14,15 @@ use PhpOpcua\Client\Types\NodeId;
 readonly class OcrScanResult
 {
     public function __construct(
+        public ?string $CodeType,
+        public ScanData $ScanData,
+        public ?\DateTimeImmutable $Timestamp,
+        public ?Location $Location,
         public NodeId $ImageId,
         public int $Quality,
-        public mixed $Position,
+        public Position $Position,
         public ?string $Font,
-        public mixed $DecodingTime,
+        public ?\DateTimeImmutable $DecodingTime,
     ) {
     }
 }

@@ -1,6 +1,6 @@
 ---
 eyebrow: 'Docs · Spec · POWERLINK'
-lede:    'POWERLINK — Ethernet POWERLINK industrial fieldbus, mapped to OPC UA. Four enums, three typed structures.'
+lede:    'POWERLINK — Ethernet POWERLINK industrial fieldbus, mapped to OPC UA. Four enums, five typed structures.'
 
 see_also:
   - { href: '../specifications.md', meta: '5 min' }
@@ -23,8 +23,8 @@ vendors (B&R, KEBA, …) in machine and process applications.
 | Artefact     | Count |
 | ------------ | ----- |
 | Enums        | 4     |
-| DTOs         | 3     |
-| Codecs       | 3     |
+| DTOs         | 5     |
+| Codecs       | 5     |
 | Registrars   | 1 (`POWERLINKRegistrar`) |
 
 ## Loading
@@ -46,7 +46,7 @@ $client = ClientBuilder::create()
 
 ## Notable types
 
-The three DTOs cover POWERLINK-network metadata — node
+The five DTOs cover POWERLINK-network metadata — node
 configuration, time-slot allocation, network diagnostic counters.
 
 ## Notable enums

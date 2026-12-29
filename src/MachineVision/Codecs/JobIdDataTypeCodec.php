@@ -23,7 +23,7 @@ class JobIdDataTypeCodec implements ExtensionObjectCodec
     public function decode(BinaryDecoder $decoder): JobIdDataType
     {
         return new JobIdDataType(
-            $decoder->readExtensionObject(),
+            $decoder->readString(),
         );
     }
 
@@ -34,6 +34,6 @@ class JobIdDataTypeCodec implements ExtensionObjectCodec
      */
     public function encode(BinaryEncoder $encoder, mixed $value): void
     {
-        $encoder->writeExtensionObject($value->Id);
+        $encoder->writeString($value->Id);
     }
 }

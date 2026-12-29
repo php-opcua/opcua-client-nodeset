@@ -14,10 +14,10 @@ use PhpOpcua\Nodeset\AutoID\Enums;
 readonly class ScanSettings
 {
     public function __construct(
-        public mixed $Duration,
+        public float $Duration,
         public int $Cycles,
         public bool $DataAvailable,
-        public ?Enums\LocationTypeEnumeration $LocationType,
+        public Enums\LocationTypeEnumeration|int|null $LocationType,
     ) {
     }
 }

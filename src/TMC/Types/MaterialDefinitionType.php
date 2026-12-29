@@ -17,12 +17,12 @@ readonly class MaterialDefinitionType
         public ?string $ID,
         public ?string $MES_ID,
         public LocalizedText $Description,
-        public mixed $BaseUnitOfMeasure,
+        public EUInformation $BaseUnitOfMeasure,
         public bool $BatchManaged,
         public ?string $GroupID,
         public ?string $ParentGroupID,
         public ?int $ShelfLife,
-        public array $Properties,
+        public ?array $Properties,
     ) {
     }
 }

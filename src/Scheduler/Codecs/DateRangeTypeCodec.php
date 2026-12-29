@@ -23,8 +23,8 @@ class DateRangeTypeCodec implements ExtensionObjectCodec
     public function decode(BinaryDecoder $decoder): DateRangeType
     {
         return new DateRangeType(
-            $decoder->readExtensionObject(),
-            $decoder->readExtensionObject(),
+            (new DateTypeCodec())->decode($decoder),
+            (new DateTypeCodec())->decode($decoder),
         );
     }
 
@@ -35,7 +35,7 @@ class DateRangeTypeCodec implements ExtensionObjectCodec
      */
     public function encode(BinaryEncoder $encoder, mixed $value): void
     {
-        $encoder->writeExtensionObject($value->StartDate);
-        $encoder->writeExtensionObject($value->EndDate);
+        (new DateTypeCodec())->encode($encoder, $value->StartDate);
+        (new DateTypeCodec())->encode($encoder, $value->EndDate);
     }
 }

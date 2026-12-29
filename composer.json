@@ -41,7 +41,7 @@
     "php-opcua/opcua-client": "^4.7.0"
   },
   "require-dev": {
-    "php-opcua/opcua-cli": "^4.5.0",
+    "php-opcua/opcua-cli": "^4.7.0",
     "friendsofphp/php-cs-fixer": "^3.0"
   },
   "scripts": {

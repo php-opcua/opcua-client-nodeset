@@ -15,7 +15,7 @@ readonly class RecipeReportElementType
 {
     public function __construct(
         public LocalizedText $ReportMessage,
-        public mixed $Timestamp,
+        public ?\DateTimeImmutable $Timestamp,
     ) {
     }
 }

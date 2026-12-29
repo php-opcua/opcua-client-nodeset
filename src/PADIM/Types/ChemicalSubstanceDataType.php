@@ -15,7 +15,7 @@ use PhpOpcua\Nodeset\PADIM\Enums;
 readonly class ChemicalSubstanceDataType
 {
     public function __construct(
-        public Enums\PatDictionaryEnum $PatDictionary,
+        public Enums\PatDictionaryEnum|int $PatDictionary,
         public LocalizedText $Label,
         public LocalizedText $Id,
     ) {

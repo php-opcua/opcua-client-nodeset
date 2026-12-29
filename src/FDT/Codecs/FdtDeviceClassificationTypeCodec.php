@@ -24,8 +24,8 @@ class FdtDeviceClassificationTypeCodec implements ExtensionObjectCodec
     public function decode(BinaryDecoder $decoder): FdtDeviceClassificationType
     {
         return new FdtDeviceClassificationType(
-            Enums\ClassificationDomainId::from($decoder->readInt32()),
-            Enums\ClassificationId::from($decoder->readInt32()),
+            Enums\ClassificationDomainId::tryFrom($raw = $decoder->readInt32()) ?? $raw,
+            Enums\ClassificationId::tryFrom($raw = $decoder->readInt32()) ?? $raw,
         );
     }
 
@@ -36,7 +36,7 @@ class FdtDeviceClassificationTypeCodec implements ExtensionObjectCodec
      */
     public function encode(BinaryEncoder $encoder, mixed $value): void
     {
-        $encoder->writeInt32($value->ClassificationDomain->value);
-        $encoder->writeInt32($value->DeviceClassification->value);
+        $encoder->writeInt32($value->ClassificationDomain instanceof Enums\ClassificationDomainId ? $value->ClassificationDomain->value : $value->ClassificationDomain);
+        $encoder->writeInt32($value->DeviceClassification instanceof Enums\ClassificationId ? $value->DeviceClassification->value : $value->DeviceClassification);
     }
 }

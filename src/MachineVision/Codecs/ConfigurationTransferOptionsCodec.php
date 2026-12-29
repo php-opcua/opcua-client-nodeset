@@ -23,7 +23,7 @@ class ConfigurationTransferOptionsCodec implements ExtensionObjectCodec
     public function decode(BinaryDecoder $decoder): ConfigurationTransferOptions
     {
         return new ConfigurationTransferOptions(
-            $decoder->readExtensionObject(),
+            (new ConfigurationIdDataTypeCodec())->decode($decoder),
         );
     }
 
@@ -34,6 +34,6 @@ class ConfigurationTransferOptionsCodec implements ExtensionObjectCodec
      */
     public function encode(BinaryEncoder $encoder, mixed $value): void
     {
-        $encoder->writeExtensionObject($value->InternalId);
+        (new ConfigurationIdDataTypeCodec())->encode($encoder, $value->InternalId);
     }
 }

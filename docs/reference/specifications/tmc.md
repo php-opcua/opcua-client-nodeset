@@ -1,6 +1,6 @@
 ---
 eyebrow: 'Docs · Spec · TMC'
-lede:    'Tobacco Machinery — primary processing, cigarette making, packing for the tobacco industry. 11 enums, 20 typed structures. Depends on PackML and DI.'
+lede:    'Tobacco Machinery — primary processing, cigarette making, packing for the tobacco industry. 11 enums, 22 typed structures. Depends on PackML and DI.'
 
 see_also:
   - { href: '../specifications.md', meta: '5 min' }
@@ -22,8 +22,8 @@ lines. Standardised by [CECCM](https://www.ceccm.eu/).
 | Artefact     | Count |
 | ------------ | ----- |
 | Enums        | 11    |
-| DTOs         | 20    |
-| Codecs       | 20    |
+| DTOs         | 22    |
+| Codecs       | 22    |
 | Registrars   | 1 (`TMCRegistrar`) |
 
 DTO-rich — one of the larger specs by structured-type count.
@@ -48,7 +48,7 @@ $client = ClientBuilder::create()
 
 ## Notable types
 
-The 20 DTOs cover the breadth of tobacco-line reporting:
+The 22 DTOs cover the breadth of tobacco-line reporting:
 
 - **Production** — batch records, brand changeovers, recipe
   switches

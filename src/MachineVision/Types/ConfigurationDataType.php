@@ -13,9 +13,9 @@ readonly class ConfigurationDataType
 {
     public function __construct(
         public ?bool $HasTransferableDataOnFile,
-        public mixed $ExternalId,
-        public mixed $InternalId,
-        public mixed $LastModified,
+        public ?ConfigurationIdDataType $ExternalId,
+        public ConfigurationIdDataType $InternalId,
+        public ?\DateTimeImmutable $LastModified,
     ) {
     }
 }

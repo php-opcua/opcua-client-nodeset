@@ -46,7 +46,7 @@ Three moving parts:
 
 | Slot                     | Purpose                                                      |
 | ------------------------ | ------------------------------------------------------------ |
-| `registerCodecs()`       | Push each codec onto the client's `ExtensionObjectRepository` keyed by the DataType NodeId |
+| `registerCodecs()`       | Push each codec onto the client's `ExtensionObjectRepository` keyed by the NodeId of the binary encoding |
 | `getEnumMappings()`      | Return the DataType-NodeId-to-PHP-enum-class table          |
 | `dependencyRegistrars()` | Return the registrars this spec depends on, for recursive load |
 
@@ -68,18 +68,21 @@ namespace PhpOpcua\Nodeset\AMB;
 
 class AMBRegistrar implements GeneratedTypeRegistrar
 {
-    public function __construct(public bool $only = false) {}
+    public const NAMESPACE_URIS = [
+        0 => 'http://opcfoundation.org/UA/',
+        1 => 'http://opcfoundation.org/UA/AMB/',
+    ];
+
+    public function __construct(
+        public bool $only = false,
+        private readonly array $namespaceArray = [],
+    ) {
+    }
 
     public function registerCodecs(ExtensionObjectRepository $repository): void
     {
-        $repository->register(
-            NodeId::parse(AMBNodeIds::NameNodeIdDataType_3),
-            new Codecs\NameNodeIdDataTypeCodec(),
-        );
-        $repository->register(
-            NodeId::parse(AMBNodeIds::RootCauseDataType_3),
-            new Codecs\RootCauseDataTypeCodec(),
-        );
+        $this->register($repository, 'ns=1;i=5012', new Codecs\NameNodeIdDataTypeCodec());
+        // one register() per codec
     }
 
     public function getEnumMappings(): array
@@ -99,9 +102,11 @@ class AMBRegistrar implements GeneratedTypeRegistrar
 
 Three things to note:
 
-- **The NodeId keys come from the same `<Spec>NodeIds` class** the
-  rest of the application uses. The `_3` suffix here is the
-  generator's disambiguator — see [NodeId constants](./node-id-constants.md).
+- **The keys are the NodeIds of the binary encodings**, which are the
+  type ids that servers send with the values. The NodeId of the
+  DataType is a different one.
+- **`namespaceArray` adapts the indexes to the server** — see
+  [NodeId constants](./node-id-constants.md#section-remapping-at-runtime).
 - **Codecs are instantiated eagerly** — one `new <Codec>()` per
   registered structure. The cost is tiny (codecs are stateless),
   and the repository holds the instance for the client's lifetime.
@@ -203,8 +208,8 @@ involved.
 
 A handful of specs duplicate well-known structures (e.g. several
 specs define their own `KeyValuePair` or `RangeDataType`). The
-generator emits each spec's codec independently, keyed by that
-spec's DataType NodeId. Loading two such registrars registers two
+generator emits each spec's codec independently, keyed by the
+binary encoding NodeId of that spec. Loading two such registrars registers two
 codecs against two distinct NodeIds — no conflict.
 
 If two specs ever defined codecs against the **same** NodeId

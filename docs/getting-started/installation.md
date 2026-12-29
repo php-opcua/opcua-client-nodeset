@@ -100,8 +100,8 @@ composer require php-opcua/opcua-client:^4.7 php-opcua/opcua-client-nodeset:^4.7
 
 ## Memory and autoload cost
 
-The package is **807 PHP files** at v4.7.0 (309 enums, 193 DTOs,
-193 codecs, 56 registrars, 56 NodeIds classes). They are loaded
+The package is **878 PHP files** at v4.7.1 (314 enums, 225 DTOs,
+225 codecs, 57 registrars, 57 NodeIds classes). They are loaded
 **lazily** via Composer's PSR-4 autoloader — a class is read from
 disk only when first referenced. Using one specification's
 registrar (e.g. `RoboticsRegistrar`) loads its handful of files

@@ -95,7 +95,7 @@ package) that registers a codec against a NodeId another registrar
 also claimed. The last load wins. See [Recipes · Extending a
 registrar](../recipes/extending-a-registrar.md).
 
-## When to load all 51
+## When to load all 52
 
 You almost never want to. The dependency cascade means loading the
 "top" specs (`MachineTool`, `MachineVision`, `LADS`, `Pumps`,
@@ -137,7 +137,7 @@ $client = $builder->connect('opc.tcp://localhost:4840');
 ```
 <!-- @endcode-block -->
 
-The cost: ~193 codec instances + ~309 enum mappings in memory.
+The cost: ~225 codec instances + ~314 enum mappings in memory.
 Still well under a megabyte; the autoloader has done worse for
 less.
 

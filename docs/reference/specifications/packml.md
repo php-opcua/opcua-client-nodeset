@@ -1,13 +1,13 @@
 ---
 eyebrow: 'Docs · Spec · PackML'
-lede:    'PackML — packaging-machine language, the OMAC standard for state machines on packaging lines. One enum (the famous PackML state model), six structured types.'
+lede:    'PackML — packaging-machine language, the OMAC standard for state machines on packaging lines. One enum (the famous PackML state model), seven structured types.'
 
 see_also:
   - { href: '../specifications.md', meta: '5 min' }
   - { href: 'https://www.omac.org/packml', meta: 'external', label: 'OMAC PackML' }
   - { href: 'https://github.com/OPCFoundation/UA-Nodeset/tree/latest/PackML', meta: 'external', label: 'UA-Nodeset · PackML' }
 
-prev: { label: 'Onboarding', href: './onboarding.md' }
+prev: { label: 'OpenSCS', href: './openscs.md' }
 next: { label: 'PADIM',      href: './padim.md' }
 ---
 
@@ -23,8 +23,8 @@ counters / parameters every packaging machine reports.
 | Artefact     | Count |
 | ------------ | ----- |
 | Enums        | 1     |
-| DTOs         | 6     |
-| Codecs       | 6     |
+| DTOs         | 7     |
+| Codecs       | 7     |
 | Registrars   | 1 (`PackMLRegistrar`) |
 
 The one enum is the canonical PackML state model — used
@@ -49,7 +49,7 @@ None — PackML is a root spec.
 
 ## Notable types
 
-The six DTOs cover PackML's reporting structures:
+The seven DTOs cover PackML's reporting structures:
 
 - Performance counters (good / bad / waste / total counts)
 - Alarm / warning / status records

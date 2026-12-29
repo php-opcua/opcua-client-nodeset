@@ -4,8 +4,10 @@ declare(strict_types=1);
 
 namespace PhpOpcua\Nodeset\ISA95;
 
+use PhpOpcua\Client\Encoding\ExtensionObjectCodec;
 use PhpOpcua\Client\Repository\ExtensionObjectRepository;
 use PhpOpcua\Client\Repository\GeneratedTypeRegistrar;
+use PhpOpcua\Client\Types\NodeId;
 
 /**
  * Registers all generated codecs and enum mappings.
@@ -14,10 +16,17 @@ use PhpOpcua\Client\Repository\GeneratedTypeRegistrar;
  */
 class OpcISA95Registrar implements GeneratedTypeRegistrar
 {
+    /** Namespaces of the source file, by the index its NodeIds use. */
+    public const NAMESPACE_URIS = [
+        0 => 'http://opcfoundation.org/UA/',
+        1 => 'http://www.OPCFoundation.org/UA/2013/01/ISA95',
+    ];
+
     /**
      * @param bool $only If true, skip loading dependency registrars.
+     * @param string[] $namespaceArray NamespaceArray of the server (i=2255). The indexes of the source file are used when it is empty.
      */
-    public function __construct(public bool $only = false)
+    public function __construct(public bool $only = false, private readonly array $namespaceArray = [])
     {
     }
 
@@ -27,10 +36,10 @@ class OpcISA95Registrar implements GeneratedTypeRegistrar
      */
     public function registerCodecs(ExtensionObjectRepository $repository): void
     {
-        $repository->register(\PhpOpcua\Client\Types\NodeId::parse(OpcISA95NodeIds::CurrencyCode_3), new Codecs\CurrencyCodeCodec());
-        $repository->register(\PhpOpcua\Client\Types\NodeId::parse(OpcISA95NodeIds::ISA95TestResultMeasurementDataType_3), new Codecs\ISA95TestResultMeasurementDataTypeCodec());
-        $repository->register(\PhpOpcua\Client\Types\NodeId::parse(OpcISA95NodeIds::ISA95TestResultDataType_3), new Codecs\ISA95TestResultDataTypeCodec());
-        $repository->register(\PhpOpcua\Client\Types\NodeId::parse(OpcISA95NodeIds::ISA95AssetAssignmentDataType_3), new Codecs\ISA95AssetAssignmentDataTypeCodec());
+        $this->register($repository, 'ns=1;i=4788', new Codecs\CurrencyCodeCodec());
+        $this->register($repository, 'ns=1;i=4867', new Codecs\ISA95TestResultMeasurementDataTypeCodec());
+        $this->register($repository, 'ns=1;i=4902', new Codecs\ISA95TestResultDataTypeCodec());
+        $this->register($repository, 'ns=1;i=4973', new Codecs\ISA95AssetAssignmentDataTypeCodec());
     }
 
     /**
@@ -38,9 +47,17 @@ class OpcISA95Registrar implements GeneratedTypeRegistrar
      */
     public function getEnumMappings(): array
     {
-        return [
+        $mappings = [];
+        foreach ([
             OpcISA95NodeIds::ISA95EquipmentElementLevelEnum => Enums\ISA95EquipmentElementLevelEnum::class,
-        ];
+        ] as $nodeId => $enumClass) {
+            $serverNodeId = $this->serverNodeId($nodeId);
+            if ($serverNodeId !== null) {
+                $mappings[$serverNodeId] = $enumClass;
+            }
+        }
+
+        return $mappings;
     }
 
     /**
@@ -50,5 +67,30 @@ class OpcISA95Registrar implements GeneratedTypeRegistrar
     {
         return [
         ];
+    }
+
+    private function register(ExtensionObjectRepository $repository, string $encodingId, ExtensionObjectCodec $codec): void
+    {
+        $serverNodeId = $this->serverNodeId($encodingId);
+        if ($serverNodeId !== null) {
+            $repository->register(NodeId::parse($serverNodeId), $codec);
+        }
+    }
+
+    /**
+     * Replace the namespace index of the source file with the one the server uses.
+     *
+     * @param string $nodeId
+     * @return ?string Null when the server does not have the namespace.
+     */
+    private function serverNodeId(string $nodeId): ?string
+    {
+        if ($this->namespaceArray === [] || preg_match('/^ns=(\d+);(.+)$/s', $nodeId, $match) !== 1) {
+            return $nodeId;
+        }
+
+        $index = array_search(self::NAMESPACE_URIS[(int) $match[1]] ?? null, $this->namespaceArray, true);
+
+        return $index === false ? null : "ns={$index};{$match[2]}";
     }
 }

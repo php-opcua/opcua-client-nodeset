@@ -14,6 +14,7 @@ use PhpOpcua\Client\Types\NodeId;
 readonly class CallLocalMethodActionType
 {
     public function __construct(
+        public int $LastActionResult,
         public NodeId $ObjectId,
         public NodeId $MethodId,
         public array $InputValues,

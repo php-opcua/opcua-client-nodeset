@@ -1,6 +1,6 @@
 ---
 eyebrow: 'Docs · Spec · FDI'
-lede:    'Field Device Integration — the FDI Cooperation''s standard for unified field-device handling. Two registrars covering FDI 5 and FDI 7, three enums, six DTOs total.'
+lede:    'Field Device Integration — the FDI Cooperation''s standard for unified field-device handling. Two registrars covering FDI 5 and FDI 7, three enums, eight DTOs total.'
 
 see_also:
   - { href: '../specifications.md', meta: '5 min' }
@@ -24,8 +24,8 @@ NodeSet2.xml files in upstream).
 | Artefact     | Count |
 | ------------ | ----- |
 | Enums        | 3     |
-| DTOs         | 6     |
-| Codecs       | 6     |
+| DTOs         | 8     |
+| Codecs       | 8     |
 | Registrars   | 2 (`Fdi5Registrar`, `Fdi7Registrar`) |
 
 ## Loading
@@ -52,7 +52,7 @@ both, load both registrars.
 
 ## Notable types
 
-The six DTOs carry device-description metadata and command-result
+The eight DTOs carry device-description metadata and command-result
 records — the typed shapes that flow between FDI hosts and device
 packages.
 

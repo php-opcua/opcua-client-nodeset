@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace PhpOpcua\Nodeset\MetalForming\Types;
 
+use PhpOpcua\Client\Types\Variant;
+
 /**
  * DTO for the CyclicProcessValueDataType structured data type.
  *
@@ -12,9 +14,9 @@ namespace PhpOpcua\Nodeset\MetalForming\Types;
 readonly class CyclicProcessValueDataType
 {
     public function __construct(
-        public mixed $AnalogSignal,
-        public mixed $Setpoint,
-        public mixed $CycleCount,
+        public Variant $AnalogSignal,
+        public Variant $Setpoint,
+        public int $CycleCount,
         public bool $IsActive,
     ) {
     }

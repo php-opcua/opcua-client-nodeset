@@ -12,6 +12,9 @@ namespace PhpOpcua\Nodeset\GPOS\Types;
 readonly class GlobalPositionDataType
 {
     public function __construct(
+        public float $Longitude,
+        public float $Latitude,
+        public ?float $Elevation,
         public ?float $Accuracy,
         public ?float $Floor,
     ) {

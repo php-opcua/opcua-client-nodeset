@@ -1,6 +1,6 @@
 ---
 eyebrow: 'Docs · Spec · GDS'
-lede:    'Global Discovery Server — central registry of OPC UA servers in a plant. One typed structure (ApplicationRecord), no enums, no dependencies.'
+lede:    'Global Discovery Server — central registry of OPC UA servers in a plant. One typed structure (ApplicationRecord), one enum, no dependencies.'
 
 see_also:
   - { href: '../specifications.md', meta: '5 min' }
@@ -23,7 +23,7 @@ hardcoding addresses.
 
 | Artefact     | Count |
 | ------------ | ----- |
-| Enums        | —     |
+| Enums        | 1     |
 | DTOs         | 1     |
 | Codecs       | 1     |
 | Registrars   | 1 (`GdsRegistrar`) |

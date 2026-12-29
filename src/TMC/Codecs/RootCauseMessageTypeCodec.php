@@ -24,6 +24,8 @@ class RootCauseMessageTypeCodec implements ExtensionObjectCodec
     {
         return new RootCauseMessageType(
             $decoder->readString(),
+            $decoder->readLocalizedText(),
+            $decoder->readString(),
         );
     }
 
@@ -34,6 +36,8 @@ class RootCauseMessageTypeCodec implements ExtensionObjectCodec
      */
     public function encode(BinaryEncoder $encoder, mixed $value): void
     {
+        $encoder->writeString($value->ID);
+        $encoder->writeLocalizedText($value->LocalText);
         $encoder->writeString($value->GroupID);
     }
 }

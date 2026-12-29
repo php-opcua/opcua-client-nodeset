@@ -12,8 +12,8 @@ namespace PhpOpcua\Nodeset\GPOS\Types;
 readonly class GroundControlPointDataType
 {
     public function __construct(
-        public mixed $GlobalPosition,
-        public mixed $LocalPosition,
+        public _3DGeographicCoordinateDataType $GlobalPosition,
+        public _3DCartesianCoordinates $LocalPosition,
     ) {
     }
 }

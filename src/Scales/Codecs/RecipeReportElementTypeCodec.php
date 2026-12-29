@@ -24,7 +24,7 @@ class RecipeReportElementTypeCodec implements ExtensionObjectCodec
     {
         return new RecipeReportElementType(
             $decoder->readLocalizedText(),
-            $decoder->readExtensionObject(),
+            $decoder->readDateTime(),
         );
     }
 
@@ -36,6 +36,6 @@ class RecipeReportElementTypeCodec implements ExtensionObjectCodec
     public function encode(BinaryEncoder $encoder, mixed $value): void
     {
         $encoder->writeLocalizedText($value->ReportMessage);
-        $encoder->writeExtensionObject($value->Timestamp);
+        $encoder->writeDateTime($value->Timestamp);
     }
 }

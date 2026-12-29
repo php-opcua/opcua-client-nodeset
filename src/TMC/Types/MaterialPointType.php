@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace PhpOpcua\Nodeset\TMC\Types;
 
 use PhpOpcua\Client\Types\LocalizedText;
+use PhpOpcua\Client\Types\NodeId;
 
 /**
  * DTO for the MaterialPointType structured data type.
@@ -17,7 +18,7 @@ readonly class MaterialPointType
         public ?string $ID,
         public LocalizedText $Description,
         public array $MaterialCapability,
-        public mixed $ConnectedMaterialPoint,
+        public NodeId $ConnectedMaterialPoint,
         public bool $PropagatesProductionOrder,
     ) {
     }

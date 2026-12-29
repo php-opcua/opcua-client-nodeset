@@ -25,11 +25,11 @@ class MaterialStorageBufferDataTypeCodec implements ExtensionObjectCodec
     {
         return new MaterialStorageBufferDataType(
             $decoder->readString(),
-            $decoder->readExtensionObject(),
-            $decoder->readExtensionObject(),
+            (new MaterialDefinitionTypeCodec())->decode($decoder),
+            (new EUInformationCodec())->decode($decoder),
             $decoder->readDouble(),
-            Enums\StorageLogicEnumeration::from($decoder->readInt32()),
-            Enums\StorageMixingLogicEnumeration::from($decoder->readInt32()),
+            Enums\StorageLogicEnumeration::tryFrom($raw = $decoder->readInt32()) ?? $raw,
+            Enums\StorageMixingLogicEnumeration::tryFrom($raw = $decoder->readInt32()) ?? $raw,
         );
     }
 
@@ -41,10 +41,10 @@ class MaterialStorageBufferDataTypeCodec implements ExtensionObjectCodec
     public function encode(BinaryEncoder $encoder, mixed $value): void
     {
         $encoder->writeString($value->ID);
-        $encoder->writeExtensionObject($value->StoredMaterial);
-        $encoder->writeExtensionObject($value->EngineeringUnits);
+        (new MaterialDefinitionTypeCodec())->encode($encoder, $value->StoredMaterial);
+        (new EUInformationCodec())->encode($encoder, $value->EngineeringUnits);
         $encoder->writeDouble($value->TotalStorageCapacity);
-        $encoder->writeInt32($value->StorageLogic->value);
-        $encoder->writeInt32($value->MixingLogic->value);
+        $encoder->writeInt32($value->StorageLogic instanceof Enums\StorageLogicEnumeration ? $value->StorageLogic->value : $value->StorageLogic);
+        $encoder->writeInt32($value->MixingLogic instanceof Enums\StorageMixingLogicEnumeration ? $value->MixingLogic->value : $value->MixingLogic);
     }
 }

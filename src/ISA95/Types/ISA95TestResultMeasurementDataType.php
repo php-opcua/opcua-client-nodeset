@@ -6,6 +6,7 @@ namespace PhpOpcua\Nodeset\ISA95\Types;
 
 use PhpOpcua\Client\Types\LocalizedText;
 use PhpOpcua\Client\Types\NodeId;
+use PhpOpcua\Client\Types\Variant;
 
 /**
  * DTO for the ISA95TestResultMeasurementDataType structured data type.
@@ -18,8 +19,8 @@ readonly class ISA95TestResultMeasurementDataType
         public NodeId $Id,
         public LocalizedText $TestResultDescription,
         public ?\DateTimeImmutable $Date,
-        public mixed $Result,
-        public mixed $ResultUnitOfMeasure,
+        public Variant $Result,
+        public EUInformation $ResultUnitOfMeasure,
         public ?\DateTimeImmutable $Expiration,
     ) {
     }

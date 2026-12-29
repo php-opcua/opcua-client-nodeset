@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace PhpOpcua\Nodeset\BACnet\Types;
 
+use PhpOpcua\Client\Types\ExtensionObject;
+use PhpOpcua\Client\Types\Variant;
+
 /**
  * DTO for the BACnetTimeValueValue structured data type.
  *
@@ -13,13 +16,13 @@ readonly class BACnetTimeValueValue
 {
     public function __construct(
         public bool $BooleanValue,
-        public mixed $UnsignedValue,
-        public mixed $SignedValue,
+        public Variant $UnsignedValue,
+        public Variant $SignedValue,
         public ?string $OctedStringValue,
         public ?string $CharStringValue,
-        public mixed $ObjectIdentifierValue,
+        public int $ObjectIdentifierValue,
         public int $EnumerationValue,
-        public mixed $BitStringValue,
+        public ExtensionObject $BitStringValue,
     ) {
     }
 }

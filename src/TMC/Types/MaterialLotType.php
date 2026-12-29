@@ -18,11 +18,11 @@ readonly class MaterialLotType
         public ?string $ID,
         public ?string $MES_ID,
         public LocalizedText $Description,
-        public mixed $MaterialDefinition,
-        public Enums\MaterialStockStatusEnumeration $Status,
-        public mixed $ProductionDate,
-        public mixed $BestUsedBeforeDate,
-        public array $Properties,
+        public MaterialDefinitionType $MaterialDefinition,
+        public Enums\MaterialStockStatusEnumeration|int $Status,
+        public ?\DateTimeImmutable $ProductionDate,
+        public ?\DateTimeImmutable $BestUsedBeforeDate,
+        public ?array $Properties,
     ) {
     }
 }

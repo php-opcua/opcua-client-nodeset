@@ -12,8 +12,8 @@ namespace PhpOpcua\Nodeset\BACnet\Types;
 readonly class BACnetDateRange
 {
     public function __construct(
-        public mixed $StartDate,
-        public mixed $EndTime,
+        public BACnetDate $StartDate,
+        public BACnetDate $EndTime,
     ) {
     }
 }

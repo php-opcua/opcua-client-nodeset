@@ -12,6 +12,9 @@ namespace PhpOpcua\Nodeset\TMC\Types;
 readonly class OrchestrationProductionOrderType
 {
     public function __construct(
+        public ProductionOrderHeaderType $Header,
+        public MaterialListType $MaterialList,
+        public DataSetType $DataSet,
         public array $ActiveMachineModules,
     ) {
     }

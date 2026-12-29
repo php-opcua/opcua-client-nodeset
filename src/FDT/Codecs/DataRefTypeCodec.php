@@ -24,7 +24,7 @@ class DataRefTypeCodec implements ExtensionObjectCodec
     {
         return new DataRefType(
             $decoder->readString(),
-            $decoder->readExtensionObject(),
+            (new SemanticInfoTypeCodec())->decode($decoder),
         );
     }
 
@@ -36,6 +36,6 @@ class DataRefTypeCodec implements ExtensionObjectCodec
     public function encode(BinaryEncoder $encoder, mixed $value): void
     {
         $encoder->writeString($value->DataId);
-        $encoder->writeExtensionObject($value->SemanticInfo);
+        (new SemanticInfoTypeCodec())->encode($encoder, $value->SemanticInfo);
     }
 }

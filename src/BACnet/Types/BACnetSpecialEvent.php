@@ -12,7 +12,7 @@ namespace PhpOpcua\Nodeset\BACnet\Types;
 readonly class BACnetSpecialEvent
 {
     public function __construct(
-        public mixed $Period,
+        public BACnetSpecialEventPeriod $Period,
         public array $ListOfTimeValues,
         public int $EventPriority,
     ) {

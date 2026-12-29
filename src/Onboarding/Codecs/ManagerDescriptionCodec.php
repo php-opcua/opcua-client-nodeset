@@ -7,6 +7,7 @@ namespace PhpOpcua\Nodeset\Onboarding\Codecs;
 use PhpOpcua\Client\Encoding\BinaryDecoder;
 use PhpOpcua\Client\Encoding\BinaryEncoder;
 use PhpOpcua\Client\Encoding\ExtensionObjectCodec;
+use PhpOpcua\Client\Exception\EncodingException;
 use PhpOpcua\Nodeset\Onboarding\Types\ManagerDescription;
 
 /**
@@ -25,8 +26,8 @@ class ManagerDescriptionCodec implements ExtensionObjectCodec
         return new ManagerDescription(
             $decoder->readLocalizedText(),
             $decoder->readBoolean(),
-            $decoder->readExtensionObject(),
-            $decoder->readExtensionObject(),
+            $decoder->readString(),
+            $decoder->readString(),
             $this->readArray($decoder, fn () => $decoder->readString()),
         );
     }
@@ -40,14 +41,18 @@ class ManagerDescriptionCodec implements ExtensionObjectCodec
     {
         $encoder->writeLocalizedText($value->Name);
         $encoder->writeBoolean($value->IsRequired);
-        $encoder->writeExtensionObject($value->PurposeUri);
-        $encoder->writeExtensionObject($value->ProtocolUri);
+        $encoder->writeString($value->PurposeUri);
+        $encoder->writeString($value->ProtocolUri);
         $this->writeArray($encoder, $value->EndpointUrls, fn ($item) => $encoder->writeString($item));
     }
 
     private function readArray(BinaryDecoder $decoder, callable $readItem): array
     {
         $count = $decoder->readInt32();
+        if ($count > $decoder->getRemainingLength()) {
+            throw new EncodingException("Array of {$count} elements is longer than the data.");
+        }
+
         $items = [];
         for ($i = 0; $i < $count; $i++) {
             $items[] = $readItem();

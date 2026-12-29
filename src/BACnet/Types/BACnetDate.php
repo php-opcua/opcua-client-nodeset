@@ -14,10 +14,10 @@ use PhpOpcua\Nodeset\BACnet\Enums;
 readonly class BACnetDate
 {
     public function __construct(
-        public mixed $Year,
-        public Enums\BACnetMonth $Month,
-        public Enums\BACnetDayOfMonth $DayOfMonth,
-        public Enums\BACnetDayOfWeek $DayOfWeek,
+        public int $Year,
+        public Enums\BACnetMonth|int $Month,
+        public Enums\BACnetDayOfMonth|int $DayOfMonth,
+        public Enums\BACnetDayOfWeek|int $DayOfWeek,
     ) {
     }
 }

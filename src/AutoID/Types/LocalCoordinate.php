@@ -15,7 +15,7 @@ readonly class LocalCoordinate
         public float $X,
         public float $Y,
         public float $Z,
-        public mixed $Timestamp,
+        public ?\DateTimeImmutable $Timestamp,
         public float $DilutionOfPrecision,
         public int $UsefulPrecision,
     ) {

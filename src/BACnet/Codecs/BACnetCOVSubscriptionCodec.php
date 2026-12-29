@@ -7,6 +7,7 @@ namespace PhpOpcua\Nodeset\BACnet\Codecs;
 use PhpOpcua\Client\Encoding\BinaryDecoder;
 use PhpOpcua\Client\Encoding\BinaryEncoder;
 use PhpOpcua\Client\Encoding\ExtensionObjectCodec;
+use PhpOpcua\Client\Exception\EncodingException;
 use PhpOpcua\Nodeset\BACnet\Types\BACnetCOVSubscription;
 
 /**
@@ -22,12 +23,17 @@ class BACnetCOVSubscriptionCodec implements ExtensionObjectCodec
      */
     public function decode(BinaryDecoder $decoder): BACnetCOVSubscription
     {
+        $mask = $decoder->readUInt32();
+        if (($mask & ~0x1) !== 0) {
+            throw new EncodingException(sprintf('BACnetCOVSubscription: unknown optional fields in the encoding mask 0x%X.', $mask));
+        }
+
         return new BACnetCOVSubscription(
-            $decoder->readExtensionObject(),
-            $decoder->readExtensionObject(),
+            (new BACnetRecipientProcessCodec())->decode($decoder),
+            (new BACnetDeviceObjectPropertyReferenceCodec())->decode($decoder),
             $decoder->readBoolean(),
             $decoder->readUInt32(),
-            $decoder->readFloat(),
+            ($mask & 0x1) !== 0 ? $decoder->readFloat() : null,
         );
     }
 
@@ -38,10 +44,15 @@ class BACnetCOVSubscriptionCodec implements ExtensionObjectCodec
      */
     public function encode(BinaryEncoder $encoder, mixed $value): void
     {
-        $encoder->writeExtensionObject($value->Recipient);
-        $encoder->writeExtensionObject($value->MonitoredPropertyReference);
+        $mask = 0;
+        $mask |= $value->CovIncrement !== null ? 0x1 : 0;
+        $encoder->writeUInt32($mask);
+        (new BACnetRecipientProcessCodec())->encode($encoder, $value->Recipient);
+        (new BACnetDeviceObjectPropertyReferenceCodec())->encode($encoder, $value->MonitoredPropertyReference);
         $encoder->writeBoolean($value->IssueConfirmedNotifications);
         $encoder->writeUInt32($value->TimeRemaining);
-        $encoder->writeFloat($value->CovIncrement);
+        if ($value->CovIncrement !== null) {
+            $encoder->writeFloat($value->CovIncrement);
+        }
     }
 }

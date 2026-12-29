@@ -24,8 +24,8 @@ class MeasurementPeriodDataTypeCodec implements ExtensionObjectCodec
     public function decode(BinaryDecoder $decoder): MeasurementPeriodDataType
     {
         return new MeasurementPeriodDataType(
-            $decoder->readExtensionObject(),
-            Enums\MeasurementPeriodEnum::from($decoder->readInt32()),
+            $decoder->readDouble(),
+            Enums\MeasurementPeriodEnum::tryFrom($raw = $decoder->readInt32()) ?? $raw,
         );
     }
 
@@ -36,7 +36,7 @@ class MeasurementPeriodDataTypeCodec implements ExtensionObjectCodec
      */
     public function encode(BinaryEncoder $encoder, mixed $value): void
     {
-        $encoder->writeExtensionObject($value->Duration);
-        $encoder->writeInt32($value->Definition->value);
+        $encoder->writeDouble($value->Duration);
+        $encoder->writeInt32($value->Definition instanceof Enums\MeasurementPeriodEnum ? $value->Definition->value : $value->Definition);
     }
 }

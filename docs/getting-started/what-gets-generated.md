@@ -69,9 +69,9 @@ member's `Name` attribute becomes the case name in `SCREAMING_SNAKE`.
 The integer value matches the OPC UA spec's `Value` attribute.
 
 Generated for every spec that defines at least one enumeration
-DataType — 37 of the 51 specs at v4.7.0. The 14 specs without
+DataType — 39 of the 52 specs at v4.7.1. The 13 specs without
 enums of their own are: `AML`, `CSPPlusForMachine`, `CuttingTool`,
-`GDS`, `GPOS`, `LaserSystems`, `Machinery`, `MetalForming`,
+`GPOS`, `LaserSystems`, `Machinery`, `MetalForming`,
 `Onboarding`, `Powertrain`, `RSL`, `Sercos`, `Shotblasting`, `WoT`.
 
 See [Concepts · Enums and auto-cast](../concepts/enums-and-auto-cast.md).
@@ -79,7 +79,8 @@ See [Concepts · Enums and auto-cast](../concepts/enums-and-auto-cast.md).
 ### 3. `Types/<Type>.php` — readonly DTOs
 
 One file per `<UADataType>` whose `<Definition>` is a structure
-(non-enumeration). Each field of the structure becomes a typed
+(non-enumeration) and that is not abstract. Each field, inherited ones
+first, of the structure becomes a typed
 constructor parameter.
 
 <!-- @code-block language="php" label="generated DTO" -->
@@ -100,12 +101,13 @@ readonly class NameNodeIdDataType
 Field types are inferred from the spec's `<Field DataType="...">`:
 - Built-in OPC UA types map to their PHP equivalent (`LocalizedText`,
   `NodeId`, `int`, `float`, `string`, `bool`, …).
-- Enum fields are typed with the generated `BackedEnum` class.
+- Enum fields are typed with the generated `BackedEnum` class or
+  `int`, for values the enum does not list.
 - Optional fields are nullable.
 - Array fields use `array`.
 
-Generated only for specs with non-enum structure DataTypes — 33 of
-51 specs at v4.7.0. The reference table flags which.
+Generated only for specs with non-enum structure DataTypes — 34 of
+52 specs at v4.7.1. The reference table flags which.
 
 See [Concepts · Typed DTOs](../concepts/typed-dtos.md).
 
@@ -154,15 +156,21 @@ namespace PhpOpcua\Nodeset\AMB;
 
 class AMBRegistrar implements GeneratedTypeRegistrar
 {
-    public function __construct(public bool $only = false) {}
+    public const NAMESPACE_URIS = [
+        0 => 'http://opcfoundation.org/UA/',
+        1 => 'http://opcfoundation.org/UA/AMB/',
+    ];
+
+    public function __construct(
+        public bool $only = false,
+        private readonly array $namespaceArray = [],
+    ) {
+    }
 
     public function registerCodecs(ExtensionObjectRepository $repository): void
     {
-        $repository->register(
-            NodeId::parse(AMBNodeIds::NameNodeIdDataType_3),
-            new Codecs\NameNodeIdDataTypeCodec(),
-        );
-        // … one register() per codec …
+        $this->register($repository, 'ns=1;i=5012', new Codecs\NameNodeIdDataTypeCodec());
+        // one register() per codec
     }
 
     public function getEnumMappings(): array

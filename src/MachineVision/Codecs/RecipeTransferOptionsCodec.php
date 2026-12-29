@@ -23,7 +23,7 @@ class RecipeTransferOptionsCodec implements ExtensionObjectCodec
     public function decode(BinaryDecoder $decoder): RecipeTransferOptions
     {
         return new RecipeTransferOptions(
-            $decoder->readExtensionObject(),
+            (new RecipeIdInternalDataTypeCodec())->decode($decoder),
         );
     }
 
@@ -34,6 +34,6 @@ class RecipeTransferOptionsCodec implements ExtensionObjectCodec
      */
     public function encode(BinaryEncoder $encoder, mixed $value): void
     {
-        $encoder->writeExtensionObject($value->InternalId);
+        (new RecipeIdInternalDataTypeCodec())->encode($encoder, $value->InternalId);
     }
 }

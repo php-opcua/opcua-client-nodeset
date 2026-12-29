@@ -1,6 +1,6 @@
 ---
 eyebrow: 'Docs · Spec · CAS'
-lede:    'Compressed Air Systems — compressors, dryers, filters in industrial pneumatic networks. 23 enums for operational state, 1 structured type, depends on the full Machinery + IA + DI cascade.'
+lede:    'Compressed Air Systems — compressors, dryers, filters in industrial pneumatic networks. 23 enums for operational state, 2 structured types, depends on the full Machinery + IA + DI cascade.'
 
 see_also:
   - { href: '../specifications.md', meta: '5 min' }
@@ -22,8 +22,8 @@ networks. Standardised by [VDMA 24582](https://www.vdma.org/).
 | Artefact     | Count |
 | ------------ | ----- |
 | Enums        | 23    |
-| DTOs         | 1     |
-| Codecs       | 1     |
+| DTOs         | 2     |
+| Codecs       | 2     |
 | Registrars   | 1 (`CASRegistrar`) |
 
 Enum-heavy: 23 distinct enumerations cover compressor states,

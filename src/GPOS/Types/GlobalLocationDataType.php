@@ -12,8 +12,8 @@ namespace PhpOpcua\Nodeset\GPOS\Types;
 readonly class GlobalLocationDataType
 {
     public function __construct(
-        public mixed $Position,
-        public mixed $Orientation,
+        public GlobalPositionDataType $Position,
+        public ?_3DOrientation $Orientation,
     ) {
     }
 }

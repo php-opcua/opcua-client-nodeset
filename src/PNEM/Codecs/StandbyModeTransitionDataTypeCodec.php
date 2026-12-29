@@ -24,8 +24,8 @@ class StandbyModeTransitionDataTypeCodec implements ExtensionObjectCodec
     {
         return new StandbyModeTransitionDataType(
             $decoder->readByte(),
-            $decoder->readExtensionObject(),
-            $decoder->readExtensionObject(),
+            $decoder->readDouble(),
+            $decoder->readDouble(),
             $decoder->readFloat(),
         );
     }
@@ -38,8 +38,8 @@ class StandbyModeTransitionDataTypeCodec implements ExtensionObjectCodec
     public function encode(BinaryEncoder $encoder, mixed $value): void
     {
         $encoder->writeByte($value->IDDestination);
-        $encoder->writeExtensionObject($value->CurrentTimeToDestination);
-        $encoder->writeExtensionObject($value->CurrentTimeToOperate);
+        $encoder->writeDouble($value->CurrentTimeToDestination);
+        $encoder->writeDouble($value->CurrentTimeToOperate);
         $encoder->writeFloat($value->EnergyConsumptionToDestination);
     }
 }

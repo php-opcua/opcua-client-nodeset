@@ -12,8 +12,8 @@ namespace PhpOpcua\Nodeset\BACnet\Types;
 readonly class BACnetAddressBinding
 {
     public function __construct(
-        public mixed $DeviceObjectIdentifier,
-        public mixed $DeviceAddress,
+        public int $DeviceObjectIdentifier,
+        public BACnetAddress $DeviceAddress,
     ) {
     }
 }

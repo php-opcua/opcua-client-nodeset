@@ -21,9 +21,9 @@ readonly class PackageTarget
         public ?string $ManufacturerUri,
         public ?string $ProductCode,
         public ?string $SerialNumber,
-        public array $FxPath,
-        public array $FxScope,
-        public array $BrowsePath,
+        public ?array $FxPath,
+        public ?array $FxScope,
+        public ?array $BrowsePath,
         public ?string $TargetServer,
     ) {
     }

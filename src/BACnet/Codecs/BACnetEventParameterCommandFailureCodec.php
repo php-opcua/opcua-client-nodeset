@@ -24,7 +24,7 @@ class BACnetEventParameterCommandFailureCodec implements ExtensionObjectCodec
     {
         return new BACnetEventParameterCommandFailure(
             $decoder->readUInt32(),
-            $decoder->readExtensionObject(),
+            (new BACnetDeviceObjectPropertyReferenceCodec())->decode($decoder),
         );
     }
 
@@ -36,6 +36,6 @@ class BACnetEventParameterCommandFailureCodec implements ExtensionObjectCodec
     public function encode(BinaryEncoder $encoder, mixed $value): void
     {
         $encoder->writeUInt32($value->Time_delay);
-        $encoder->writeExtensionObject($value->Feedback_property_reference);
+        (new BACnetDeviceObjectPropertyReferenceCodec())->encode($encoder, $value->Feedback_property_reference);
     }
 }

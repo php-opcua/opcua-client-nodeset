@@ -12,7 +12,7 @@ namespace PhpOpcua\Nodeset\Scheduler\Types;
 readonly class TimeActionsType
 {
     public function __construct(
-        public mixed $Time,
+        public TimeType $Time,
         public array $Actions,
     ) {
     }

@@ -7,6 +7,8 @@ namespace PhpOpcua\Nodeset\GDS\Codecs;
 use PhpOpcua\Client\Encoding\BinaryDecoder;
 use PhpOpcua\Client\Encoding\BinaryEncoder;
 use PhpOpcua\Client\Encoding\ExtensionObjectCodec;
+use PhpOpcua\Client\Exception\EncodingException;
+use PhpOpcua\Nodeset\GDS\Enums;
 use PhpOpcua\Nodeset\GDS\Types\ApplicationRecordDataType;
 
 /**
@@ -25,7 +27,7 @@ class ApplicationRecordDataTypeCodec implements ExtensionObjectCodec
         return new ApplicationRecordDataType(
             $decoder->readNodeId(),
             $decoder->readString(),
-            $decoder->readExtensionObject(),
+            Enums\ApplicationType::tryFrom($raw = $decoder->readInt32()) ?? $raw,
             $this->readArray($decoder, fn () => $decoder->readLocalizedText()),
             $decoder->readString(),
             $this->readArray($decoder, fn () => $decoder->readString()),
@@ -42,7 +44,7 @@ class ApplicationRecordDataTypeCodec implements ExtensionObjectCodec
     {
         $encoder->writeNodeId($value->ApplicationId);
         $encoder->writeString($value->ApplicationUri);
-        $encoder->writeExtensionObject($value->ApplicationType);
+        $encoder->writeInt32($value->ApplicationType instanceof Enums\ApplicationType ? $value->ApplicationType->value : $value->ApplicationType);
         $this->writeArray($encoder, $value->ApplicationNames, fn ($item) => $encoder->writeLocalizedText($item));
         $encoder->writeString($value->ProductUri);
         $this->writeArray($encoder, $value->DiscoveryUrls, fn ($item) => $encoder->writeString($item));
@@ -52,6 +54,10 @@ class ApplicationRecordDataTypeCodec implements ExtensionObjectCodec
     private function readArray(BinaryDecoder $decoder, callable $readItem): array
     {
         $count = $decoder->readInt32();
+        if ($count > $decoder->getRemainingLength()) {
+            throw new EncodingException("Array of {$count} elements is longer than the data.");
+        }
+
         $items = [];
         for ($i = 0; $i < $count; $i++) {
             $items[] = $readItem();

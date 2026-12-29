@@ -1,6 +1,6 @@
 ---
 eyebrow: 'Docs · Spec · Pumps'
-lede:    'Pumps — centrifugal pumps, positive-displacement pumps, dosing pumps. 18 enums for hydraulic and mechanical state, one structured type. Pulls Machinery + DI.'
+lede:    'Pumps — centrifugal pumps, positive-displacement pumps, dosing pumps. 18 enums for hydraulic and mechanical state, six structured types. Pulls Machinery + DI.'
 
 see_also:
   - { href: '../specifications.md', meta: '5 min' }
@@ -22,8 +22,8 @@ chemical, food and beverage, water treatment.
 | Artefact     | Count |
 | ------------ | ----- |
 | Enums        | 18    |
-| DTOs         | 1     |
-| Codecs       | 1     |
+| DTOs         | 6     |
+| Codecs       | 6     |
 | Registrars   | 1 (`PumpsRegistrar`) |
 
 ## Loading
@@ -57,5 +57,6 @@ The 18 enums classify pump operation:
 
 ## Notable types
 
-The single DTO covers pump-curve / operating-point summary — the
-performance metadata a pump server reports.
+`PhysicalAddressDataType` holds the address of the manufacturer. The
+other five DTOs are option sets (`OfferedFieldbusesOptionSet`,
+`ExplosionZoneOptionSet`, …): a value and the mask of its valid bits.

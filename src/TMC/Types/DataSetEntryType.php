@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace PhpOpcua\Nodeset\TMC\Types;
 
+use PhpOpcua\Client\Types\Variant;
+
 /**
  * DTO for the DataSetEntryType structured data type.
  *
@@ -13,7 +15,7 @@ readonly class DataSetEntryType
 {
     public function __construct(
         public ?string $ID,
-        public mixed $Value,
+        public Variant $Value,
     ) {
     }
 }

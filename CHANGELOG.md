@@ -1,5 +1,34 @@
 # Changelog
 
+## [v4.7.1] - 2026-12-29
+
+All types regenerated with the generator of `php-opcua/opcua-cli` v4.7.0, which follows the OPC UA binary encoding. This removes the known limitations of v4.7.0.
+
+### Fixed
+
+- **Real servers returned `ExtensionObject` instead of the DTOs.** Codecs were registered under the NodeId of the DataType, while servers send the NodeId of its binary encoding. No generated codec was ever used.
+- **Structures with optional fields, unions, inherited fields, nested structures and fields of types defined elsewhere were decoded wrongly or not at all.** The encoding mask and the union switch are now read and written, inherited fields come first, nested structures become DTOs.
+- Option sets based on an integer are no longer mapped to enums: a combination of bits is not a case of the enum.
+- A value that an enum does not list no longer makes the whole structure fail.
+
+### Added
+
+- **OpenSCS**: 4 enums, 8 DTOs. The specification was skipped without a message.
+- 37 new DTOs, including those of OpenSCS and the types of other specifications that a structure contains. The package now has 52 specifications, 314 enums, 225 DTOs and 225 codecs.
+- `namespaceArray` argument of the registrars: pass the `NamespaceArray` of the server when its indexes differ from those of the NodeSet2.xml.
+
+### Changed
+
+These changes affect code that builds DTOs or calls the codecs directly.
+
+- DTO constructors: inherited fields first, nested structures as DTOs, enum fields typed `Enums\X|int`. Unions have all fields optional and the new `SwitchField`.
+- Codecs of abstract structures were removed, with their DTOs: `AutoID\ScanResult`, `MachineVision\BinaryIdBaseDataType`, `Onboarding\BaseTicketType`, `Safety\ResponseSPDUDataType`, `Scheduler\BaseActionType`. Such a value never appears on the wire.
+- `generate.php` skips the example address spaces, passes the other specifications to the generator and no longer repairs its output.
+
+### Documentation
+
+- The AI documentation described a `DataTypes` namespace and DTOs that implement `WireSerializable`. Neither exists. Writing a DTO with `write()` was documented but not supported by the core: the pages now show how to encode it.
+
 ## [v4.7.0] - 2026-12-29
 
 ### Changed

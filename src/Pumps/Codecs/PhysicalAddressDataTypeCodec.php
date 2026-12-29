@@ -7,6 +7,7 @@ namespace PhpOpcua\Nodeset\Pumps\Codecs;
 use PhpOpcua\Client\Encoding\BinaryDecoder;
 use PhpOpcua\Client\Encoding\BinaryEncoder;
 use PhpOpcua\Client\Encoding\ExtensionObjectCodec;
+use PhpOpcua\Client\Exception\EncodingException;
 use PhpOpcua\Nodeset\Pumps\Types\PhysicalAddressDataType;
 
 /**
@@ -22,13 +23,18 @@ class PhysicalAddressDataTypeCodec implements ExtensionObjectCodec
      */
     public function decode(BinaryDecoder $decoder): PhysicalAddressDataType
     {
+        $mask = $decoder->readUInt32();
+        if (($mask & ~0x3F) !== 0) {
+            throw new EncodingException(sprintf('PhysicalAddressDataType: unknown optional fields in the encoding mask 0x%X.', $mask));
+        }
+
         return new PhysicalAddressDataType(
-            $decoder->readLocalizedText(),
-            $decoder->readLocalizedText(),
-            $decoder->readLocalizedText(),
-            $decoder->readLocalizedText(),
-            $decoder->readLocalizedText(),
-            $decoder->readLocalizedText(),
+            ($mask & 0x1) !== 0 ? $decoder->readLocalizedText() : null,
+            ($mask & 0x2) !== 0 ? $decoder->readLocalizedText() : null,
+            ($mask & 0x4) !== 0 ? $decoder->readLocalizedText() : null,
+            ($mask & 0x8) !== 0 ? $decoder->readLocalizedText() : null,
+            ($mask & 0x10) !== 0 ? $decoder->readLocalizedText() : null,
+            ($mask & 0x20) !== 0 ? $decoder->readLocalizedText() : null,
         );
     }
 
@@ -39,11 +45,31 @@ class PhysicalAddressDataTypeCodec implements ExtensionObjectCodec
      */
     public function encode(BinaryEncoder $encoder, mixed $value): void
     {
-        $encoder->writeLocalizedText($value->Street);
-        $encoder->writeLocalizedText($value->Number);
-        $encoder->writeLocalizedText($value->City);
-        $encoder->writeLocalizedText($value->PostalCode);
-        $encoder->writeLocalizedText($value->State);
-        $encoder->writeLocalizedText($value->Country);
+        $mask = 0;
+        $mask |= $value->Street !== null ? 0x1 : 0;
+        $mask |= $value->Number !== null ? 0x2 : 0;
+        $mask |= $value->City !== null ? 0x4 : 0;
+        $mask |= $value->PostalCode !== null ? 0x8 : 0;
+        $mask |= $value->State !== null ? 0x10 : 0;
+        $mask |= $value->Country !== null ? 0x20 : 0;
+        $encoder->writeUInt32($mask);
+        if ($value->Street !== null) {
+            $encoder->writeLocalizedText($value->Street);
+        }
+        if ($value->Number !== null) {
+            $encoder->writeLocalizedText($value->Number);
+        }
+        if ($value->City !== null) {
+            $encoder->writeLocalizedText($value->City);
+        }
+        if ($value->PostalCode !== null) {
+            $encoder->writeLocalizedText($value->PostalCode);
+        }
+        if ($value->State !== null) {
+            $encoder->writeLocalizedText($value->State);
+        }
+        if ($value->Country !== null) {
+            $encoder->writeLocalizedText($value->Country);
+        }
     }
 }

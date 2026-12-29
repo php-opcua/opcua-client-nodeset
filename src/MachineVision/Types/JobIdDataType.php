@@ -12,7 +12,7 @@ namespace PhpOpcua\Nodeset\MachineVision\Types;
 readonly class JobIdDataType
 {
     public function __construct(
-        public mixed $Id,
+        public ?string $Id,
     ) {
     }
 }

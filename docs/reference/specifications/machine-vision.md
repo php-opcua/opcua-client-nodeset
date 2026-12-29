@@ -1,6 +1,6 @@
 ---
 eyebrow: 'Docs · Spec · MachineVision'
-lede:    'Machine Vision — industrial cameras, image-processing systems, vision-guided inspection. Two enums, 14 typed structures covering recipes, results, calibration. No upstream dependency.'
+lede:    'Machine Vision — industrial cameras, image-processing systems, vision-guided inspection. Two enums, 16 typed structures covering recipes, results, calibration. No upstream dependency.'
 
 see_also:
   - { href: '../specifications.md', meta: '5 min' }
@@ -21,8 +21,8 @@ inspection. Standardised by the VDMA.
 | Artefact     | Count |
 | ------------ | ----- |
 | Enums        | 2     |
-| DTOs         | 14    |
-| Codecs       | 14    |
+| DTOs         | 16    |
+| Codecs       | 16    |
 | Registrars   | 1 (`MachineVisionRegistrar`) |
 
 DTO-rich — the spec defines structured records for recipes, runs,
@@ -47,7 +47,7 @@ None — MachineVision is a root spec.
 
 ## Notable types
 
-The 14 DTOs cover the vision-system lifecycle:
+The 16 DTOs cover the vision-system lifecycle:
 
 - **Recipe / configuration** — recipe definitions, calibration
   records, parameter sets

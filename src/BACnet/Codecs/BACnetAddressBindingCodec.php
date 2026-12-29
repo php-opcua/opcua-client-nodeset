@@ -23,8 +23,8 @@ class BACnetAddressBindingCodec implements ExtensionObjectCodec
     public function decode(BinaryDecoder $decoder): BACnetAddressBinding
     {
         return new BACnetAddressBinding(
-            $decoder->readExtensionObject(),
-            $decoder->readExtensionObject(),
+            $decoder->readUInt32(),
+            (new BACnetAddressCodec())->decode($decoder),
         );
     }
 
@@ -35,7 +35,7 @@ class BACnetAddressBindingCodec implements ExtensionObjectCodec
      */
     public function encode(BinaryEncoder $encoder, mixed $value): void
     {
-        $encoder->writeExtensionObject($value->DeviceObjectIdentifier);
-        $encoder->writeExtensionObject($value->DeviceAddress);
+        $encoder->writeUInt32($value->DeviceObjectIdentifier);
+        (new BACnetAddressCodec())->encode($encoder, $value->DeviceAddress);
     }
 }

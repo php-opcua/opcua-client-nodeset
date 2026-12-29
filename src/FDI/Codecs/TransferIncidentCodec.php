@@ -7,6 +7,7 @@ namespace PhpOpcua\Nodeset\FDI\Codecs;
 use PhpOpcua\Client\Encoding\BinaryDecoder;
 use PhpOpcua\Client\Encoding\BinaryEncoder;
 use PhpOpcua\Client\Encoding\ExtensionObjectCodec;
+use PhpOpcua\Client\Exception\EncodingException;
 use PhpOpcua\Nodeset\FDI\Types\TransferIncident;
 
 /**
@@ -24,8 +25,8 @@ class TransferIncidentCodec implements ExtensionObjectCodec
     {
         return new TransferIncident(
             $decoder->readNodeId(),
-            $decoder->readExtensionObject(),
-            $decoder->readExtensionObject(),
+            $decoder->readUInt32(),
+            $decoder->readDiagnosticInfo(),
         );
     }
 
@@ -37,7 +38,16 @@ class TransferIncidentCodec implements ExtensionObjectCodec
     public function encode(BinaryEncoder $encoder, mixed $value): void
     {
         $encoder->writeNodeId($value->ContextNodeId);
-        $encoder->writeExtensionObject($value->StatusCode);
-        $encoder->writeExtensionObject($value->Diagnostics);
+        $encoder->writeUInt32($value->StatusCode);
+        $this->writeDiagnosticInfo($encoder, $value->Diagnostics);
+    }
+
+    private function writeDiagnosticInfo(BinaryEncoder $encoder, array $info): void
+    {
+        if ($info !== []) {
+            throw new EncodingException('Encoding a DiagnosticInfo is not supported.');
+        }
+
+        $encoder->writeByte(0);
     }
 }

@@ -4,8 +4,10 @@ declare(strict_types=1);
 
 namespace PhpOpcua\Nodeset\DI;
 
+use PhpOpcua\Client\Encoding\ExtensionObjectCodec;
 use PhpOpcua\Client\Repository\ExtensionObjectRepository;
 use PhpOpcua\Client\Repository\GeneratedTypeRegistrar;
+use PhpOpcua\Client\Types\NodeId;
 
 /**
  * Registers all generated codecs and enum mappings.
@@ -14,10 +16,17 @@ use PhpOpcua\Client\Repository\GeneratedTypeRegistrar;
  */
 class DiRegistrar implements GeneratedTypeRegistrar
 {
+    /** Namespaces of the source file, by the index its NodeIds use. */
+    public const NAMESPACE_URIS = [
+        0 => 'http://opcfoundation.org/UA/',
+        1 => 'http://opcfoundation.org/UA/DI/',
+    ];
+
     /**
      * @param bool $only If true, skip loading dependency registrars.
+     * @param string[] $namespaceArray NamespaceArray of the server (i=2255). The indexes of the source file are used when it is empty.
      */
-    public function __construct(public bool $only = false)
+    public function __construct(public bool $only = false, private readonly array $namespaceArray = [])
     {
     }
 
@@ -27,9 +36,9 @@ class DiRegistrar implements GeneratedTypeRegistrar
      */
     public function registerCodecs(ExtensionObjectRepository $repository): void
     {
-        $repository->register(\PhpOpcua\Client\Types\NodeId::parse(DiNodeIds::TransferResultErrorDataType_3), new Codecs\TransferResultErrorDataTypeCodec());
-        $repository->register(\PhpOpcua\Client\Types\NodeId::parse(DiNodeIds::TransferResultDataDataType_3), new Codecs\TransferResultDataDataTypeCodec());
-        $repository->register(\PhpOpcua\Client\Types\NodeId::parse(DiNodeIds::ParameterResultDataType_3), new Codecs\ParameterResultDataTypeCodec());
+        $this->register($repository, 'ns=1;i=15891', new Codecs\TransferResultErrorDataTypeCodec());
+        $this->register($repository, 'ns=1;i=15892', new Codecs\TransferResultDataDataTypeCodec());
+        $this->register($repository, 'ns=1;i=6554', new Codecs\ParameterResultDataTypeCodec());
     }
 
     /**
@@ -37,13 +46,19 @@ class DiRegistrar implements GeneratedTypeRegistrar
      */
     public function getEnumMappings(): array
     {
-        return [
+        $mappings = [];
+        foreach ([
             DiNodeIds::DeviceHealthEnumeration => Enums\DeviceHealthEnumeration::class,
             DiNodeIds::SoftwareClass_3 => Enums\SoftwareClass::class,
-            DiNodeIds::LocationIndicationType => Enums\LocationIndicationType::class,
             DiNodeIds::SoftwareVersionFileType => Enums\SoftwareVersionFileType::class,
-            DiNodeIds::UpdateBehavior_2 => Enums\UpdateBehavior::class,
-        ];
+        ] as $nodeId => $enumClass) {
+            $serverNodeId = $this->serverNodeId($nodeId);
+            if ($serverNodeId !== null) {
+                $mappings[$serverNodeId] = $enumClass;
+            }
+        }
+
+        return $mappings;
     }
 
     /**
@@ -53,5 +68,30 @@ class DiRegistrar implements GeneratedTypeRegistrar
     {
         return [
         ];
+    }
+
+    private function register(ExtensionObjectRepository $repository, string $encodingId, ExtensionObjectCodec $codec): void
+    {
+        $serverNodeId = $this->serverNodeId($encodingId);
+        if ($serverNodeId !== null) {
+            $repository->register(NodeId::parse($serverNodeId), $codec);
+        }
+    }
+
+    /**
+     * Replace the namespace index of the source file with the one the server uses.
+     *
+     * @param string $nodeId
+     * @return ?string Null when the server does not have the namespace.
+     */
+    private function serverNodeId(string $nodeId): ?string
+    {
+        if ($this->namespaceArray === [] || preg_match('/^ns=(\d+);(.+)$/s', $nodeId, $match) !== 1) {
+            return $nodeId;
+        }
+
+        $index = array_search(self::NAMESPACE_URIS[(int) $match[1]] ?? null, $this->namespaceArray, true);
+
+        return $index === false ? null : "ns={$index};{$match[2]}";
     }
 }

@@ -7,7 +7,6 @@ namespace PhpOpcua\Nodeset\Safety\Codecs;
 use PhpOpcua\Client\Encoding\BinaryDecoder;
 use PhpOpcua\Client\Encoding\BinaryEncoder;
 use PhpOpcua\Client\Encoding\ExtensionObjectCodec;
-use PhpOpcua\Nodeset\Safety\Enums;
 use PhpOpcua\Nodeset\Safety\Types\RequestSPDUDataType;
 
 /**
@@ -26,7 +25,7 @@ class RequestSPDUDataTypeCodec implements ExtensionObjectCodec
         return new RequestSPDUDataType(
             $decoder->readUInt32(),
             $decoder->readUInt32(),
-            Enums\InFlagsType::from($decoder->readInt32()),
+            $decoder->readByte(),
         );
     }
 
@@ -39,6 +38,6 @@ class RequestSPDUDataTypeCodec implements ExtensionObjectCodec
     {
         $encoder->writeUInt32($value->InSafetyConsumerID);
         $encoder->writeUInt32($value->InMonitoringNumber);
-        $encoder->writeInt32($value->InFlags->value);
+        $encoder->writeByte($value->InFlags);
     }
 }

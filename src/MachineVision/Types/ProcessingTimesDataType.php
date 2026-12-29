@@ -12,10 +12,10 @@ namespace PhpOpcua\Nodeset\MachineVision\Types;
 readonly class ProcessingTimesDataType
 {
     public function __construct(
-        public mixed $StartTime,
-        public mixed $EndTime,
-        public mixed $AcquisitionDuration,
-        public mixed $ProcessingDuration,
+        public ?\DateTimeImmutable $StartTime,
+        public ?\DateTimeImmutable $EndTime,
+        public ?float $AcquisitionDuration,
+        public ?float $ProcessingDuration,
     ) {
     }
 }

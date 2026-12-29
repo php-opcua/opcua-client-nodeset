@@ -17,8 +17,8 @@ readonly class MaterialListItemType
         public ?string $AssemblyID,
         public ?string $MaterialPointID,
         public ?string $MaterialPointMES_ID,
-        public mixed $MaterialSublot,
-        public Enums\MaterialStockStatusEnumeration $MaterialStockStatus,
+        public MaterialSublotType $MaterialSublot,
+        public Enums\MaterialStockStatusEnumeration|int $MaterialStockStatus,
         public array $FollowUpMaterials,
     ) {
     }

@@ -24,7 +24,7 @@ class EddDataTypeInfoCodec implements ExtensionObjectCodec
     public function decode(BinaryDecoder $decoder): EddDataTypeInfo
     {
         return new EddDataTypeInfo(
-            Enums\EddDataTypeEnum::from($decoder->readInt32()),
+            Enums\EddDataTypeEnum::tryFrom($raw = $decoder->readInt32()) ?? $raw,
             $decoder->readUInt32(),
         );
     }
@@ -36,7 +36,7 @@ class EddDataTypeInfoCodec implements ExtensionObjectCodec
      */
     public function encode(BinaryEncoder $encoder, mixed $value): void
     {
-        $encoder->writeInt32($value->EddDataType->value);
+        $encoder->writeInt32($value->EddDataType instanceof Enums\EddDataTypeEnum ? $value->EddDataType->value : $value->EddDataType);
         $encoder->writeUInt32($value->Size);
     }
 }

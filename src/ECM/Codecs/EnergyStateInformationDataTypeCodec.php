@@ -25,7 +25,7 @@ class EnergyStateInformationDataTypeCodec implements ExtensionObjectCodec
         return new EnergyStateInformationDataType(
             $decoder->readByte(),
             $decoder->readByte(),
-            $decoder->readExtensionObject(),
+            $decoder->readDouble(),
             $decoder->readFloat(),
         );
     }
@@ -39,7 +39,7 @@ class EnergyStateInformationDataTypeCodec implements ExtensionObjectCodec
     {
         $encoder->writeByte($value->IDSource);
         $encoder->writeByte($value->IDDestination);
-        $encoder->writeExtensionObject($value->RegularTimeToOperate);
+        $encoder->writeDouble($value->RegularTimeToOperate);
         $encoder->writeFloat($value->ModePowerConsumption);
     }
 }

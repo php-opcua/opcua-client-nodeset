@@ -7,7 +7,6 @@ namespace PhpOpcua\Nodeset\BACnet\Codecs;
 use PhpOpcua\Client\Encoding\BinaryDecoder;
 use PhpOpcua\Client\Encoding\BinaryEncoder;
 use PhpOpcua\Client\Encoding\ExtensionObjectCodec;
-use PhpOpcua\Nodeset\BACnet\Enums;
 use PhpOpcua\Nodeset\BACnet\Types\BACnetDestination;
 
 /**
@@ -24,13 +23,13 @@ class BACnetDestinationCodec implements ExtensionObjectCodec
     public function decode(BinaryDecoder $decoder): BACnetDestination
     {
         return new BACnetDestination(
-            Enums\BACnetDaysOfWeek::from($decoder->readInt32()),
-            $decoder->readExtensionObject(),
-            $decoder->readExtensionObject(),
-            $decoder->readExtensionObject(),
+            (new BACnetDaysOfWeekCodec())->decode($decoder),
+            (new BACnetTimeCodec())->decode($decoder),
+            (new BACnetTimeCodec())->decode($decoder),
+            (new BACnetRecipientCodec())->decode($decoder),
             $decoder->readUInt32(),
             $decoder->readBoolean(),
-            Enums\BACnetEventTransitionBits::from($decoder->readInt32()),
+            (new BACnetEventTransitionBitsCodec())->decode($decoder),
         );
     }
 
@@ -41,12 +40,12 @@ class BACnetDestinationCodec implements ExtensionObjectCodec
      */
     public function encode(BinaryEncoder $encoder, mixed $value): void
     {
-        $encoder->writeInt32($value->ValidDays->value);
-        $encoder->writeExtensionObject($value->FromTime);
-        $encoder->writeExtensionObject($value->ToTime);
-        $encoder->writeExtensionObject($value->Recipient);
+        (new BACnetDaysOfWeekCodec())->encode($encoder, $value->ValidDays);
+        (new BACnetTimeCodec())->encode($encoder, $value->FromTime);
+        (new BACnetTimeCodec())->encode($encoder, $value->ToTime);
+        (new BACnetRecipientCodec())->encode($encoder, $value->Recipient);
         $encoder->writeUInt32($value->ProcessIdentifier);
         $encoder->writeBoolean($value->IssueConfirmedNotifications);
-        $encoder->writeInt32($value->Transitions->value);
+        (new BACnetEventTransitionBitsCodec())->encode($encoder, $value->Transitions);
     }
 }

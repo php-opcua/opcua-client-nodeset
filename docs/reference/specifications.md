@@ -1,6 +1,6 @@
 ---
 eyebrow: 'Docs · Reference'
-lede:    'The 51 companion specifications shipped at v4.7.0 — counts, dependencies, registrar class names. Click through to a spec for the details and the load snippet.'
+lede:    'The 52 companion specifications shipped at v4.7.1 — counts, dependencies, registrar class names. Click through to a spec for the details and the load snippet.'
 
 see_also:
   - { href: './registrar-api.md',                       meta: '4 min' }
@@ -13,7 +13,7 @@ next: { label: 'Registrar API',    href: './registrar-api.md' }
 
 # Specifications
 
-Fifty-one companion specifications. The table below shows for
+Fifty-two companion specifications. The table below shows for
 each: namespace, enum count, DTO count, codec count, registrar
 class names, and direct (non-transitive) dependencies.
 
@@ -22,56 +22,57 @@ class names, and direct (non-transitive) dependencies.
 | [ADI](./specifications/adi.md) | 3 | — | — | `AdiRegistrar` | DI |
 | [AMB](./specifications/amb.md) | 1 | 2 | 2 | `AMBRegistrar` | — |
 | [AML](./specifications/aml.md) | — | — | — | `AMLBaseTypesRegistrar`, `AMLLibrariesRegistrar` | — |
-| [AutoID](./specifications/autoid.md) | 6 | 19 | 19 | `AutoIDRegistrar` | DI |
-| [BACnet](./specifications/bacnet.md) | 36 | 44 | 44 | `BACnetRegistrar` | — |
-| [CAS](./specifications/cas.md) | 23 | 1 | 1 | `CASRegistrar` | DI, IA, Machinery |
+| [AutoID](./specifications/autoid.md) | 6 | 18 | 18 | `AutoIDRegistrar` | DI |
+| [BACnet](./specifications/bacnet.md) | 36 | 51 | 51 | `BACnetRegistrar` | — |
+| [CAS](./specifications/cas.md) | 23 | 2 | 2 | `CASRegistrar` | DI, IA, Machinery |
 | [CNC](./specifications/cnc.md) | 6 | 1 | 1 | `CNCNodeSetRegistrar` | — |
 | [CommercialKitchenEquipment](./specifications/commercial-kitchen-equipment.md) | 24 | — | — | `CommercialKitchenEquipmentRegistrar` | DI |
 | [CranesHoists](./specifications/cranes-hoists.md) | 4 | — | — | `CranesHoistsRegistrar` | DI, Machinery, Robotics |
 | [CSPPlusForMachine](./specifications/csp-plus-for-machine.md) | — | — | — | `CSPPlusForMachineRegistrar` | DI |
 | [CuttingTool](./specifications/cutting-tool.md) | — | 1 | 1 | `CuttingToolRegistrar` | DI, IA, Machinery, MachineTool |
 | [DEXPI](./specifications/dexpi.md) | 29 | — | — | `DEXPIRegistrar` | — |
-| [DI](./specifications/di.md) | 8 | 11 | 11 | `DiRegistrar`, `DiPackageMetadataRegistrar` | — |
+| [DI](./specifications/di.md) | 8 | 12 | 12 | `DiRegistrar`, `DiPackageMetadataRegistrar` | — |
 | [ECM](./specifications/ecm.md) | 1 | 5 | 5 | `ECMRegistrar` | DI, IA |
-| [FDI](./specifications/fdi.md) | 3 | 6 | 6 | `Fdi5Registrar`, `Fdi7Registrar` | DI |
+| [FDI](./specifications/fdi.md) | 3 | 8 | 8 | `Fdi5Registrar`, `Fdi7Registrar` | DI |
 | [FDT](./specifications/fdt.md) | 11 | 3 | 3 | `FDTNodeSetRegistrar` | DI |
-| [GDS](./specifications/gds.md) | — | 1 | 1 | `GdsRegistrar` | — |
-| [GPOS](./specifications/gpos.md) | — | 4 | 4 | `GPOSRegistrar` | RSL |
+| [GDS](./specifications/gds.md) | 1 | 1 | 1 | `GdsRegistrar` | — |
+| [GPOS](./specifications/gpos.md) | — | 6 | 6 | `GPOSRegistrar` | RSL |
 | [I4AAS](./specifications/i4aas.md) | 10 | 1 | 1 | `I4AASRegistrar` | — |
 | [IA](./specifications/ia.md) | 4 | 1 | 1 | `IARegistrar` | DI |
 | [IOLink](./specifications/iolink.md) | 1 | — | — | `IOLinkRegistrar`, `IOLinkIODDRegistrar` | DI |
-| [IREDES](./specifications/iredes.md) | 5 | 2 | 2 | `IREDESRegistrar` | — |
-| [ISA95](./specifications/isa95.md) | 1 | 4 | 4 | `OpcISA95Registrar` | — |
+| [IREDES](./specifications/iredes.md) | 5 | 3 | 3 | `IREDESRegistrar` | — |
+| [ISA95](./specifications/isa95.md) | 1 | 5 | 5 | `OpcISA95Registrar` | — |
 | [LADS](./specifications/lads.md) | 1 | 2 | 2 | `LADSRegistrar` | AMB, DI, Machinery |
 | [LaserSystems](./specifications/laser-systems.md) | — | — | — | `LaserSystemsRegistrar` | DI, IA, Machinery, MachineTool |
 | [Machinery](./specifications/machinery.md) | — | — | — | `MachineryRegistrar` | DI, IA |
 | [MachineTool](./specifications/machine-tool.md) | 10 | — | — | `MachineToolRegistrar` | DI, IA, Machinery |
-| [MachineVision](./specifications/machine-vision.md) | 2 | 14 | 14 | `MachineVisionRegistrar` | — |
+| [MachineVision](./specifications/machine-vision.md) | 2 | 16 | 16 | `MachineVisionRegistrar` | — |
 | [MDIS](./specifications/mdis.md) | 12 | 1 | 1 | `OpcMDISRegistrar` | — |
 | [MetalForming](./specifications/metal-forming.md) | — | 2 | 2 | `MetalFormingRegistrar` | DI, IA, Machinery, MachineTool, PADIM |
 | [MTConnect](./specifications/mtconnect.md) | 25 | 3 | 3 | `MTConnectRegistrar` | — |
-| [Onboarding](./specifications/onboarding.md) | — | 6 | 6 | `OnboardingRegistrar` | GDS |
-| [PackML](./specifications/packml.md) | 1 | 6 | 6 | `PackMLRegistrar` | — |
+| [Onboarding](./specifications/onboarding.md) | — | 5 | 5 | `OnboardingRegistrar` | GDS |
+| [OpenSCS](./specifications/openscs.md) | 4 | 8 | 8 | `OPENSCSRegistrar` | — |
+| [PackML](./specifications/packml.md) | 1 | 7 | 7 | `PackMLRegistrar` | — |
 | [PADIM](./specifications/padim.md) | 3 | 1 | 1 | `PADIMRegistrar`, `IRDIRegistrar` | DI |
 | [PAEFS](./specifications/paefs.md) | 4 | — | — | `PAEFSRegistrar` | DI, Machinery, PADIM |
 | [PNEM](./specifications/pnem.md) | 4 | 5 | 5 | `PnEmRegistrar` | DI |
-| [POWERLINK](./specifications/powerlink.md) | 4 | 3 | 3 | `POWERLINKRegistrar` | DI |
+| [POWERLINK](./specifications/powerlink.md) | 4 | 5 | 5 | `POWERLINKRegistrar` | DI |
 | [Powertrain](./specifications/powertrain.md) | — | — | — | `PowertrainRegistrar` | DI, Machinery |
-| [PROFINET](./specifications/profinet.md) | 18 | 2 | 2 | `PnRegistrar` | — |
-| [Pumps](./specifications/pumps.md) | 18 | 1 | 1 | `PumpsRegistrar` | DI, Machinery |
+| [PROFINET](./specifications/profinet.md) | 18 | 3 | 3 | `PnRegistrar` | — |
+| [Pumps](./specifications/pumps.md) | 18 | 6 | 6 | `PumpsRegistrar` | DI, Machinery |
 | [Robotics](./specifications/robotics.md) | 4 | — | — | `RoboticsRegistrar` | DI, IA |
 | [RSL](./specifications/rsl.md) | — | — | — | `RSLRegistrar` | — |
-| [Safety](./specifications/safety.md) | 2 | 3 | 3 | `SafetyRegistrar` | — |
+| [Safety](./specifications/safety.md) | 2 | 2 | 2 | `SafetyRegistrar` | — |
 | [Scales](./specifications/scales.md) | 6 | 5 | 5 | `ScalesRegistrar` | DI, IA, Machinery, PackML |
-| [Scheduler](./specifications/scheduler.md) | 3 | 11 | 11 | `SchedulerRegistrar` | — |
+| [Scheduler](./specifications/scheduler.md) | 3 | 10 | 10 | `SchedulerRegistrar` | — |
 | [Sercos](./specifications/sercos.md) | — | — | — | `SercosRegistrar` | DI |
 | [Shotblasting](./specifications/shotblasting.md) | — | — | — | `ShotblastingRegistrar` | DI, Machinery |
-| [TMC](./specifications/tmc.md) | 11 | 20 | 20 | `TMCRegistrar` | DI, PackML |
+| [TMC](./specifications/tmc.md) | 11 | 22 | 22 | `TMCRegistrar` | DI, PackML |
 | [Weihenstephan](./specifications/weihenstephan.md) | 2 | — | — | `WeihenstephanRegistrar` | DI, Machinery, PackML |
 | [Woodworking](./specifications/woodworking.md) | 3 | 2 | 2 | `WoodworkingRegistrar` | DI, Machinery |
 | [WoT](./specifications/wot.md) | — | — | — | `WotConRegistrar` | — |
 
-**Totals at v4.7.0**: 309 enums, 193 DTOs, 193 codecs, 56 registrars (some specs ship two), 51 specs.
+**Totals at v4.7.1**: 314 enums, 225 DTOs, 225 codecs, 57 registrars (some specs ship two), 52 specs.
 
 ## Reading the table
 

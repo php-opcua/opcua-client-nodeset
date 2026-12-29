@@ -23,7 +23,7 @@ class BACnetRecipientProcessCodec implements ExtensionObjectCodec
     public function decode(BinaryDecoder $decoder): BACnetRecipientProcess
     {
         return new BACnetRecipientProcess(
-            $decoder->readExtensionObject(),
+            (new BACnetRecipientCodec())->decode($decoder),
             $decoder->readUInt32(),
         );
     }
@@ -35,7 +35,7 @@ class BACnetRecipientProcessCodec implements ExtensionObjectCodec
      */
     public function encode(BinaryEncoder $encoder, mixed $value): void
     {
-        $encoder->writeExtensionObject($value->Recipient);
+        (new BACnetRecipientCodec())->encode($encoder, $value->Recipient);
         $encoder->writeUInt32($value->ProcessIdentifier);
     }
 }

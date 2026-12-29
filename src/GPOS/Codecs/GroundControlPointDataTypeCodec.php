@@ -23,8 +23,8 @@ class GroundControlPointDataTypeCodec implements ExtensionObjectCodec
     public function decode(BinaryDecoder $decoder): GroundControlPointDataType
     {
         return new GroundControlPointDataType(
-            $decoder->readExtensionObject(),
-            $decoder->readExtensionObject(),
+            (new _3DGeographicCoordinateDataTypeCodec())->decode($decoder),
+            (new _3DCartesianCoordinatesCodec())->decode($decoder),
         );
     }
 
@@ -35,7 +35,7 @@ class GroundControlPointDataTypeCodec implements ExtensionObjectCodec
      */
     public function encode(BinaryEncoder $encoder, mixed $value): void
     {
-        $encoder->writeExtensionObject($value->GlobalPosition);
-        $encoder->writeExtensionObject($value->LocalPosition);
+        (new _3DGeographicCoordinateDataTypeCodec())->encode($encoder, $value->GlobalPosition);
+        (new _3DCartesianCoordinatesCodec())->encode($encoder, $value->LocalPosition);
     }
 }

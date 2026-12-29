@@ -24,11 +24,11 @@ class BACnetTimeValueValueCodec implements ExtensionObjectCodec
     {
         return new BACnetTimeValueValue(
             $decoder->readBoolean(),
-            $decoder->readExtensionObject(),
-            $decoder->readExtensionObject(),
+            $decoder->readVariant(),
+            $decoder->readVariant(),
             $decoder->readByteString(),
             $decoder->readString(),
-            $decoder->readExtensionObject(),
+            $decoder->readUInt32(),
             $decoder->readInt32(),
             $decoder->readExtensionObject(),
         );
@@ -42,11 +42,11 @@ class BACnetTimeValueValueCodec implements ExtensionObjectCodec
     public function encode(BinaryEncoder $encoder, mixed $value): void
     {
         $encoder->writeBoolean($value->BooleanValue);
-        $encoder->writeExtensionObject($value->UnsignedValue);
-        $encoder->writeExtensionObject($value->SignedValue);
+        $encoder->writeVariant($value->UnsignedValue);
+        $encoder->writeVariant($value->SignedValue);
         $encoder->writeByteString($value->OctedStringValue);
         $encoder->writeString($value->CharStringValue);
-        $encoder->writeExtensionObject($value->ObjectIdentifierValue);
+        $encoder->writeUInt32($value->ObjectIdentifierValue);
         $encoder->writeInt32($value->EnumerationValue);
         $encoder->writeExtensionObject($value->BitStringValue);
     }

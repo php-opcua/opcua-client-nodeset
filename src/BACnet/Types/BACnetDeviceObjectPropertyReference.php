@@ -14,10 +14,10 @@ use PhpOpcua\Nodeset\BACnet\Enums;
 readonly class BACnetDeviceObjectPropertyReference
 {
     public function __construct(
-        public mixed $ObjectIdentifier,
-        public ?Enums\BACnetPropertyIdentifier $PropertyIdentifier,
+        public int $ObjectIdentifier,
+        public Enums\BACnetPropertyIdentifier|int|null $PropertyIdentifier,
         public ?int $PropertyArrayIndex,
-        public mixed $DeviceIdentifier,
+        public ?int $DeviceIdentifier,
     ) {
     }
 }

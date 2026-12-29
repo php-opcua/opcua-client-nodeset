@@ -12,7 +12,7 @@ namespace PhpOpcua\Nodeset\FDI\Types;
 readonly class RegistrationParameters
 {
     public function __construct(
-        public mixed $Path,
+        public RelativePath $Path,
         public int $SelectionFlags,
     ) {
     }

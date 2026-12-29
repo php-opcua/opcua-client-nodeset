@@ -1,6 +1,6 @@
 ---
 eyebrow: 'Docs · Spec · PROFINET'
-lede:    'PROFINET — the industrial Ethernet fieldbus, mapped to OPC UA. 18 enums for device/network state, 2 typed structures. Root spec, no upstream dependency.'
+lede:    'PROFINET — the industrial Ethernet fieldbus, mapped to OPC UA. 18 enums for device/network state, 3 typed structures. Root spec, no upstream dependency.'
 
 see_also:
   - { href: '../specifications.md', meta: '5 min' }
@@ -23,8 +23,8 @@ diagnostics, alarms onto OPC UA reads / subscribes.
 | Artefact     | Count |
 | ------------ | ----- |
 | Enums        | 18    |
-| DTOs         | 2     |
-| Codecs       | 2     |
+| DTOs         | 3     |
+| Codecs       | 3     |
 | Registrars   | 1 (`PnRegistrar`) |
 
 The registrar's class name is `PnRegistrar` — matches the spec's
@@ -57,7 +57,7 @@ The 18 enums catalogue PROFINET's network and device taxonomy:
 
 ## Notable types
 
-The two DTOs carry PROFINET-specific diagnostic and identification
+The three DTOs carry PROFINET-specific diagnostic and identification
 records.
 
 ## Related

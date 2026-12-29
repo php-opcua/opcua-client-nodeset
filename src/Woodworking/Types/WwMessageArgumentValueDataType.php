@@ -9,28 +9,32 @@ use PhpOpcua\Client\Types\LocalizedText;
 /**
  * DTO for the WwMessageArgumentValueDataType structured data type.
  *
+ * Union: at most one field is set. SwitchField is its position, starting at 1, or 0 for none;
+ * leave it null to have it worked out from the field that is set.
+ *
  * @generated
  */
 readonly class WwMessageArgumentValueDataType
 {
     public function __construct(
-        public array $Array,
-        public bool $Boolean,
-        public int $Int16,
-        public int $Int32,
-        public int $Int64,
-        public int $SByte,
-        public int $UInt16,
-        public int $UInt32,
-        public int $UInt64,
-        public int $Byte,
-        public ?\DateTimeImmutable $DateTime,
-        public string $Guid,
-        public LocalizedText $LocalizedText,
-        public float $Double,
-        public float $Float,
-        public ?string $String,
-        public ?string $Other,
+        public ?array $Array = null,
+        public ?bool $Boolean = null,
+        public ?int $Int16 = null,
+        public ?int $Int32 = null,
+        public ?int $Int64 = null,
+        public ?int $SByte = null,
+        public ?int $UInt16 = null,
+        public ?int $UInt32 = null,
+        public ?int $UInt64 = null,
+        public ?int $Byte = null,
+        public ?\DateTimeImmutable $DateTime = null,
+        public ?string $Guid = null,
+        public ?LocalizedText $LocalizedText = null,
+        public ?float $Double = null,
+        public ?float $Float = null,
+        public ?string $String = null,
+        public ?string $Other = null,
+        public ?int $SwitchField = null,
     ) {
     }
 }

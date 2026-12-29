@@ -1,6 +1,6 @@
 ---
 eyebrow: 'Docs · Spec · Onboarding'
-lede:    'Onboarding — adding a new OPC UA server to a fleet via the Global Discovery Server. Six typed structures for the registration / commissioning flow. Depends on GDS.'
+lede:    'Onboarding — adding a new OPC UA server to a fleet via the Global Discovery Server. Five typed structures for the registration / commissioning flow. Depends on GDS.'
 
 see_also:
   - { href: '../specifications.md', meta: '5 min' }
@@ -8,7 +8,7 @@ see_also:
   - { href: 'https://github.com/OPCFoundation/UA-Nodeset/tree/latest/Onboarding', meta: 'external', label: 'UA-Nodeset · Onboarding' }
 
 prev: { label: 'MTConnect', href: './mtconnect.md' }
-next: { label: 'PackML',    href: './packml.md' }
+next: { label: 'OpenSCS',   href: './openscs.md' }
 ---
 
 # Onboarding
@@ -24,8 +24,8 @@ industrial endpoints.
 | Artefact     | Count |
 | ------------ | ----- |
 | Enums        | —     |
-| DTOs         | 6     |
-| Codecs       | 6     |
+| DTOs         | 5     |
+| Codecs       | 5     |
 | Registrars   | 1 (`OnboardingRegistrar`) |
 
 ## Loading
@@ -47,7 +47,7 @@ $client = ClientBuilder::create()
 
 ## Notable types
 
-The six DTOs encode the onboarding handshake:
+The five DTOs encode the onboarding handshake:
 
 - Registration request / response records
 - Certificate-signing-request data

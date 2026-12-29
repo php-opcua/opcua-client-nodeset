@@ -7,6 +7,7 @@ namespace PhpOpcua\Nodeset\BACnet\Codecs;
 use PhpOpcua\Client\Encoding\BinaryDecoder;
 use PhpOpcua\Client\Encoding\BinaryEncoder;
 use PhpOpcua\Client\Encoding\ExtensionObjectCodec;
+use PhpOpcua\Client\Exception\EncodingException;
 use PhpOpcua\Nodeset\BACnet\Types\BACnetEventFaultParameterExtended;
 
 /**
@@ -24,8 +25,8 @@ class BACnetEventFaultParameterExtendedCodec implements ExtensionObjectCodec
     {
         return new BACnetEventFaultParameterExtended(
             $decoder->readUInt16(),
-            $decoder->readExtensionObject(),
-            $this->readArray($decoder, fn () => $decoder->readExtensionObject()),
+            $decoder->readVariant(),
+            $this->readArray($decoder, fn () => (new BACnetEventParameterExtendedParametersCodec())->decode($decoder)),
         );
     }
 
@@ -37,13 +38,17 @@ class BACnetEventFaultParameterExtendedCodec implements ExtensionObjectCodec
     public function encode(BinaryEncoder $encoder, mixed $value): void
     {
         $encoder->writeUInt16($value->VendorId);
-        $encoder->writeExtensionObject($value->Extended_fault_type);
-        $this->writeArray($encoder, $value->Parameters, fn ($item) => $encoder->writeExtensionObject($item));
+        $encoder->writeVariant($value->Extended_fault_type);
+        $this->writeArray($encoder, $value->Parameters, fn ($item) => (new BACnetEventParameterExtendedParametersCodec())->encode($encoder, $item));
     }
 
     private function readArray(BinaryDecoder $decoder, callable $readItem): array
     {
         $count = $decoder->readInt32();
+        if ($count > $decoder->getRemainingLength()) {
+            throw new EncodingException("Array of {$count} elements is longer than the data.");
+        }
+
         $items = [];
         for ($i = 0; $i < $count; $i++) {
             $items[] = $readItem();

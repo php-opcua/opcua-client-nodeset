@@ -15,11 +15,11 @@ readonly class MaterialStorageBufferDataType
 {
     public function __construct(
         public ?string $ID,
-        public mixed $StoredMaterial,
-        public mixed $EngineeringUnits,
+        public MaterialDefinitionType $StoredMaterial,
+        public EUInformation $EngineeringUnits,
         public float $TotalStorageCapacity,
-        public Enums\StorageLogicEnumeration $StorageLogic,
-        public Enums\StorageMixingLogicEnumeration $MixingLogic,
+        public Enums\StorageLogicEnumeration|int $StorageLogic,
+        public Enums\StorageMixingLogicEnumeration|int $MixingLogic,
     ) {
     }
 }

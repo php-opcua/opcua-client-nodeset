@@ -26,7 +26,7 @@ class LocalCoordinateCodec implements ExtensionObjectCodec
             $decoder->readDouble(),
             $decoder->readDouble(),
             $decoder->readDouble(),
-            $decoder->readExtensionObject(),
+            $decoder->readDateTime(),
             $decoder->readDouble(),
             $decoder->readInt32(),
         );
@@ -42,7 +42,7 @@ class LocalCoordinateCodec implements ExtensionObjectCodec
         $encoder->writeDouble($value->X);
         $encoder->writeDouble($value->Y);
         $encoder->writeDouble($value->Z);
-        $encoder->writeExtensionObject($value->Timestamp);
+        $encoder->writeDateTime($value->Timestamp);
         $encoder->writeDouble($value->DilutionOfPrecision);
         $encoder->writeInt32($value->UsefulPrecision);
     }

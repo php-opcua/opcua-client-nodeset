@@ -1,6 +1,6 @@
 ---
 eyebrow: 'Docs · Overview'
-lede:    'Pre-generated PHP classes from the OPC Foundation companion specifications — 807 files, 51 specs, ready to load. Add a registrar to ClientBuilder, get typed enums and DTOs back from every read.'
+lede:    'Pre-generated PHP classes from the OPC Foundation companion specifications — 878 files, 52 specs, ready to load. Add a registrar to ClientBuilder, get typed enums and DTOs back from every read.'
 
 see_also:
   - { href: './getting-started/installation.md', meta: '2 min' }
@@ -14,7 +14,7 @@ next: { label: 'Installation',     href: './getting-started/installation.md' }
 # Overview
 
 `php-opcua/opcua-client-nodeset` ships pre-generated PHP classes for
-51 OPC Foundation companion specifications — Machinery, Robotics,
+52 OPC Foundation companion specifications — Machinery, Robotics,
 DI, AutoID, BACnet, MachineTool, and the rest. Each specification
 becomes a namespace with NodeId constants, PHP enums, typed DTOs,
 binary codecs, and a registrar.
@@ -63,13 +63,13 @@ src/<Spec>/
 ```
 <!-- @endcode-block -->
 
-Counts at v4.7.0:
+Counts at v4.7.1:
 
 | Artefact         | Total |
 | ---------------- | ----- |
-| Specifications   | 51    |
-| NodeIds classes  | 56 (some specs ship two — see [Reference · Specifications](./reference/specifications.md)) |
-| Registrars       | 56    |
+| Specifications   | 52    |
+| NodeIds classes  | 57 (some specs ship two — see [Reference · Specifications](./reference/specifications.md)) |
+| Registrars       | 57    |
 | PHP enums        | 309   |
 | Typed DTOs       | 193   |
 | Binary codecs    | 193   |
@@ -137,7 +137,7 @@ This documentation is organised around the small public surface:
   resolve, how to consume structured data.
 - **Regeneration** — for maintainers who need to update the
   package after a new UA-Nodeset release.
-- **Reference** — the 51-specification catalogue, the registrar
+- **Reference** — the 52-specification catalogue, the registrar
   interface, the versioning policy.
 - **Recipes** — end-to-end walkthroughs.
 

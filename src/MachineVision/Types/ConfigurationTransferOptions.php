@@ -12,7 +12,7 @@ namespace PhpOpcua\Nodeset\MachineVision\Types;
 readonly class ConfigurationTransferOptions
 {
     public function __construct(
-        public mixed $InternalId,
+        public ConfigurationIdDataType $InternalId,
     ) {
     }
 }

@@ -25,7 +25,7 @@ class PackMLDescriptorDataTypeCodec implements ExtensionObjectCodec
         return new PackMLDescriptorDataType(
             $decoder->readInt32(),
             $decoder->readString(),
-            $decoder->readExtensionObject(),
+            (new EUInformationCodec())->decode($decoder),
             $decoder->readFloat(),
         );
     }
@@ -39,7 +39,7 @@ class PackMLDescriptorDataTypeCodec implements ExtensionObjectCodec
     {
         $encoder->writeInt32($value->ID);
         $encoder->writeString($value->Name);
-        $encoder->writeExtensionObject($value->Unit);
+        (new EUInformationCodec())->encode($encoder, $value->Unit);
         $encoder->writeFloat($value->Value);
     }
 }

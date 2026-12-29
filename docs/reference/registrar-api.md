@@ -1,6 +1,6 @@
 ---
 eyebrow: 'Docs · Reference'
-lede:    'GeneratedTypeRegistrar is the cross-package contract. Three methods. The interface lives in opcua-client; this package implements it 56 times.'
+lede:    'GeneratedTypeRegistrar is the cross-package contract. Three methods. The interface lives in opcua-client; this package implements it 57 times.'
 
 see_also:
   - { href: './specifications.md',                        meta: '5 min' }
@@ -44,11 +44,16 @@ Three methods. None of them are optional.
 <!-- @method name="\$registrar->only" returns="bool" visibility="public" -->
 
 Not part of the interface — but every generated registrar declares
-it as a promoted constructor argument:
+it as a promoted constructor argument, next to `$namespaceArray`
+(since v4.7.1), the namespace array of the server that replaces the
+indexes of the NodeSet2.xml:
 
 <!-- @code-block language="php" label="generated declaration" -->
 ```php
-public function __construct(public bool $only = false) {}
+public function __construct(
+    public bool $only = false,
+    private readonly array $namespaceArray = [],
+) {}
 ```
 <!-- @endcode-block -->
 
@@ -83,20 +88,15 @@ Generated implementations are flat lists of `register()` calls:
 ```php
 public function registerCodecs(ExtensionObjectRepository $repository): void
 {
-    $repository->register(
-        NodeId::parse(BACnetNodeIds::TimeValueDataType),
-        new Codecs\TimeValueDataTypeCodec(),
-    );
-    $repository->register(
-        NodeId::parse(BACnetNodeIds::LogRecordDataType),
-        new Codecs\LogRecordDataTypeCodec(),
-    );
+    $this->register($repository, 'ns=1;i=5012', new Codecs\NameNodeIdDataTypeCodec());
+    $this->register($repository, 'ns=1;i=5001', new Codecs\RootCauseDataTypeCodec());
     // … one register() per codec …
 }
 ```
 <!-- @endcode-block -->
 
-Custom implementations follow the same pattern. The codec must
+The ids are those of the binary encodings, not of the DataTypes.
+Custom implementations call `$repository->register()` with the same ids. The codec must
 implement `PhpOpcua\Client\Encoding\ExtensionObjectCodec`.
 
 ## `getEnumMappings(): array`
@@ -171,7 +171,10 @@ argument:
 
 <!-- @code-block language="php" label="constructor" -->
 ```php
-public function __construct(public bool $only = false) {}
+public function __construct(
+    public bool $only = false,
+    private readonly array $namespaceArray = [],
+) {}
 ```
 <!-- @endcode-block -->
 
@@ -217,8 +220,8 @@ $mappings = $client->getEnumMappings();
 
 // What codecs does the client know?
 $repo = $client->getExtensionObjectRepository();
-$repo->has(NodeId::parse(AMBNodeIds::NameNodeIdDataType_3));   // bool
-$repo->get(NodeId::parse(AMBNodeIds::NameNodeIdDataType_3));   // ?Codec
+$repo->has(NodeId::parse('ns=1;i=5012'));   // bool
+$repo->get(NodeId::parse('ns=1;i=5012'));   // ?Codec
 ```
 <!-- @endcode-block -->
 

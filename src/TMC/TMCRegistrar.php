@@ -4,8 +4,10 @@ declare(strict_types=1);
 
 namespace PhpOpcua\Nodeset\TMC;
 
+use PhpOpcua\Client\Encoding\ExtensionObjectCodec;
 use PhpOpcua\Client\Repository\ExtensionObjectRepository;
 use PhpOpcua\Client\Repository\GeneratedTypeRegistrar;
+use PhpOpcua\Client\Types\NodeId;
 
 /**
  * Registers all generated codecs and enum mappings.
@@ -14,10 +16,19 @@ use PhpOpcua\Client\Repository\GeneratedTypeRegistrar;
  */
 class TMCRegistrar implements GeneratedTypeRegistrar
 {
+    /** Namespaces of the source file, by the index its NodeIds use. */
+    public const NAMESPACE_URIS = [
+        0 => 'http://opcfoundation.org/UA/',
+        1 => 'http://opcfoundation.org/UA/TMC/v2/',
+        2 => 'http://opcfoundation.org/UA/DI/',
+        3 => 'http://opcfoundation.org/UA/PackML/',
+    ];
+
     /**
      * @param bool $only If true, skip loading dependency registrars.
+     * @param string[] $namespaceArray NamespaceArray of the server (i=2255). The indexes of the source file are used when it is empty.
      */
-    public function __construct(public bool $only = false)
+    public function __construct(public bool $only = false, private readonly array $namespaceArray = [])
     {
     }
 
@@ -27,26 +38,26 @@ class TMCRegistrar implements GeneratedTypeRegistrar
      */
     public function registerCodecs(ExtensionObjectRepository $repository): void
     {
-        $repository->register(\PhpOpcua\Client\Types\NodeId::parse(TMCNodeIds::DataDescriptionType), new Codecs\DataDescriptionTypeCodec());
-        $repository->register(\PhpOpcua\Client\Types\NodeId::parse(TMCNodeIds::DataDefinitionType_3), new Codecs\DataDefinitionTypeCodec());
-        $repository->register(\PhpOpcua\Client\Types\NodeId::parse(TMCNodeIds::DataValueType_3), new Codecs\DataValueTypeCodec());
-        $repository->register(\PhpOpcua\Client\Types\NodeId::parse(TMCNodeIds::DataSetDefinitionType_3), new Codecs\DataSetDefinitionTypeCodec());
-        $repository->register(\PhpOpcua\Client\Types\NodeId::parse(TMCNodeIds::DataSetEntryType_3), new Codecs\DataSetEntryTypeCodec());
-        $repository->register(\PhpOpcua\Client\Types\NodeId::parse(TMCNodeIds::DataSetType_3), new Codecs\DataSetTypeCodec());
-        $repository->register(\PhpOpcua\Client\Types\NodeId::parse(TMCNodeIds::MaterialDefinitionType_3), new Codecs\MaterialDefinitionTypeCodec());
-        $repository->register(\PhpOpcua\Client\Types\NodeId::parse(TMCNodeIds::MaterialListItemType_3), new Codecs\MaterialListItemTypeCodec());
-        $repository->register(\PhpOpcua\Client\Types\NodeId::parse(TMCNodeIds::MaterialListType_3), new Codecs\MaterialListTypeCodec());
-        $repository->register(\PhpOpcua\Client\Types\NodeId::parse(TMCNodeIds::MaterialLotType_3), new Codecs\MaterialLotTypeCodec());
-        $repository->register(\PhpOpcua\Client\Types\NodeId::parse(TMCNodeIds::MaterialPointType_3), new Codecs\MaterialPointTypeCodec());
-        $repository->register(\PhpOpcua\Client\Types\NodeId::parse(TMCNodeIds::MaterialStorageBufferDataType_3), new Codecs\MaterialStorageBufferDataTypeCodec());
-        $repository->register(\PhpOpcua\Client\Types\NodeId::parse(TMCNodeIds::MaterialSublotType_3), new Codecs\MaterialSublotTypeCodec());
-        $repository->register(\PhpOpcua\Client\Types\NodeId::parse(TMCNodeIds::MessageType_3), new Codecs\MessageTypeCodec());
-        $repository->register(\PhpOpcua\Client\Types\NodeId::parse(TMCNodeIds::RootCauseMessageType_3), new Codecs\RootCauseMessageTypeCodec());
-        $repository->register(\PhpOpcua\Client\Types\NodeId::parse(TMCNodeIds::MethodExecutionFeedbackType_3), new Codecs\MethodExecutionFeedbackTypeCodec());
-        $repository->register(\PhpOpcua\Client\Types\NodeId::parse(TMCNodeIds::ProductionOrderHeaderType_3), new Codecs\ProductionOrderHeaderTypeCodec());
-        $repository->register(\PhpOpcua\Client\Types\NodeId::parse(TMCNodeIds::ProductionOrderType), new Codecs\ProductionOrderTypeCodec());
-        $repository->register(\PhpOpcua\Client\Types\NodeId::parse(TMCNodeIds::OrchestrationProductionOrderType_3), new Codecs\OrchestrationProductionOrderTypeCodec());
-        $repository->register(\PhpOpcua\Client\Types\NodeId::parse(TMCNodeIds::RootCauseGroupType_3), new Codecs\RootCauseGroupTypeCodec());
+        $this->register($repository, 'ns=1;i=5024', new Codecs\DataDescriptionTypeCodec());
+        $this->register($repository, 'ns=1;i=5001', new Codecs\DataDefinitionTypeCodec());
+        $this->register($repository, 'ns=1;i=5005', new Codecs\DataValueTypeCodec());
+        $this->register($repository, 'ns=1;i=5064', new Codecs\DataSetDefinitionTypeCodec());
+        $this->register($repository, 'ns=1;i=5003', new Codecs\DataSetEntryTypeCodec());
+        $this->register($repository, 'ns=1;i=5045', new Codecs\DataSetTypeCodec());
+        $this->register($repository, 'ns=1;i=5007', new Codecs\MaterialDefinitionTypeCodec());
+        $this->register($repository, 'ns=1;i=5307', new Codecs\MaterialListItemTypeCodec());
+        $this->register($repository, 'ns=1;i=5309', new Codecs\MaterialListTypeCodec());
+        $this->register($repository, 'ns=1;i=5010', new Codecs\MaterialLotTypeCodec());
+        $this->register($repository, 'ns=1;i=5039', new Codecs\MaterialPointTypeCodec());
+        $this->register($repository, 'ns=1;i=5041', new Codecs\MaterialStorageBufferDataTypeCodec());
+        $this->register($repository, 'ns=1;i=5013', new Codecs\MaterialSublotTypeCodec());
+        $this->register($repository, 'ns=1;i=5036', new Codecs\MessageTypeCodec());
+        $this->register($repository, 'ns=1;i=5144', new Codecs\RootCauseMessageTypeCodec());
+        $this->register($repository, 'ns=1;i=5052', new Codecs\MethodExecutionFeedbackTypeCodec());
+        $this->register($repository, 'ns=1;i=5043', new Codecs\ProductionOrderHeaderTypeCodec());
+        $this->register($repository, 'ns=1;i=5311', new Codecs\ProductionOrderTypeCodec());
+        $this->register($repository, 'ns=1;i=9261', new Codecs\OrchestrationProductionOrderTypeCodec());
+        $this->register($repository, 'ns=1;i=5146', new Codecs\RootCauseGroupTypeCodec());
     }
 
     /**
@@ -54,7 +65,8 @@ class TMCRegistrar implements GeneratedTypeRegistrar
      */
     public function getEnumMappings(): array
     {
-        return [
+        $mappings = [];
+        foreach ([
             TMCNodeIds::CommandEnumeration => Enums\CommandEnumeration::class,
             TMCNodeIds::ControlModeEnumeration => Enums\ControlModeEnumeration::class,
             TMCNodeIds::MaterialIntegrityAgentEnumeration => Enums\MaterialIntegrityAgentEnumeration::class,
@@ -66,7 +78,14 @@ class TMCRegistrar implements GeneratedTypeRegistrar
             TMCNodeIds::StateEnumeration => Enums\StateEnumeration::class,
             TMCNodeIds::StorageLogicEnumeration => Enums\StorageLogicEnumeration::class,
             TMCNodeIds::StorageMixingLogicEnumeration => Enums\StorageMixingLogicEnumeration::class,
-        ];
+        ] as $nodeId => $enumClass) {
+            $serverNodeId = $this->serverNodeId($nodeId);
+            if ($serverNodeId !== null) {
+                $mappings[$serverNodeId] = $enumClass;
+            }
+        }
+
+        return $mappings;
     }
 
     /**
@@ -75,8 +94,33 @@ class TMCRegistrar implements GeneratedTypeRegistrar
     public function dependencyRegistrars(): array
     {
         return [
-            new \PhpOpcua\Nodeset\DI\DiRegistrar(),
-            new \PhpOpcua\Nodeset\PackML\PackMLRegistrar(),
+            new \PhpOpcua\Nodeset\DI\DiRegistrar(false, $this->namespaceArray),
+            new \PhpOpcua\Nodeset\PackML\PackMLRegistrar(false, $this->namespaceArray),
         ];
+    }
+
+    private function register(ExtensionObjectRepository $repository, string $encodingId, ExtensionObjectCodec $codec): void
+    {
+        $serverNodeId = $this->serverNodeId($encodingId);
+        if ($serverNodeId !== null) {
+            $repository->register(NodeId::parse($serverNodeId), $codec);
+        }
+    }
+
+    /**
+     * Replace the namespace index of the source file with the one the server uses.
+     *
+     * @param string $nodeId
+     * @return ?string Null when the server does not have the namespace.
+     */
+    private function serverNodeId(string $nodeId): ?string
+    {
+        if ($this->namespaceArray === [] || preg_match('/^ns=(\d+);(.+)$/s', $nodeId, $match) !== 1) {
+            return $nodeId;
+        }
+
+        $index = array_search(self::NAMESPACE_URIS[(int) $match[1]] ?? null, $this->namespaceArray, true);
+
+        return $index === false ? null : "ns={$index};{$match[2]}";
     }
 }

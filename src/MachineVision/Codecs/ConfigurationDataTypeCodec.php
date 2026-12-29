@@ -7,6 +7,7 @@ namespace PhpOpcua\Nodeset\MachineVision\Codecs;
 use PhpOpcua\Client\Encoding\BinaryDecoder;
 use PhpOpcua\Client\Encoding\BinaryEncoder;
 use PhpOpcua\Client\Encoding\ExtensionObjectCodec;
+use PhpOpcua\Client\Exception\EncodingException;
 use PhpOpcua\Nodeset\MachineVision\Types\ConfigurationDataType;
 
 /**
@@ -22,11 +23,16 @@ class ConfigurationDataTypeCodec implements ExtensionObjectCodec
      */
     public function decode(BinaryDecoder $decoder): ConfigurationDataType
     {
+        $mask = $decoder->readUInt32();
+        if (($mask & ~0x3) !== 0) {
+            throw new EncodingException(sprintf('ConfigurationDataType: unknown optional fields in the encoding mask 0x%X.', $mask));
+        }
+
         return new ConfigurationDataType(
-            $decoder->readBoolean(),
-            $decoder->readExtensionObject(),
-            $decoder->readExtensionObject(),
-            $decoder->readExtensionObject(),
+            ($mask & 0x1) !== 0 ? $decoder->readBoolean() : null,
+            ($mask & 0x2) !== 0 ? (new ConfigurationIdDataTypeCodec())->decode($decoder) : null,
+            (new ConfigurationIdDataTypeCodec())->decode($decoder),
+            $decoder->readDateTime(),
         );
     }
 
@@ -37,9 +43,17 @@ class ConfigurationDataTypeCodec implements ExtensionObjectCodec
      */
     public function encode(BinaryEncoder $encoder, mixed $value): void
     {
-        $encoder->writeBoolean($value->HasTransferableDataOnFile);
-        $encoder->writeExtensionObject($value->ExternalId);
-        $encoder->writeExtensionObject($value->InternalId);
-        $encoder->writeExtensionObject($value->LastModified);
+        $mask = 0;
+        $mask |= $value->HasTransferableDataOnFile !== null ? 0x1 : 0;
+        $mask |= $value->ExternalId !== null ? 0x2 : 0;
+        $encoder->writeUInt32($mask);
+        if ($value->HasTransferableDataOnFile !== null) {
+            $encoder->writeBoolean($value->HasTransferableDataOnFile);
+        }
+        if ($value->ExternalId !== null) {
+            (new ConfigurationIdDataTypeCodec())->encode($encoder, $value->ExternalId);
+        }
+        (new ConfigurationIdDataTypeCodec())->encode($encoder, $value->InternalId);
+        $encoder->writeDateTime($value->LastModified);
     }
 }

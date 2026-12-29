@@ -24,7 +24,7 @@ class IRLengthDataTypeCodec implements ExtensionObjectCodec
     {
         return new IRLengthDataType(
             $decoder->readDouble(),
-            $decoder->readExtensionObject(),
+            (new EUInformationCodec())->decode($decoder),
         );
     }
 
@@ -36,6 +36,6 @@ class IRLengthDataTypeCodec implements ExtensionObjectCodec
     public function encode(BinaryEncoder $encoder, mixed $value): void
     {
         $encoder->writeDouble($value->Value);
-        $encoder->writeExtensionObject($value->Unit);
+        (new EUInformationCodec())->encode($encoder, $value->Unit);
     }
 }

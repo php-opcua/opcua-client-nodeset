@@ -12,8 +12,8 @@ namespace PhpOpcua\Nodeset\BACnet\Types;
 readonly class BACnetDateTime
 {
     public function __construct(
-        public mixed $Date,
-        public mixed $Time,
+        public BACnetDate $Date,
+        public BACnetTime $Time,
     ) {
     }
 }

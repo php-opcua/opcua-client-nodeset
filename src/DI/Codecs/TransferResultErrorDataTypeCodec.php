@@ -7,6 +7,7 @@ namespace PhpOpcua\Nodeset\DI\Codecs;
 use PhpOpcua\Client\Encoding\BinaryDecoder;
 use PhpOpcua\Client\Encoding\BinaryEncoder;
 use PhpOpcua\Client\Encoding\ExtensionObjectCodec;
+use PhpOpcua\Client\Exception\EncodingException;
 use PhpOpcua\Nodeset\DI\Types\TransferResultErrorDataType;
 
 /**
@@ -24,7 +25,7 @@ class TransferResultErrorDataTypeCodec implements ExtensionObjectCodec
     {
         return new TransferResultErrorDataType(
             $decoder->readInt32(),
-            $decoder->readExtensionObject(),
+            $decoder->readDiagnosticInfo(),
         );
     }
 
@@ -36,6 +37,15 @@ class TransferResultErrorDataTypeCodec implements ExtensionObjectCodec
     public function encode(BinaryEncoder $encoder, mixed $value): void
     {
         $encoder->writeInt32($value->Status);
-        $encoder->writeExtensionObject($value->Diagnostics);
+        $this->writeDiagnosticInfo($encoder, $value->Diagnostics);
+    }
+
+    private function writeDiagnosticInfo(BinaryEncoder $encoder, array $info): void
+    {
+        if ($info !== []) {
+            throw new EncodingException('Encoding a DiagnosticInfo is not supported.');
+        }
+
+        $encoder->writeByte(0);
     }
 }

@@ -7,6 +7,7 @@ namespace PhpOpcua\Nodeset\GPOS\Codecs;
 use PhpOpcua\Client\Encoding\BinaryDecoder;
 use PhpOpcua\Client\Encoding\BinaryEncoder;
 use PhpOpcua\Client\Encoding\ExtensionObjectCodec;
+use PhpOpcua\Client\Exception\EncodingException;
 use PhpOpcua\Nodeset\GPOS\Types\GlobalLocationDataType;
 
 /**
@@ -22,9 +23,14 @@ class GlobalLocationDataTypeCodec implements ExtensionObjectCodec
      */
     public function decode(BinaryDecoder $decoder): GlobalLocationDataType
     {
+        $mask = $decoder->readUInt32();
+        if (($mask & ~0x1) !== 0) {
+            throw new EncodingException(sprintf('GlobalLocationDataType: unknown optional fields in the encoding mask 0x%X.', $mask));
+        }
+
         return new GlobalLocationDataType(
-            $decoder->readExtensionObject(),
-            $decoder->readExtensionObject(),
+            (new GlobalPositionDataTypeCodec())->decode($decoder),
+            ($mask & 0x1) !== 0 ? (new _3DOrientationCodec())->decode($decoder) : null,
         );
     }
 
@@ -35,7 +41,12 @@ class GlobalLocationDataTypeCodec implements ExtensionObjectCodec
      */
     public function encode(BinaryEncoder $encoder, mixed $value): void
     {
-        $encoder->writeExtensionObject($value->Position);
-        $encoder->writeExtensionObject($value->Orientation);
+        $mask = 0;
+        $mask |= $value->Orientation !== null ? 0x1 : 0;
+        $encoder->writeUInt32($mask);
+        (new GlobalPositionDataTypeCodec())->encode($encoder, $value->Position);
+        if ($value->Orientation !== null) {
+            (new _3DOrientationCodec())->encode($encoder, $value->Orientation);
+        }
     }
 }

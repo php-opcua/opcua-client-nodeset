@@ -7,6 +7,7 @@ namespace PhpOpcua\Nodeset\TMC\Codecs;
 use PhpOpcua\Client\Encoding\BinaryDecoder;
 use PhpOpcua\Client\Encoding\BinaryEncoder;
 use PhpOpcua\Client\Encoding\ExtensionObjectCodec;
+use PhpOpcua\Client\Exception\EncodingException;
 use PhpOpcua\Nodeset\TMC\Enums;
 use PhpOpcua\Nodeset\TMC\Types\MaterialListItemType;
 
@@ -27,9 +28,9 @@ class MaterialListItemTypeCodec implements ExtensionObjectCodec
             $decoder->readString(),
             $decoder->readString(),
             $decoder->readString(),
-            $decoder->readExtensionObject(),
-            Enums\MaterialStockStatusEnumeration::from($decoder->readInt32()),
-            $this->readArray($decoder, fn () => $decoder->readExtensionObject()),
+            (new MaterialSublotTypeCodec())->decode($decoder),
+            Enums\MaterialStockStatusEnumeration::tryFrom($raw = $decoder->readInt32()) ?? $raw,
+            $this->readArray($decoder, fn () => (new MaterialSublotTypeCodec())->decode($decoder)),
         );
     }
 
@@ -43,14 +44,18 @@ class MaterialListItemTypeCodec implements ExtensionObjectCodec
         $encoder->writeString($value->AssemblyID);
         $encoder->writeString($value->MaterialPointID);
         $encoder->writeString($value->MaterialPointMES_ID);
-        $encoder->writeExtensionObject($value->MaterialSublot);
-        $encoder->writeInt32($value->MaterialStockStatus->value);
-        $this->writeArray($encoder, $value->FollowUpMaterials, fn ($item) => $encoder->writeExtensionObject($item));
+        (new MaterialSublotTypeCodec())->encode($encoder, $value->MaterialSublot);
+        $encoder->writeInt32($value->MaterialStockStatus instanceof Enums\MaterialStockStatusEnumeration ? $value->MaterialStockStatus->value : $value->MaterialStockStatus);
+        $this->writeArray($encoder, $value->FollowUpMaterials, fn ($item) => (new MaterialSublotTypeCodec())->encode($encoder, $item));
     }
 
     private function readArray(BinaryDecoder $decoder, callable $readItem): array
     {
         $count = $decoder->readInt32();
+        if ($count > $decoder->getRemainingLength()) {
+            throw new EncodingException("Array of {$count} elements is longer than the data.");
+        }
+
         $items = [];
         for ($i = 0; $i < $count; $i++) {
             $items[] = $readItem();

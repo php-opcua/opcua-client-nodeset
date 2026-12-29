@@ -113,7 +113,7 @@ A successful run prints a summary:
 <!-- @code-block language="text" label="terminal — summary" -->
 ```text
 === Done ===
-Generated: 51 NodeSet(s)
+Generated: 57 NodeSet(s)
 Errors:    0
 Skipped:   N (no NodeSet2.xml found)
 ```

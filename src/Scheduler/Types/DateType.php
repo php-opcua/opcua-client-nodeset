@@ -15,9 +15,9 @@ readonly class DateType
 {
     public function __construct(
         public int $Year,
-        public Enums\Month $Month,
-        public Enums\DayOfMonth $DayOfMonth,
-        public Enums\DayOfWeek $DayOfWeek,
+        public Enums\Month|int $Month,
+        public Enums\DayOfMonth|int $DayOfMonth,
+        public Enums\DayOfWeek|int $DayOfWeek,
     ) {
     }
 }

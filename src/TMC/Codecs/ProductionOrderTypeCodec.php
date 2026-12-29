@@ -23,9 +23,9 @@ class ProductionOrderTypeCodec implements ExtensionObjectCodec
     public function decode(BinaryDecoder $decoder): ProductionOrderType
     {
         return new ProductionOrderType(
-            $decoder->readExtensionObject(),
-            $decoder->readExtensionObject(),
-            $decoder->readExtensionObject(),
+            (new ProductionOrderHeaderTypeCodec())->decode($decoder),
+            (new MaterialListTypeCodec())->decode($decoder),
+            (new DataSetTypeCodec())->decode($decoder),
         );
     }
 
@@ -36,8 +36,8 @@ class ProductionOrderTypeCodec implements ExtensionObjectCodec
      */
     public function encode(BinaryEncoder $encoder, mixed $value): void
     {
-        $encoder->writeExtensionObject($value->Header);
-        $encoder->writeExtensionObject($value->MaterialList);
-        $encoder->writeExtensionObject($value->DataSet);
+        (new ProductionOrderHeaderTypeCodec())->encode($encoder, $value->Header);
+        (new MaterialListTypeCodec())->encode($encoder, $value->MaterialList);
+        (new DataSetTypeCodec())->encode($encoder, $value->DataSet);
     }
 }

@@ -13,7 +13,7 @@ next: { label: 'No further page',       href: '#' }
 
 # Extending a registrar
 
-The 51 companion specs cover most servers, but real deployments
+The 52 companion specs cover most servers, but real deployments
 often add vendor-specific structures the spec doesn't define.
 `MyVendorCustomStatus`, an ACME-extended Argument shape, an
 internal diagnostic record — these need their own

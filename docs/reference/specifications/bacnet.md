@@ -1,6 +1,6 @@
 ---
 eyebrow: 'Docs · Spec · BACnet'
-lede:    'BACnet — building automation interop. The largest spec in the package by codec count: 44 typed structures, 36 enums, covering devices, objects, alarms, schedules, trend logs.'
+lede:    'BACnet — building automation interop. The largest spec in the package by codec count: 51 typed structures, 36 enums, covering devices, objects, alarms, schedules, trend logs.'
 
 see_also:
   - { href: '../specifications.md', meta: '5 min' }
@@ -24,8 +24,8 @@ writes / subscriptions.
 | Artefact     | Count |
 | ------------ | ----- |
 | Enums        | 36    |
-| DTOs         | 44    |
-| Codecs       | 44    |
+| DTOs         | 51    |
+| Codecs       | 51    |
 | Registrars   | 1 (`BACnetRegistrar`) |
 
 The largest spec in the package — by codec count, by enum count,
@@ -52,7 +52,7 @@ that overlaying DI would be misleading.
 
 ## Notable types
 
-The 44 DTOs cover BACnet's "primitive" structured values:
+The 51 DTOs cover BACnet's "primitive" structured values:
 
 - **Scheduling** — `TimeValueDataType`, `DateValueDataType`,
   `DailyScheduleDataType`, `WeeklyScheduleDataType`,

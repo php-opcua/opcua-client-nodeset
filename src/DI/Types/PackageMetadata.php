@@ -19,17 +19,17 @@ readonly class PackageMetadata
         public ?string $ManufacturerUri,
         public ?string $Manufacturer,
         public ?string $PackageRevision,
-        public Enums\PackageType $PackageType,
+        public Enums\PackageType|int $PackageType,
         public ?string $SoftwareSubClass,
         public ?bool $DeployCompletePackage,
         public ?string $SoftwareRevision,
         public ?\DateTimeImmutable $ReleaseDate,
         public ?string $TargetManufacturerUri,
         public ?string $TargetManufacturer,
-        public array $UpdateTargets,
-        public array $Files,
-        public array $Compatibilities,
-        public array $Assignments,
+        public ?array $UpdateTargets,
+        public ?array $Files,
+        public ?array $Compatibilities,
+        public ?array $Assignments,
     ) {
     }
 }

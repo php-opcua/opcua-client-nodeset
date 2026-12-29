@@ -23,8 +23,9 @@ class WriteLocalVariableActionTypeCodec implements ExtensionObjectCodec
     public function decode(BinaryDecoder $decoder): WriteLocalVariableActionType
     {
         return new WriteLocalVariableActionType(
+            $decoder->readUInt32(),
             $decoder->readNodeId(),
-            $decoder->readExtensionObject(),
+            $decoder->readVariant(),
         );
     }
 
@@ -35,7 +36,8 @@ class WriteLocalVariableActionTypeCodec implements ExtensionObjectCodec
      */
     public function encode(BinaryEncoder $encoder, mixed $value): void
     {
+        $encoder->writeUInt32($value->LastActionResult);
         $encoder->writeNodeId($value->Variable);
-        $encoder->writeExtensionObject($value->Value);
+        $encoder->writeVariant($value->Value);
     }
 }

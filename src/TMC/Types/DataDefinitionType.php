@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace PhpOpcua\Nodeset\TMC\Types;
 
+use PhpOpcua\Client\Types\LocalizedText;
 use PhpOpcua\Nodeset\TMC\Enums;
 
 /**
@@ -14,13 +15,16 @@ use PhpOpcua\Nodeset\TMC\Enums;
 readonly class DataDefinitionType
 {
     public function __construct(
-        public mixed $EngineeringUnits,
+        public ?string $ID,
+        public ?string $MES_ID,
+        public LocalizedText $Description,
+        public EUInformation $EngineeringUnits,
         public ?string $DisplayFormat,
-        public Enums\ParameterDependencyEnumeration $Dependency,
+        public Enums\ParameterDependencyEnumeration|int $Dependency,
         public ?string $DataType,
         public bool $UserSubset,
-        public mixed $ControlRange,
-        public mixed $AlarmRange,
+        public Range $ControlRange,
+        public Range $AlarmRange,
     ) {
     }
 }

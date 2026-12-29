@@ -23,7 +23,7 @@ class ProductDataTypeCodec implements ExtensionObjectCodec
     public function decode(BinaryDecoder $decoder): ProductDataType
     {
         return new ProductDataType(
-            $decoder->readExtensionObject(),
+            (new ProductIdDataTypeCodec())->decode($decoder),
         );
     }
 
@@ -34,6 +34,6 @@ class ProductDataTypeCodec implements ExtensionObjectCodec
      */
     public function encode(BinaryEncoder $encoder, mixed $value): void
     {
-        $encoder->writeExtensionObject($value->ExternalId);
+        (new ProductIdDataTypeCodec())->encode($encoder, $value->ExternalId);
     }
 }

@@ -13,7 +13,7 @@ readonly class DataRefType
 {
     public function __construct(
         public ?string $DataId,
-        public mixed $SemanticInfo,
+        public SemanticInfoType $SemanticInfo,
     ) {
     }
 }

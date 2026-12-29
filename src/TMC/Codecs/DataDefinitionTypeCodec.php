@@ -24,13 +24,16 @@ class DataDefinitionTypeCodec implements ExtensionObjectCodec
     public function decode(BinaryDecoder $decoder): DataDefinitionType
     {
         return new DataDefinitionType(
-            $decoder->readExtensionObject(),
             $decoder->readString(),
-            Enums\ParameterDependencyEnumeration::from($decoder->readInt32()),
+            $decoder->readString(),
+            $decoder->readLocalizedText(),
+            (new EUInformationCodec())->decode($decoder),
+            $decoder->readString(),
+            Enums\ParameterDependencyEnumeration::tryFrom($raw = $decoder->readInt32()) ?? $raw,
             $decoder->readString(),
             $decoder->readBoolean(),
-            $decoder->readExtensionObject(),
-            $decoder->readExtensionObject(),
+            (new RangeCodec())->decode($decoder),
+            (new RangeCodec())->decode($decoder),
         );
     }
 
@@ -41,12 +44,15 @@ class DataDefinitionTypeCodec implements ExtensionObjectCodec
      */
     public function encode(BinaryEncoder $encoder, mixed $value): void
     {
-        $encoder->writeExtensionObject($value->EngineeringUnits);
+        $encoder->writeString($value->ID);
+        $encoder->writeString($value->MES_ID);
+        $encoder->writeLocalizedText($value->Description);
+        (new EUInformationCodec())->encode($encoder, $value->EngineeringUnits);
         $encoder->writeString($value->DisplayFormat);
-        $encoder->writeInt32($value->Dependency->value);
+        $encoder->writeInt32($value->Dependency instanceof Enums\ParameterDependencyEnumeration ? $value->Dependency->value : $value->Dependency);
         $encoder->writeString($value->DataType);
         $encoder->writeBoolean($value->UserSubset);
-        $encoder->writeExtensionObject($value->ControlRange);
-        $encoder->writeExtensionObject($value->AlarmRange);
+        (new RangeCodec())->encode($encoder, $value->ControlRange);
+        (new RangeCodec())->encode($encoder, $value->AlarmRange);
     }
 }

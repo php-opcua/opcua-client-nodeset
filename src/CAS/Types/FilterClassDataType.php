@@ -14,9 +14,9 @@ use PhpOpcua\Nodeset\CAS\Enums;
 readonly class FilterClassDataType
 {
     public function __construct(
-        public Enums\FilterClassEnum $A,
-        public Enums\FilterClassEnum $B,
-        public Enums\FilterClassEnum $C,
+        public Enums\FilterClassEnum|int $A,
+        public Enums\FilterClassEnum|int $B,
+        public Enums\FilterClassEnum|int $C,
     ) {
     }
 }

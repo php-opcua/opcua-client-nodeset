@@ -12,10 +12,14 @@ namespace PhpOpcua\Nodeset\AutoID\Types;
 readonly class RtlsLocationResult
 {
     public function __construct(
+        public ?string $CodeType,
+        public ScanData $ScanData,
+        public ?\DateTimeImmutable $Timestamp,
+        public ?Location $Location,
         public float $Speed,
         public float $Heading,
-        public mixed $Rotation,
-        public mixed $ReceiveTime,
+        public Rotation $Rotation,
+        public ?\DateTimeImmutable $ReceiveTime,
     ) {
     }
 }

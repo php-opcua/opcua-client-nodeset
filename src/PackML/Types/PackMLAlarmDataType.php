@@ -16,8 +16,8 @@ readonly class PackMLAlarmDataType
         public int $Value,
         public ?string $Message,
         public int $Category,
-        public mixed $DateTime,
-        public mixed $AckDateTime,
+        public ?\DateTimeImmutable $DateTime,
+        public ?\DateTimeImmutable $AckDateTime,
         public bool $Trigger,
     ) {
     }

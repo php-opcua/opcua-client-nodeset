@@ -24,11 +24,11 @@ class ProductionOrderHeaderTypeCodec implements ExtensionObjectCodec
     {
         return new ProductionOrderHeaderType(
             $decoder->readString(),
-            $decoder->readExtensionObject(),
+            (new MaterialDefinitionTypeCodec())->decode($decoder),
             $decoder->readDouble(),
             $decoder->readBoolean(),
-            $decoder->readExtensionObject(),
-            $decoder->readExtensionObject(),
+            $decoder->readDateTime(),
+            $decoder->readDateTime(),
             $decoder->readString(),
             $decoder->readLocalizedText(),
             $decoder->readString(),
@@ -44,11 +44,11 @@ class ProductionOrderHeaderTypeCodec implements ExtensionObjectCodec
     public function encode(BinaryEncoder $encoder, mixed $value): void
     {
         $encoder->writeString($value->Number);
-        $encoder->writeExtensionObject($value->ProducedMaterial);
+        (new MaterialDefinitionTypeCodec())->encode($encoder, $value->ProducedMaterial);
         $encoder->writeDouble($value->TargetQuantity);
         $encoder->writeBoolean($value->ContinueAtJobEnd);
-        $encoder->writeExtensionObject($value->TargetStartTime);
-        $encoder->writeExtensionObject($value->TargetEndTime);
+        $encoder->writeDateTime($value->TargetStartTime);
+        $encoder->writeDateTime($value->TargetEndTime);
         $encoder->writeString($value->DataSetID);
         $encoder->writeLocalizedText($value->DataSetDescription);
         $encoder->writeString($value->MaterialListID);

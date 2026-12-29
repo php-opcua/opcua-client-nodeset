@@ -7,6 +7,7 @@ namespace PhpOpcua\Nodeset\AutoID\Codecs;
 use PhpOpcua\Client\Encoding\BinaryDecoder;
 use PhpOpcua\Client\Encoding\BinaryEncoder;
 use PhpOpcua\Client\Encoding\ExtensionObjectCodec;
+use PhpOpcua\Client\Exception\EncodingException;
 use PhpOpcua\Nodeset\AutoID\Enums;
 use PhpOpcua\Nodeset\AutoID\Types\ScanSettings;
 
@@ -23,11 +24,16 @@ class ScanSettingsCodec implements ExtensionObjectCodec
      */
     public function decode(BinaryDecoder $decoder): ScanSettings
     {
+        $mask = $decoder->readUInt32();
+        if (($mask & ~0x1) !== 0) {
+            throw new EncodingException(sprintf('ScanSettings: unknown optional fields in the encoding mask 0x%X.', $mask));
+        }
+
         return new ScanSettings(
-            $decoder->readExtensionObject(),
+            $decoder->readDouble(),
             $decoder->readInt32(),
             $decoder->readBoolean(),
-            Enums\LocationTypeEnumeration::from($decoder->readInt32()),
+            ($mask & 0x1) !== 0 ? Enums\LocationTypeEnumeration::tryFrom($raw = $decoder->readInt32()) ?? $raw : null,
         );
     }
 
@@ -38,9 +44,14 @@ class ScanSettingsCodec implements ExtensionObjectCodec
      */
     public function encode(BinaryEncoder $encoder, mixed $value): void
     {
-        $encoder->writeExtensionObject($value->Duration);
+        $mask = 0;
+        $mask |= $value->LocationType !== null ? 0x1 : 0;
+        $encoder->writeUInt32($mask);
+        $encoder->writeDouble($value->Duration);
         $encoder->writeInt32($value->Cycles);
         $encoder->writeBoolean($value->DataAvailable);
-        $encoder->writeInt32($value->LocationType->value);
+        if ($value->LocationType !== null) {
+            $encoder->writeInt32($value->LocationType instanceof Enums\LocationTypeEnumeration ? $value->LocationType->value : $value->LocationType);
+        }
     }
 }

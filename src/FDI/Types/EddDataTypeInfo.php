@@ -14,7 +14,7 @@ use PhpOpcua\Nodeset\FDI\Enums;
 readonly class EddDataTypeInfo
 {
     public function __construct(
-        public Enums\EddDataTypeEnum $EddDataType,
+        public Enums\EddDataTypeEnum|int $EddDataType,
         public int $Size,
     ) {
     }

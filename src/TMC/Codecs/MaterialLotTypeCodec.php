@@ -7,6 +7,7 @@ namespace PhpOpcua\Nodeset\TMC\Codecs;
 use PhpOpcua\Client\Encoding\BinaryDecoder;
 use PhpOpcua\Client\Encoding\BinaryEncoder;
 use PhpOpcua\Client\Encoding\ExtensionObjectCodec;
+use PhpOpcua\Client\Exception\EncodingException;
 use PhpOpcua\Nodeset\TMC\Enums;
 use PhpOpcua\Nodeset\TMC\Types\MaterialLotType;
 
@@ -23,15 +24,20 @@ class MaterialLotTypeCodec implements ExtensionObjectCodec
      */
     public function decode(BinaryDecoder $decoder): MaterialLotType
     {
+        $mask = $decoder->readUInt32();
+        if (($mask & ~0x3) !== 0) {
+            throw new EncodingException(sprintf('MaterialLotType: unknown optional fields in the encoding mask 0x%X.', $mask));
+        }
+
         return new MaterialLotType(
             $decoder->readString(),
             $decoder->readString(),
             $decoder->readLocalizedText(),
-            $decoder->readExtensionObject(),
-            Enums\MaterialStockStatusEnumeration::from($decoder->readInt32()),
-            $decoder->readExtensionObject(),
-            $decoder->readExtensionObject(),
-            $this->readArray($decoder, fn () => $decoder->readExtensionObject()),
+            (new MaterialDefinitionTypeCodec())->decode($decoder),
+            Enums\MaterialStockStatusEnumeration::tryFrom($raw = $decoder->readInt32()) ?? $raw,
+            $decoder->readDateTime(),
+            ($mask & 0x1) !== 0 ? $decoder->readDateTime() : null,
+            ($mask & 0x2) !== 0 ? $this->readArray($decoder, fn () => (new DataValueTypeCodec())->decode($decoder)) : null,
         );
     }
 
@@ -42,19 +48,31 @@ class MaterialLotTypeCodec implements ExtensionObjectCodec
      */
     public function encode(BinaryEncoder $encoder, mixed $value): void
     {
+        $mask = 0;
+        $mask |= $value->BestUsedBeforeDate !== null ? 0x1 : 0;
+        $mask |= $value->Properties !== null ? 0x2 : 0;
+        $encoder->writeUInt32($mask);
         $encoder->writeString($value->ID);
         $encoder->writeString($value->MES_ID);
         $encoder->writeLocalizedText($value->Description);
-        $encoder->writeExtensionObject($value->MaterialDefinition);
-        $encoder->writeInt32($value->Status->value);
-        $encoder->writeExtensionObject($value->ProductionDate);
-        $encoder->writeExtensionObject($value->BestUsedBeforeDate);
-        $this->writeArray($encoder, $value->Properties, fn ($item) => $encoder->writeExtensionObject($item));
+        (new MaterialDefinitionTypeCodec())->encode($encoder, $value->MaterialDefinition);
+        $encoder->writeInt32($value->Status instanceof Enums\MaterialStockStatusEnumeration ? $value->Status->value : $value->Status);
+        $encoder->writeDateTime($value->ProductionDate);
+        if ($value->BestUsedBeforeDate !== null) {
+            $encoder->writeDateTime($value->BestUsedBeforeDate);
+        }
+        if ($value->Properties !== null) {
+            $this->writeArray($encoder, $value->Properties, fn ($item) => (new DataValueTypeCodec())->encode($encoder, $item));
+        }
     }
 
     private function readArray(BinaryDecoder $decoder, callable $readItem): array
     {
         $count = $decoder->readInt32();
+        if ($count > $decoder->getRemainingLength()) {
+            throw new EncodingException("Array of {$count} elements is longer than the data.");
+        }
+
         $items = [];
         for ($i = 0; $i < $count; $i++) {
             $items[] = $readItem();

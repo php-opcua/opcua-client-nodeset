@@ -14,7 +14,7 @@ readonly class RfidSighting
     public function __construct(
         public int $Antenna,
         public int $Strength,
-        public mixed $Timestamp,
+        public ?\DateTimeImmutable $Timestamp,
         public int $CurrentPowerLevel,
     ) {
     }

@@ -89,10 +89,11 @@ assert($value instanceof NameNodeIdDataType);
 When does `$value instanceof ExtensionObject` happen with a
 registrar loaded? Three cases:
 
-- The DataType NodeId the server returned does not match the one
+- The encoding NodeId the server returned does not match the one
   the registrar registered against. Most often: **namespace index
   mismatch** between the source NodeSet2.xml and the server.
-  See [NodeId constants — Namespace indices are runtime-dependent](../concepts/node-id-constants.md#section-namespace-indices-are-runtime-dependent).
+  Pass `namespaceArray` to the registrar, see
+  [NodeId constants — Remapping at runtime](../concepts/node-id-constants.md#section-remapping-at-runtime).
 - The server emits an XML-encoded ExtensionObject (encoding = 2).
   The package only ships binary codecs.
 - The server sent a value of a custom DataType outside the loaded
@@ -126,34 +127,33 @@ For the per-call mechanics of `read()` and `readMulti()`, see
 
 ## Writing a DTO
 
-The same DTO class works both ways. Build an instance, pass it to
-`write()`:
+`write()` does not accept a DTO. Encode it with its codec and write
+the `ExtensionObject`:
 
 <!-- @code-block language="php" label="examples/write-structured.php" -->
 ```php
+use PhpOpcua\Client\Encoding\BinaryEncoder;
+use PhpOpcua\Client\Types\ExtensionObject;
 use PhpOpcua\Client\Types\LocalizedText;
 use PhpOpcua\Client\Types\NodeId;
-use PhpOpcua\Client\Types\StatusCode;
+use PhpOpcua\Nodeset\AMB\Codecs\NameNodeIdDataTypeCodec;
 use PhpOpcua\Nodeset\AMB\Types\NameNodeIdDataType;
 
-$newValue = new NameNodeIdDataType(
+$encoder = new BinaryEncoder();
+(new NameNodeIdDataTypeCodec())->encode($encoder, new NameNodeIdDataType(
     Name:   new LocalizedText('en', 'Cooling Pump 1'),
     NodeId: NodeId::numeric(2, 1042),
-);
+));
 
-$status = $client->write(AMBNodeIds::SomeNameNodeIdNode, $newValue);
+// The binary encoding of NameNodeIdDataType, with the namespace index of the server.
+$typeId = NodeId::numeric(2, 5012);
 
-if (! StatusCode::isGood($status)) {
-    throw new \RuntimeException(
-        'Write rejected: ' . StatusCode::getName($status)
-    );
-}
+$status = $client->write('ns=2;s=SomeNameNodeIdNode', new ExtensionObject($typeId, 1, $encoder->getBuffer()));
 ```
 <!-- @endcode-block -->
 
-Auto-detect picks `BuiltinType::ExtensionObject`, looks up the
-codec for the DTO's DataType NodeId, encodes the body. The server
-sees a `Variant<ExtensionObject>`.
+The id of the binary encoding is the one in the `registerCodecs()`
+method of the registrar.
 
 ## DTOs in subscriptions
 
@@ -253,7 +253,7 @@ Three responses, in order of pragmatism:
 <!-- @code-block language="php" label="examples/raw-extension-object.php" -->
 ```php
 $repo = $client->getExtensionObjectRepository();
-$repo->unregister(NodeId::parse(AMBNodeIds::NameNodeIdDataType_3));
+$repo->unregister(NodeId::parse('ns=1;i=5012'));
 
 $dv = $client->read(AMBNodeIds::SomeNameNodeIdNode);
 $value = $dv->getValue();   // raw ExtensionObject with body bytes
