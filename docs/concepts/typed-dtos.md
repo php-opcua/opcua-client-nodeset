@@ -209,33 +209,24 @@ that uses it.
 
 ## Writing a DTO back
 
-`write()` does not accept a DTO. Encode it with its codec and write
-the `ExtensionObject`:
+Pass the DTO to `write()` (requires `php-opcua/opcua-client` 4.7.1 or
+later). The codec loaded with the registrar encodes it:
 
 <!-- @code-block language="php" label="examples/write-structured.php" -->
 ```php
-use PhpOpcua\Client\Encoding\BinaryEncoder;
-use PhpOpcua\Client\Types\ExtensionObject;
 use PhpOpcua\Client\Types\LocalizedText;
 use PhpOpcua\Client\Types\NodeId;
-use PhpOpcua\Nodeset\AMB\Codecs\NameNodeIdDataTypeCodec;
 use PhpOpcua\Nodeset\AMB\Types\NameNodeIdDataType;
 
-$encoder = new BinaryEncoder();
-(new NameNodeIdDataTypeCodec())->encode($encoder, new NameNodeIdDataType(
+$status = $client->write('ns=2;s=SomeNameNodeIdNode', new NameNodeIdDataType(
     Name:   new LocalizedText('en', 'Cooling Pump 1'),
     NodeId: NodeId::numeric(2, 1042),
 ));
-
-// The binary encoding of NameNodeIdDataType, with the namespace index of the server.
-$typeId = NodeId::numeric(2, 5012);
-
-$status = $client->write('ns=2;s=SomeNameNodeIdNode', new ExtensionObject($typeId, 1, $encoder->getBuffer()));
 ```
 <!-- @endcode-block -->
 
-The id of the binary encoding is the one in the `registerCodecs()`
-method of the registrar.
+The registrar must be loaded with `loadGeneratedTypes()`. Without the
+codec the write throws an `EncodingException`.
 
 ## Equality
 

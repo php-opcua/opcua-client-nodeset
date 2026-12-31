@@ -201,24 +201,17 @@ if ($value instanceof \PhpOpcua\Client\Types\ExtensionObject) {
 
 When a registrar is loaded and the value is still an `ExtensionObject`, the server most likely uses other namespace indexes. Pass its namespace array to the registrar; `new <Spec>Registrar(namespaceArray: $namespaces)`.
 
-Writing: `write()` does not accept a DTO. Encode it with its codec and write an `ExtensionObject`:
+Writing: pass the DTO to `write()` (requires `php-opcua/opcua-client` 4.7.1 or later):
 
 ```php
-use PhpOpcua\Client\Encoding\BinaryEncoder;
-use PhpOpcua\Client\Types\ExtensionObject;
 use PhpOpcua\Client\Types\LocalizedText;
 use PhpOpcua\Client\Types\NodeId;
-use PhpOpcua\Nodeset\AMB\Codecs\NameNodeIdDataTypeCodec;
 use PhpOpcua\Nodeset\AMB\Types\NameNodeIdDataType;
 
-$encoder = new BinaryEncoder();
-(new NameNodeIdDataTypeCodec())->encode($encoder, new NameNodeIdDataType(
-    Name: new LocalizedText('en', 'Cooling Pump 1'),
+$client->write('ns=2;s=Asset/Name', new NameNodeIdDataType(
+    Name:   new LocalizedText('en', 'Cooling Pump 1'),
     NodeId: NodeId::numeric(2, 1042),
 ));
-
-// 5012 is the binary encoding of NameNodeIdDataType; use the namespace index of the server.
-$client->write('ns=2;s=Asset/Name', new ExtensionObject(NodeId::numeric(2, 5012), 1, $encoder->getBuffer()));
 ```
 
 ## 8. NodeId constants

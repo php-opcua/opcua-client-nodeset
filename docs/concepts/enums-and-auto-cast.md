@@ -100,7 +100,12 @@ wires it.
 
 The cast runs only when:
 
-- The read returns a `Variant<Int32>` (the standard enum encoding).
+- `php-opcua/opcua-client` is 4.7.1 or later. Earlier versions never
+  matched the DataType and always returned the `int`.
+- The value is read with `read()`. `readMulti()` and subscriptions
+  return the `int`.
+- The read returns a single `Variant<Int32>` (the standard enum
+  encoding), not an array.
 - The DataType attribute of the node matches one in the loaded
   enum registry.
 - The integer value is a valid case for the enum
@@ -167,8 +172,8 @@ once, type your code against the enum.
 
 ## Writing back
 
-Writes don't auto-cast the **other** direction. To write an enum
-value, write its integer:
+Pass the enum to `write()`, with or without the registrar loaded
+(requires `php-opcua/opcua-client` 4.7.1 or later):
 
 <!-- @code-block language="php" label="examples/writing-enum.php" -->
 ```php
@@ -177,7 +182,7 @@ use PhpOpcua\Nodeset\Robotics\Enums\OperationalModeEnumeration;
 
 $client->write(
     RoboticsNodeIds::OperationalMode,
-    OperationalModeEnumeration::MANUAL_REDUCED_SPEED->value,   // 1
+    OperationalModeEnumeration::MANUAL_REDUCED_SPEED,   // sent as 1
     BuiltinType::Int32,
 );
 ```
